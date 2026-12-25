@@ -43,6 +43,7 @@ import fr.neamar.kiss.PickAppWidgetActivity;
 import fr.neamar.kiss.R;
 import fr.neamar.kiss.ui.ListPopup;
 import fr.neamar.kiss.ui.WidgetGridLayout;
+import fr.neamar.kiss.ui.WidgetHost;
 import fr.neamar.kiss.ui.WidgetScrollView;
 import fr.neamar.kiss.utils.DrawableUtils;
 import fr.neamar.kiss.utils.Log;
