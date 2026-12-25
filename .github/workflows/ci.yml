@@ -86,12 +86,12 @@ jobs:
             let failures = 0;
             for (const file of files) {
               const xml = fs.readFileSync(file, 'utf8');
-              for (const test of xml.matchAll(/<testcase\b([^>]*?)(?<!/)>([\s\S]*?)<\/testcase>/g)) {
+              for (const test of xml.matchAll(/<testcase\b([^>]*?)(?<!\/)>([\s\S]*?)<\/testcase>/g)) {
                 if (!/<(failure|error)\b/.test(test[2])) continue;
                 failures++;
                 const className = (test[1].match(/\bclassname="([^"]*)"/) || [])[1] || '';
                 const name = (test[1].match(/\bname="([^"]*)"/) || [])[1] || '';
-                const failure = test[2].match(/<(?:failure|error)\b([^>]*?)(?<!/)>([\s\S]*?)<\/(?:failure|error)>/) || test[2].match(/<(?:failure|error)\b([^>]*)\/>/);
+                const failure = test[2].match(/<(?:failure|error)\b([^>]*?)(?<!\/)>([\s\S]*?)<\/(?:failure|error)>/) || test[2].match(/<(?:failure|error)\b([^>]*)\/>/);
                 const message = failure ? (failure[1].match(/\bmessage="([^"]*)"/) || [])[1] || '' : '';
                 const detail = failure && failure[2] ? failure[2].replace(/<[^>]+>/g, '').split(/\r?\n/).filter(Boolean).slice(0, 12).join('\n') : '';
                 core.error(`${className}.${name}: ${message}\n${detail}`);
