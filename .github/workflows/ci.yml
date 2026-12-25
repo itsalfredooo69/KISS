@@ -87,7 +87,6 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const core = require('@actions/core');
             const text = fs.readFileSync('build-output.log', 'utf8');
             const lines = text.split(/\r?\n/).slice(-300);
             for (const line of lines) {
