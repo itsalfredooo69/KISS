@@ -160,14 +160,8 @@ public abstract class Searcher extends AsyncTask<Void, Result<?>, Void> {
         }
         if (isRefresh) {
             // Refreshes happen in the background, e.g. when an app is updated:
-            // don't disturb a result being pressed. The optional grid has its
-            // own RecyclerView touch handling, so a hidden ListView gate must
-            // not be allowed to strand this update.
-            if (activity.appDrawer != null && activity.appDrawer.getVisibility() == android.view.View.VISIBLE) {
-                displayResults.run();
-            } else {
-                activity.list.runWhenNotTouched(displayResults);
-            }
+            // don't disturb a result being pressed.
+            activity.list.runWhenNotTouched(displayResults);
         } else {
             activity.list.cancelRunWhenNotTouched();
             displayResults.run();

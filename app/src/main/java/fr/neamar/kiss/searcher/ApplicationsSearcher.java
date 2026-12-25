@@ -63,8 +63,9 @@ public class ApplicationsSearcher extends Searcher {
         if (activity == null)
             return;
 
-        // Build sections for fast scrolling
+        // Build sections for the integrated drawer's alphabetical index.
         activity.adapter.buildSections();
+        activity.updateAppDrawerIndex();
     }
 
     /**

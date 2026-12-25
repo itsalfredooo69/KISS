@@ -8,19 +8,4 @@
         app:defaultValue="false"
         app:key="apps-a-on-top"
         app:title="@string/apps_a_on_top" />
-    <PreferenceCategory app:title="@string/app_drawer_category">
-        <SwitchPreference
-            app:defaultValue="false"
-            app:key="app-drawer-grid"
-            app:summary="@string/app_drawer_grid_desc"
-            app:title="@string/app_drawer_grid" />
-        <fr.neamar.kiss.preference.RangeEditTextPreference
-            app:defaultValue="4"
-            app:dependency="app-drawer-grid"
-            app:key="app-drawer-columns"
-            app:maxValue="8"
-            app:minValue="2"
-            app:summary="@string/app_drawer_columns_desc"
-            app:title="@string/app_drawer_columns" />
-    </PreferenceCategory>
 </PreferenceScreen>

@@ -46,7 +46,7 @@ public class RecordAdapter extends BaseAdapter implements SectionIndexer {
 
     @Override
     public int getViewTypeCount() {
-        return 7;
+        return 6;
     }
 
     @Override
@@ -69,7 +69,7 @@ public class RecordAdapter extends BaseAdapter implements SectionIndexer {
         return results.get(position);
     }
 
-    /** Current query highlighting, shared by the list and optional app grid. */
+    /** Current query highlighting used by the integrated result list. */
     public FuzzyScore getFuzzyScore() {
         return fuzzyScore;
     }

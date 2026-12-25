@@ -23,6 +23,7 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.StyleableRes;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsAnimationCompat;
@@ -232,6 +233,8 @@ public class InterfaceTweaks extends Forwarder {
             mainActivity.clearButton.setImageTintList(ColorStateList.valueOf(primaryColor));
         }
 
+        applySearchBarIcon();
+
         if (prefs.getBoolean("pref-hide-search-bar-hint", false)) {
             mainActivity.searchEditText.setHint("");
         }
@@ -277,12 +280,21 @@ public class InterfaceTweaks extends Forwarder {
         mainActivity.findViewById(R.id.embeddedFavoritesBar).getLayoutParams().height = searchHeight;
     }
 
-    private void applyRoundedCorners(MainActivity mainActivity) {
-        if (prefs.getBoolean("pref-rounded-bars", true)) {
-            mainActivity.kissBar.setBackgroundResource(R.drawable.rounded_kiss_bar);
-            mainActivity.findViewById(R.id.externalFavoriteBar).setBackgroundResource(R.drawable.rounded_search_bar);
-            mainActivity.findViewById(R.id.searchEditLayout).setBackgroundResource(R.drawable.rounded_search_bar);
+    private void applySearchBarIcon() {
+        Drawable icon = ContextCompat.getDrawable(mainActivity, R.drawable.ic_search);
+        if (icon != null) {
+            icon = icon.mutate();
+            icon.setTint(UIColors.getResultColor(mainActivity));
+            mainActivity.searchEditText.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null);
         }
+    }
+
+    private void applyRoundedCorners(MainActivity mainActivity) {
+        boolean roundedBars = prefs.getBoolean("pref-rounded-bars", false);
+        mainActivity.kissBar.setBackgroundResource(roundedBars ? R.drawable.rounded_kiss_bar : R.drawable.pixel_kiss_bar);
+        int searchBackground = roundedBars ? R.drawable.rounded_search_bar : R.drawable.pixel_search_bar;
+        mainActivity.findViewById(R.id.externalFavoriteBar).setBackgroundResource(searchBackground);
+        mainActivity.findViewById(R.id.searchEditLayout).setBackgroundResource(searchBackground);
 
         if (prefs.getBoolean("pref-rounded-list", false)) {
             mainActivity.findViewById(R.id.resultLayout).setBackgroundResource(R.drawable.rounded_result_layout);
@@ -341,6 +353,7 @@ public class InterfaceTweaks extends Forwarder {
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         UIColors.clearColorCache();
         UIColors.updateThemePrimaryColor(mainActivity);
+        applySearchBarIcon();
         TagDummyResult.resetShape();
     }
 }

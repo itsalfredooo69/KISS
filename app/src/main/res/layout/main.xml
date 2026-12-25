@@ -56,26 +56,19 @@
             android:transcriptMode="alwaysScroll"
             tools:listitem="@layout/item_app" />
 
-        <!-- Optional grid representation of the all-apps search. Search results keep using the list above. -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/appDrawer"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:padding="8dp"
-            android:scrollbars="vertical"
-            android:visibility="gone"
-            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-            app:spanCount="4"
-            tools:listitem="@layout/item_app_grid"
-            tools:spanCount="4"
-            tools:visibility="visible" />
-
         <fr.neamar.kiss.ui.BottomPullEffectView
             android:id="@+id/listEdgeEffect"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_gravity="center_horizontal|bottom" />
+
+        <fr.neamar.kiss.ui.AlphabetIndexView
+            android:id="@+id/appDrawerIndex"
+            android:layout_width="@dimen/alphabet_index_width"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:visibility="gone"
+            tools:visibility="visible" />
 
     </FrameLayout>
 
@@ -89,7 +82,7 @@
         android:layout_marginEnd="10dp"
         android:layout_marginRight="10dp"
         android:layout_marginBottom="10dp"
-        android:background="?attr/searchBackgroundColor"
+        android:background="@drawable/pixel_search_bar"
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:importantForAccessibility="no"
@@ -111,7 +104,7 @@
         android:layout_marginEnd="10dp"
         android:layout_marginRight="10dp"
         android:layout_marginBottom="10dp"
-        android:background="?attr/searchBackgroundColor"
+        android:background="@drawable/pixel_search_bar"
         android:clipToPadding="false"
         android:elevation="2dp">
 
@@ -157,6 +150,7 @@
             android:layout_height="match_parent"
             android:layout_centerVertical="true"
             android:layout_margin="1dp"
+            android:drawablePadding="8dp"
             android:layout_toStartOf="@id/rightHandSideButtonsWrapper"
             android:layout_toEndOf="@id/leftHandSideButtonsWrapper"
             android:background="@android:color/transparent"
@@ -167,10 +161,10 @@
             android:inputType="textVisiblePassword|textNoSuggestions"
             android:singleLine="true"
             android:textColor="?attr/searchColor"
-            android:textColorHint="?android:attr/textColorSecondary"
+            android:textColorHint="?attr/searchColor"
             android:textCursorDrawable="@null"
             android:textDirection="locale"
-            android:textSize="16sp" />
+            android:textSize="17sp" />
 
         <FrameLayout
             android:id="@+id/rightHandSideButtonsWrapper"

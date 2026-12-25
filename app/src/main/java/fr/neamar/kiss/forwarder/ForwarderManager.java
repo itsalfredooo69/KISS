@@ -85,6 +85,14 @@ public class ForwarderManager extends Forwarder {
         return widgetsForwarder.onBackPressed();
     }
 
+    public boolean isWidgetEditInProgress() {
+        return widgetsForwarder.isEditing();
+    }
+
+    public void performGesture(String source) {
+        experienceTweaks.performGesture(source);
+    }
+
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         widgetsForwarder.onActivityResult(requestCode, resultCode, data);
     }

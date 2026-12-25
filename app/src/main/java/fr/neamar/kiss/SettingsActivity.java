@@ -2,7 +2,6 @@ package fr.neamar.kiss;
 
 import static fr.neamar.kiss.dataprovider.ProviderName.APPS;
 import static fr.neamar.kiss.dataprovider.ProviderName.CONTACTS;
-import static fr.neamar.kiss.dataprovider.ProviderName.SEARCH;
 import static fr.neamar.kiss.dataprovider.ProviderName.SETTINGS;
 import static fr.neamar.kiss.dataprovider.ProviderName.TAGS;
 
@@ -223,11 +222,6 @@ public class SettingsActivity extends AppCompatActivity implements SharedPrefere
         }
 
         switch (key) {
-            case "available-search-providers":
-            case "selected-search-provider-names":
-            case "default-search-provider":
-                getDataHandler().reload(SEARCH);
-                break;
             case "primary-color":
                 UIColors.clearColorCache();
                 TagDummyResult.resetShape();

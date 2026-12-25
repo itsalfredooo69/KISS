@@ -73,6 +73,7 @@
     <string-array name="gestureEntries">
         <item>@string/gesture_do_nothing</item>
         <item>@string/gesture_keyboard</item>
+        <item>@string/gesture_search</item>
         <item>@string/gesture_hide_keyboard</item>
         <item>@string/gesture_notifications</item>
         <item>@string/gesture_quicksettings</item>
@@ -85,6 +86,7 @@
     <string-array name="gestureValues" translatable="false">
         <item>do-nothing</item>
         <item>display-keyboard</item>
+        <item>display-search</item>
         <item>hide-keyboard</item>
         <item>display-notifications</item>
         <item>display-quicksettings</item>

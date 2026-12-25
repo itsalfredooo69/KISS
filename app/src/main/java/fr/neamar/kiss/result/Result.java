@@ -77,8 +77,6 @@ public abstract class Result<T extends Pojo> {
             return new AppResult(parent, (AppPojo) pojo);
         else if (pojo instanceof ContactsPojo)
             return new ContactsResult(parent, (ContactsPojo) pojo);
-        else if (pojo instanceof SearchPojo)
-            return new SearchResult((SearchPojo) pojo);
         else if (pojo instanceof SettingPojo)
             return new SettingsResult((SettingPojo) pojo);
         else if (pojo instanceof PhonePojo)
@@ -94,18 +92,16 @@ public abstract class Result<T extends Pojo> {
     public static int getItemViewType(Result<?> result) {
         if (result instanceof AppResult)
             return 0;
-        else if (result instanceof SearchResult)
-            return 1;
         else if (result instanceof ContactsResult)
-            return 2;
+            return 1;
         else if (result instanceof SettingsResult)
-            return 3;
+            return 2;
         else if (result instanceof PhoneResult)
-            return 4;
+            return 3;
         else if (result instanceof ShortcutsResult)
-            return 5;
+            return 4;
         else if (result instanceof TagDummyResult)
-            return 6;
+            return 5;
         else
             return -1;
     }

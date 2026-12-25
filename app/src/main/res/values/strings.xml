@@ -2,7 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_name">KISS launcher</string>
     <string name="activity_setting">KISS settings</string>
-    <string name="ui_search_hint">Search apps, contacts, …</string>
+    <string name="ui_search_hint">Search apps, contacts &amp; shortcuts</string>
+    <string name="alphabet_index_description">Jump to an app by letter</string>
     <string name="settings_search_hint">Search settings</string>
     <string name="ui_item_search">Search %1$s for “%2$s”</string>
     <string name="ui_item_visit">Visit “%1$s”</string>
@@ -23,7 +24,7 @@
     <string name="contacts_name">Contacts</string>
     <string name="contacts_call_on_click">Touch to call contacts</string>
     <string name="search_results_options">Results display</string>
-    <string name="search_result_types">Settings by result type</string>
+    <string name="search_result_types">Search result types</string>
     <string name="search_launch">Launching</string>
     <string name="auto_launch_single_result">Launch single result automatically</string>
     <string name="auto_launch_single_result_desc">When only one result matches, not counting web searches and phone numbers</string>
@@ -112,6 +113,7 @@
     <string name="freeze_history_warn">Are you sure you want to freeze history and turn off further updates? Your history will not change anymore.</string>
     <string name="icons_pack_name">Icon pack</string>
     <string name="icons_pack_default_name">System icons</string>
+    <string name="icons_pack_dot_name">Dot icons</string>
     <string name="alias_phone">dial,call,phone</string>
     <string name="alias_contacts">contacts,people,relations</string>
     <string name="alias_web">Internet,web,browser</string>
@@ -227,10 +229,6 @@
     <string name="widget_resize_hint">Drag the widget to resize it. Back cancels the resize.</string>
     <string name="app_drawer_category">App drawer</string>
     <string name="widget_grid_category">Widget grid</string>
-    <string name="app_drawer_grid">Grid app drawer</string>
-    <string name="app_drawer_grid_desc">Show all apps as icons instead of rows</string>
-    <string name="app_drawer_columns">App drawer columns</string>
-    <string name="app_drawer_columns_desc">Number of icon columns in grid mode</string>
     <string name="widget_grid_columns">Widget grid columns</string>
     <string name="widget_grid_columns_desc">Columns available when moving and resizing widgets</string>
     <string name="widget_cell_height">Widget row height</string>
@@ -314,6 +312,7 @@
     <string name="history_alphabetically">Alphabetically</string>
     <string name="gesture_do_nothing">Do nothing</string>
     <string name="gesture_keyboard">Display keyboard</string>
+    <string name="gesture_search">Open search</string>
     <string name="gesture_notifications">Display notification shade</string>
     <string name="gesture_apps">Display apps list</string>
     <string name="gesture_history">Display history</string>
@@ -406,6 +405,9 @@
     <string name="title_backup_restore">Backup &amp; restore</string>
     <string name="title_system">System</string>
     <string name="search_sources">Sources</string>
+    <string name="search_sources_allowed_summary">Text search returns apps, contacts, and shortcuts. Settings and phone numbers remain available in history.</string>
+    <string name="settings_history_name">Settings in history</string>
+    <string name="settings_history_summary">Keep settings shortcuts available when browsing history, not in text search.</string>
     <string name="text_contrast">Text &amp; contrast</string>
     <string name="shapes">Shapes</string>
     <string name="system_bars">System bars</string>

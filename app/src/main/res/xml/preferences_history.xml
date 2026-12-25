@@ -43,6 +43,11 @@
             app:title="@string/enable_phone" />
         <SwitchPreference
             app:defaultValue="true"
+            app:key="enable-settings"
+            app:summary="@string/settings_history_summary"
+            app:title="@string/settings_history_name" />
+        <SwitchPreference
+            app:defaultValue="true"
             app:key="enable-app-history"
             app:title="@string/enable_app" />
         <SwitchPreference

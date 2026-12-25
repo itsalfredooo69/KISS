@@ -3,7 +3,6 @@ package fr.neamar.kiss.androidTest;
 import static androidx.test.espresso.Espresso.closeSoftKeyboard;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.intent.Intents.intended;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasAction;
@@ -103,20 +102,20 @@ public class SystemNavigationTest extends AbstractMainActivityTest {
 
     @Test
     public void testGoingBackToKissAfterLaunch() {
+        DBHelper.insertHistory(ApplicationProvider.getApplicationContext(), "", "phone://0123456789");
         startAsHome();
+        waitForSearch();
         // Actually leave KISS: drop the stub that keeps every intent inside it
         Intents.release();
         Intents.init();
 
-        search("batter");
-        onView(withText("Battery")).perform(click());
-        intended(hasAction(Intent.ACTION_POWER_USAGE_SUMMARY));
+        onView(withId(R.id.item_phone_text)).perform(click());
+        intended(hasAction(Intent.ACTION_CALL));
         String kiss = ApplicationProvider.getApplicationContext().getPackageName();
         assertThat(device.wait(Until.gone(By.pkg(kiss).depth(0)), 10_000), is(true));
 
         pressHome();
         onView(withId(R.id.searchEditText)).check(matches(withText("")));
-        onView(withId(R.id.item_setting_name)).check(matches(withText("Battery")));
-        onView(withId(R.id.item_search_text)).check(doesNotExist());
+        onView(withId(R.id.item_phone_text)).check(matches(isDisplayed()));
     }
 }

@@ -137,91 +137,6 @@ public class ExperienceTweaks extends Forwarder {
                 return super.onDoubleTap(e);
             }
 
-            @Override
-            public boolean onFling(@Nullable MotionEvent e1, @NonNull MotionEvent e2, float velocityX, float velocityY) {
-                if (e1 == null) {
-                    return false;
-                }
-                float directionY = e2.getY() - e1.getY();
-                float directionX = e2.getX() - e1.getX();
-                if (Math.abs(directionX) > Math.abs(directionY)) {
-                    if (directionX > 0) {
-                        doAction("gesture-right", prefs.getString("gesture-right", "display-apps"));
-                    } else {
-                        doAction("gesture-left", prefs.getString("gesture-left", "display-apps"));
-                    }
-                } else {
-                    if (directionY > 0) {
-                        doAction("gesture-down", prefs.getString("gesture-down", "display-notifications"));
-                    } else {
-                        doAction("gesture-up", prefs.getString("gesture-up", "display-keyboard"));
-                    }
-                }
-                return true;
-            }
-
-            private void doAction(String source, String action) {
-                switch (action) {
-                    case "display-notifications":
-                        displayNotificationDrawer();
-                        break;
-                    case "display-quicksettings":
-                        displayQuickSettings();
-                        break;
-                    case "display-keyboard":
-                        mainActivity.showKeyboard();
-                        break;
-                    case "hide-keyboard":
-                        mainActivity.hideKeyboard();
-                        break;
-                    case "display-apps":
-                        if (mainActivity.isViewingSearchResults()) {
-                            mainActivity.displayKissBar(true);
-                        }
-                        break;
-                    case "display-history":
-                        // if minimalistic mode is enabled,
-                        if (isMinimalisticModeEnabled()) {
-                            // and we're currently in minimalistic mode with no results,
-                            // and we're not looking at the app list
-                            if (mainActivity.isViewingSearchResults() && TextUtils.isEmpty(mainActivity.searchEditText.getText())) {
-                                if (mainActivity.adapter == null || mainActivity.adapter.isEmpty()) {
-                                    mainActivity.showHistory();
-                                }
-                            }
-                        }
-
-                        if (isMinimalisticModeEnabledForFavorites()) {
-                            mainActivity.setFavoritesBarVisible(true);
-                        }
-                        break;
-                    case "display-favorites":
-                        // Not provided as an option for the gestures, but useful if you only want to display favorites on tap,
-                        // not history.
-                        mainActivity.setFavoritesBarVisible(true);
-                        break;
-                    case "display-menu":
-                        mainActivity.openContextMenu(mainActivity.menuButton);
-                        break;
-                    case "go-to-homescreen":
-                        // Opens the default launcher; when that's KISS, onNewIntent() resets the search
-                        Intent home = new Intent(Intent.ACTION_MAIN);
-                        home.addCategory(Intent.CATEGORY_HOME);
-                        home.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        mainActivity.startActivity(home);
-                        break;
-                    case "launch-pojo": {
-                        String launchId = prefs.getString(source + "-launch-id", "");
-                        Pojo item = KissApplication.getApplication(mainActivity).getDataHandler().getItemById(launchId);
-                        if (item != null) {
-                            Result<?> result = Result.fromPojo(mainActivity, item);
-                            result.fastLaunch(mainActivity, ExperienceTweaks.this.mainEmptyView);
-                        }
-                        break;
-                    }
-                }
-            }
-
             /**
              * Are we allowed to run our AccessibilityService?
              */
@@ -244,6 +159,73 @@ public class ExperienceTweaks extends Forwarder {
         });
 
         keyboardManager = new KeyboardManager();
+    }
+
+    /** Run a gesture action from the activity-level, scroll-aware gesture recognizer. */
+    public void performGesture(String source) {
+        String defaultAction = "gesture-down".equals(source) ? "display-search" : "display-apps";
+        doAction(source, prefs.getString(source, defaultAction));
+    }
+
+    private void doAction(String source, String action) {
+        switch (action) {
+            case "display-notifications":
+                displayNotificationDrawer();
+                break;
+            case "display-quicksettings":
+                displayQuickSettings();
+                break;
+            case "display-keyboard":
+                mainActivity.showKeyboard();
+                break;
+            case "display-search":
+                // A downward swipe always returns to search, including from the alphabet drawer.
+                if (mainActivity.isViewingAllApps()) {
+                    mainActivity.displayKissBar(false, false);
+                }
+                mainActivity.showKeyboard();
+                break;
+            case "hide-keyboard":
+                mainActivity.hideKeyboard();
+                break;
+            case "display-apps":
+                if (mainActivity.isViewingSearchResults()) {
+                    mainActivity.displayKissBar(true);
+                }
+                break;
+            case "display-history":
+                if (isMinimalisticModeEnabled()
+                        && mainActivity.isViewingSearchResults()
+                        && TextUtils.isEmpty(mainActivity.searchEditText.getText())
+                        && (mainActivity.adapter == null || mainActivity.adapter.isEmpty())) {
+                    mainActivity.showHistory();
+                }
+                if (isMinimalisticModeEnabledForFavorites()) {
+                    mainActivity.setFavoritesBarVisible(true);
+                }
+                break;
+            case "display-favorites":
+                mainActivity.setFavoritesBarVisible(true);
+                break;
+            case "display-menu":
+                mainActivity.openContextMenu(mainActivity.menuButton);
+                break;
+            case "go-to-homescreen":
+                Intent home = new Intent(Intent.ACTION_MAIN);
+                home.addCategory(Intent.CATEGORY_HOME);
+                home.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                mainActivity.startActivity(home);
+                break;
+            case "launch-pojo": {
+                String launchId = prefs.getString(source + "-launch-id", "");
+                Pojo item = KissApplication.getApplication(mainActivity).getDataHandler().getItemById(launchId);
+                if (item != null) {
+                    Result<?> result = Result.fromPojo(mainActivity, item);
+                    result.fastLaunch(mainActivity, mainEmptyView);
+                }
+                break;
+            }
+        }
     }
 
     void onCreate() {

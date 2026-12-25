@@ -4,8 +4,6 @@ import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.intent.Intents.intended;
-import static androidx.test.espresso.intent.matcher.IntentMatchers.hasAction;
 import static androidx.test.espresso.matcher.ViewMatchers.hasChildCount;
 import static androidx.test.espresso.matcher.ViewMatchers.hasMinimumChildCount;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -18,7 +16,6 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 
 import android.content.Context;
-import android.content.Intent;
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.filters.LargeTest;
@@ -35,31 +32,39 @@ import fr.neamar.kiss.pojo.AppPojo;
 
 @LargeTest
 public class HistoryTest extends AbstractMainActivityTest {
-    private void launchBatterySetting() {
-        search("batter");
-        onView(withText("Battery")).perform(click());
+    private AppPojo launchFirstApp() {
+        Context context = ApplicationProvider.getApplicationContext();
+        DataHandler dataHandler = KissApplication.getApplication(context).getDataHandler();
+        AppPojo app = dataHandler.getApplications().stream()
+                .filter(candidate -> !candidate.isExcluded()
+                        && !candidate.isExcludedFromHistory()
+                        && !context.getPackageName().equals(candidate.packageName)
+                        && !dataHandler.getFavoriteIds().contains(candidate.getFavoriteId()))
+                .findFirst()
+                .orElseThrow(AssertionError::new);
+        search(app.getName());
+        onView(allOf(withId(R.id.item_app_name), withText(app.getName()))).perform(click());
         waitForLaunchOccurred();
+        return app;
     }
 
     @Test
     public void testClickedResultIsLaunchedAndAddedToHistory() {
-        launchBatterySetting();
-        intended(hasAction(Intent.ACTION_POWER_USAGE_SUMMARY));
+        AppPojo app = launchFirstApp();
         onView(withId(R.id.searchEditText)).check(matches(withText("")));
-        onView(withId(R.id.item_setting_name)).check(matches(withText("Battery")));
+        onView(allOf(withId(R.id.item_app_name), withText(app.getName()))).check(matches(isDisplayed()));
     }
 
     @Test
     public void testFreezeHistory() {
         scenario.onActivity(activity -> activity.prefs.edit().putBoolean("freeze-history", true).commit());
-        launchBatterySetting();
-        // The list is hidden, not emptied, when there is no history
-        // The hidden list still holds the "batter" results, Battery saver included
-        onView(allOf(withId(R.id.item_setting_name), withText("Battery"))).check(matches(not(isDisplayed())));
+        AppPojo app = launchFirstApp();
+        // The list is hidden, not emptied, when there is no history.
+        onView(allOf(withId(R.id.item_app_name), withText(app.getName()))).check(matches(not(isDisplayed())));
 
         scenario.onActivity(activity -> activity.prefs.edit().putBoolean("freeze-history", false).commit());
-        launchBatterySetting();
-        onView(withId(R.id.item_setting_name)).check(matches(withText("Battery")));
+        launchFirstApp();
+        onView(allOf(withId(R.id.item_app_name), withText(app.getName()))).check(matches(isDisplayed()));
     }
 
     @Test
@@ -105,7 +110,7 @@ public class HistoryTest extends AbstractMainActivityTest {
             onView(withId(R.id.whiteLauncherButton)).perform(click());
 
             search(settings.getName());
-            onView(withId(R.id.item_search_text)).check(matches(isDisplayed()));
+            onView(withId(android.R.id.empty)).check(matches(isDisplayed()));
             onView(allOf(withId(R.id.item_app_name), withText(settings.getName()))).check(doesNotExist());
         } finally {
             // The provider outlives the activity, restore it for the next tests

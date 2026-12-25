@@ -9,16 +9,11 @@ import static androidx.test.espresso.action.ViewActions.pressImeActionButton;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.intent.Intents.intended;
-import static androidx.test.espresso.intent.matcher.IntentMatchers.hasAction;
-import static androidx.test.espresso.intent.matcher.IntentMatchers.hasData;
 import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
-import static androidx.test.espresso.matcher.ViewMatchers.hasSibling;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withHint;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static androidx.test.espresso.matcher.ViewMatchers.hasSibling;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.anything;
 import static org.hamcrest.Matchers.not;
@@ -49,6 +44,7 @@ import fr.neamar.kiss.MainActivity;
 import fr.neamar.kiss.R;
 import fr.neamar.kiss.dataprovider.ProviderName;
 import fr.neamar.kiss.db.DBHelper;
+import fr.neamar.kiss.pojo.AppPojo;
 
 @LargeTest
 public class MainActivityTest extends AbstractMainActivityTest {
@@ -91,17 +87,15 @@ public class MainActivityTest extends AbstractMainActivityTest {
     }
 
     @Test
-    public void testSearchResultAppears() {
+    public void testSearchWithoutMatchShowsEmptyState() {
         search("blahblah");
-        onView(withId(R.id.item_search_icon)).check(matches(isDisplayed()));
-        String expected = ApplicationProvider.getApplicationContext().getString(R.string.ui_item_search, "Google", "blahblah");
-        onView(withId(R.id.item_search_text)).check(matches(withText(expected)));
+        onView(withId(android.R.id.empty)).check(matches(isDisplayed()));
     }
 
     @Test
-    public void testCalculatorAppears() {
+    public void testCalculatorIsNotASearchResult() {
         search("1 + 1");
-        onView(allOf(withId(R.id.item_search_text), withText("1+1 = 2"))).check(matches(isDisplayed()));
+        onView(withText("1+1 = 2")).check(doesNotExist());
     }
 
     @Test
@@ -173,18 +167,22 @@ public class MainActivityTest extends AbstractMainActivityTest {
     }
 
     @Test
-    public void testBatterySettingAppears() {
+    public void testSettingsAreNotTextSearchResults() {
         search("batter");
-        // "Battery saver" matches too, pick the Battery row
-        onView(allOf(withId(R.id.item_setting_icon), hasSibling(withText("Battery")))).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.item_setting_name), withText("Battery"))).check(matches(isDisplayed()));
+        onView(withId(R.id.item_setting_name)).check(doesNotExist());
     }
 
     @Test
     public void testEnterLaunchesFirstResult() {
-        search("0123456789");
+        Context context = ApplicationProvider.getApplicationContext();
+        AppPojo app = KissApplication.getApplication(context).getDataHandler().getApplications().stream()
+                .filter(candidate -> !candidate.isExcluded() && !context.getPackageName().equals(candidate.packageName))
+                .findFirst()
+                .orElseThrow(AssertionError::new);
+        search(app.getName());
         onView(withId(R.id.searchEditText)).perform(pressImeActionButton());
-        intended(allOf(hasAction(Intent.ACTION_CALL), hasData("tel:0123456789")));
+        waitForLaunchOccurred();
+        onView(withId(R.id.searchEditText)).check(matches(withText("")));
     }
 
     @Test
@@ -233,9 +231,14 @@ public class MainActivityTest extends AbstractMainActivityTest {
 
     @Test
     public void testResultLongClickDisplaysContextMenu() {
-        search("blahblah");
-        onView(withId(R.id.item_search_text)).perform(longClick());
-        onView(withText(R.string.share)).inRoot(isPlatformPopup()).check(matches(isDisplayed()));
+        Context context = ApplicationProvider.getApplicationContext();
+        AppPojo app = KissApplication.getApplication(context).getDataHandler().getApplications().stream()
+                .filter(candidate -> !candidate.isExcluded())
+                .findFirst()
+                .orElseThrow(AssertionError::new);
+        search(app.getName());
+        onView(allOf(withId(R.id.item_app_name), withText(app.getName()))).perform(longClick());
+        onView(withText(R.string.menu_app_options)).inRoot(isPlatformPopup()).check(matches(isDisplayed()));
     }
 
     @Test

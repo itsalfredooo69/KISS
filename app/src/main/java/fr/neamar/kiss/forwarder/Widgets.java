@@ -655,8 +655,12 @@ class Widgets extends Forwarder {
         }
     }
 
+    boolean isEditing() {
+        return widgetArea != null && widgetArea.isEditing();
+    }
+
     boolean onBackPressed() {
-        if (widgetArea != null && widgetArea.isEditing()) {
+        if (isEditing()) {
             widgetArea.cancelEdit();
             return true;
         }

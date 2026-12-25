@@ -4,6 +4,7 @@ import android.content.SharedPreferences;
 
 import androidx.preference.PreferenceManager;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -12,9 +13,10 @@ import fr.neamar.kiss.KissApplication;
 import fr.neamar.kiss.MainActivity;
 import fr.neamar.kiss.db.DBHelper;
 import fr.neamar.kiss.db.HistoryMode;
-import fr.neamar.kiss.pojo.PhonePojo;
+import fr.neamar.kiss.pojo.AppPojo;
+import fr.neamar.kiss.pojo.ContactsPojo;
 import fr.neamar.kiss.pojo.Pojo;
-import fr.neamar.kiss.pojo.SearchPojo;
+import fr.neamar.kiss.pojo.ShortcutPojo;
 
 /**
  * AsyncTask retrieving data from the providers and updating the view
@@ -54,6 +56,15 @@ public class QuerySearcher extends Searcher {
 
     @Override
     public boolean addResults(List<? extends Pojo> pojos) {
+        // Defense in depth: even a stale or custom provider cannot add a
+        // non-launchable source to an ordinary text query.
+        List<Pojo> searchablePojos = new ArrayList<>(pojos.size());
+        for (Pojo pojo : pojos) {
+            if (pojo instanceof AppPojo || pojo instanceof ContactsPojo || pojo instanceof ShortcutPojo) {
+                searchablePojos.add(pojo);
+            }
+        }
+        pojos = searchablePojos;
         for (Pojo pojo : pojos) {
             if (pojo.isDisabled()) {
                 // Give penalty for disabled items, these should not be preferred
@@ -101,13 +112,8 @@ public class QuerySearcher extends Searcher {
         if (!prefs.getBoolean("auto-launch-single-result", false)) {
             return;
         }
-        // Web searches show up for any query; phone results would place a call while typing digits
         int candidate = -1;
         for (int i = 0; i < activity.adapter.getCount(); i++) {
-            Pojo pojo = activity.adapter.getItem(i).getPojo();
-            if (pojo instanceof SearchPojo || pojo instanceof PhonePojo) {
-                continue;
-            }
             if (candidate != -1) {
                 return;
             }

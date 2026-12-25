@@ -27,6 +27,7 @@ import android.text.TextUtils;
 import android.view.*;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AbsListView;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.PopupWindow;
 import android.widget.Toast;
@@ -42,23 +43,19 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.preference.PreferenceManager;
-import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import fr.neamar.kiss.adapter.AppDrawerAdapter;
 import fr.neamar.kiss.adapter.RecordAdapter;
 import fr.neamar.kiss.broadcast.IncomingCallHandler;
-import fr.neamar.kiss.dataprovider.simpleprovider.SearchProvider;
 import fr.neamar.kiss.forwarder.ForwarderManager;
-import fr.neamar.kiss.pojo.SearchPojo;
-import fr.neamar.kiss.result.Result;
 import fr.neamar.kiss.searcher.QueryInterface;
 import fr.neamar.kiss.searcher.SearchHandler;
 import fr.neamar.kiss.searcher.Searcher;
 import fr.neamar.kiss.settings.SettingsFragment;
+import fr.neamar.kiss.ui.AlphabetIndexView;
 import fr.neamar.kiss.ui.AnimatedListView;
 import fr.neamar.kiss.ui.KeyboardScrollHider;
 import fr.neamar.kiss.ui.ListPopup;
@@ -68,7 +65,6 @@ import fr.neamar.kiss.utils.PackageManagerUtils;
 import fr.neamar.kiss.utils.Permission;
 import fr.neamar.kiss.utils.SystemUiVisibilityHelper;
 import fr.neamar.kiss.utils.TrimmingTextChangedListener;
-import fr.neamar.kiss.utils.WidgetUtils;
 
 public class MainActivity extends AppCompatActivity implements QueryInterface, KeyboardScrollHider.KeyboardHandler, View.OnTouchListener {
     private static final Handler GC_HANDLER = new Handler(Looper.getMainLooper());
@@ -100,9 +96,10 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
      */
     public AnimatedListView list;
     public View listContainer;
-    /** Optional grid representation of the all-apps view. */
-    public RecyclerView appDrawer;
-    private AppDrawerAdapter appDrawerAdapter;
+    /** Alphabetical index shown only while browsing the integrated app list. */
+    public AlphabetIndexView appDrawerIndex;
+    private int listPaddingStart;
+    private int listPaddingEnd;
     /**
      * View to display when list is empty
      */
@@ -178,6 +175,19 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
      */
     private PointF hideKeyboardTouchStart = null;
 
+    // Activity-level gestures are scroll-aware and never steal a list's scrolling direction.
+    private float launcherGestureDownX;
+    private float launcherGestureDownY;
+    private boolean launcherGestureTracking;
+    private boolean launcherGestureTriggered;
+    private boolean launcherGestureSideAllowed;
+    private boolean launcherGestureFromLeft;
+    private boolean launcherGestureFromRight;
+    private boolean launcherGestureUpAllowed;
+    private boolean launcherGestureDownAllowed;
+    private boolean launcherGestureHorizontalAllowed;
+    private final Rect launcherGestureHitRect = new Rect();
+
     /**
      * Is the KISS bar currently displayed?
      * (flag updated before animation is over)
@@ -219,6 +229,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
                     .apply();
         }
         SettingsFragment.setDefaultValues(this, false);
+        migrateGestureDefaults();
 
         /*
          * Initialize all forwarders
@@ -245,6 +256,9 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
         setContentView(R.layout.main);
         this.list = this.findViewById(android.R.id.list);
         this.listContainer = (View) this.list.getParent();
+        this.listPaddingStart = this.list.getPaddingStart();
+        this.listPaddingEnd = this.list.getPaddingEnd();
+        this.appDrawerIndex = this.findViewById(R.id.appDrawerIndex);
         this.emptyListView = this.findViewById(android.R.id.empty);
         this.kissBar = findViewById(R.id.mainKissbar);
         this.rightHandSideButtonsWrapper = findViewById(R.id.rightHandSideButtonsWrapper);
@@ -278,21 +292,9 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
             return true;
         });
 
-        // The grid is an optional view of the same application results. Keeping
-        // the list alive also preserves search and accessibility behavior.
-        this.appDrawer = this.findViewById(R.id.appDrawer);
-        this.appDrawerAdapter = new AppDrawerAdapter(this, this.adapter);
-        this.appDrawer.setLayoutManager(new GridLayoutManager(this, getAppDrawerColumns()));
-        this.appDrawer.setAdapter(this.appDrawerAdapter);
-        this.appDrawer.addOnScrollListener(new RecyclerView.OnScrollListener() {
-            @Override
-            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                if (dy > 0 && isKeyboardVisible()) {
-                    hideKeyboard();
-                }
-            }
-        });
-        updateAppDrawerMode(false);
+        // Search and the all-apps drawer share this list, including accessibility,
+        // scrolling, tags, and result actions.
+        this.appDrawerIndex.setList(this.list, this.adapter);
 
         // Clear text content when touching the cross button
         clearButton.setOnClickListener(v -> clearSearchText());
@@ -320,6 +322,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
                 }
 
                 forwarderManager.onDataSetChanged();
+                updateAppDrawerIndex();
 
             }
         });
@@ -354,12 +357,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
                 return true;
             }
 
-            if (prefs.getBoolean("always-default-web-search-on-enter", false)) {
-                SearchPojo pojo = SearchProvider.getDefaultSearch(v.getText().toString(), MainActivity.this, prefs);
-                if (pojo != null) {
-                    Result.fromPojo(MainActivity.this, pojo).fastLaunch(MainActivity.this, null);
-                }
-            } else {
+            if (adapter.getCount() > 0) {
                 adapter.onClick(adapter.getCount() - 1, v);
             }
 
@@ -705,6 +703,9 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (handleLauncherGesture(ev)) {
+            return true;
+        }
         if (ev.getAction() == MotionEvent.ACTION_DOWN) {
             hideKeyboardTouchStart = null;
             View v = getCurrentFocus();
@@ -739,6 +740,150 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
             return true;
         }
         return super.dispatchTouchEvent(ev);
+    }
+
+    /**
+     * Recognize launcher gestures before child views consume them. A gesture is only
+     * claimed after a deliberate movement; ordinary taps and list scrolling continue
+     * through Android's normal dispatch path.
+     */
+    private boolean handleLauncherGesture(@NonNull MotionEvent event) {
+        if (forwarderManager == null) {
+            return false;
+        }
+        int action = event.getActionMasked();
+        if (action == MotionEvent.ACTION_DOWN) {
+            launcherGestureDownX = event.getRawX();
+            launcherGestureDownY = event.getRawY();
+            launcherGestureTracking = true;
+            launcherGestureTriggered = false;
+
+            boolean widgetEditing = forwarderManager.isWidgetEditInProgress();
+            boolean textInput = isTextInput(event);
+            boolean emptyQuery = TextUtils.isEmpty(searchEditText.getText());
+            boolean homeGestures = emptyQuery && !widgetEditing;
+            launcherGestureFromLeft = isEdge(event, true);
+            launcherGestureFromRight = isEdge(event, false);
+            launcherGestureSideAllowed = !textInput && !widgetEditing
+                    && (launcherGestureFromLeft || launcherGestureFromRight);
+            launcherGestureUpAllowed = homeGestures && !isViewingAllApps()
+                    && !startsInScrollableView(event, 1);
+            launcherGestureDownAllowed = homeGestures && !startsInScrollableView(event, -1);
+            launcherGestureHorizontalAllowed = homeGestures && !isViewingAllApps() && !textInput;
+            return false;
+        }
+
+        if (!launcherGestureTracking) {
+            return false;
+        }
+        if (launcherGestureTriggered) {
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                launcherGestureTracking = false;
+                launcherGestureTriggered = false;
+            }
+            return true;
+        }
+        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+            launcherGestureTracking = false;
+            return false;
+        }
+        if (action != MotionEvent.ACTION_MOVE) {
+            return false;
+        }
+
+        float dx = event.getRawX() - launcherGestureDownX;
+        float dy = event.getRawY() - launcherGestureDownY;
+        float threshold = ViewConfiguration.get(this).getScaledTouchSlop() * 2f;
+        String gesture = null;
+
+        if (launcherGestureSideAllowed && Math.abs(dx) > threshold
+                && Math.abs(dx) > Math.abs(dy) * 1.5f) {
+            boolean inward = (launcherGestureFromLeft && dx > 0) || (launcherGestureFromRight && dx < 0);
+            boolean outward = isViewingAllApps()
+                    && ((launcherGestureFromLeft && dx < 0) || (launcherGestureFromRight && dx > 0));
+            if (inward) {
+                gesture = "side-open";
+            } else if (outward) {
+                gesture = "side-close";
+            }
+        }
+        if (gesture == null && launcherGestureDownAllowed && dy > threshold && dy > Math.abs(dx) * 2f) {
+            gesture = "down";
+        } else if (gesture == null && launcherGestureUpAllowed && -dy > threshold && -dy > Math.abs(dx) * 2f) {
+            gesture = "up";
+        } else if (gesture == null && launcherGestureHorizontalAllowed
+                && Math.abs(dx) > threshold && Math.abs(dx) > Math.abs(dy) * 2f) {
+            gesture = dx > 0 ? "right" : "left";
+        }
+
+        if (gesture == null) {
+            return false;
+        }
+
+        launcherGestureTriggered = true;
+        // Cancel the child gesture so a recognized swipe cannot also scroll, click,
+        // or trigger the older GestureDetector fling handler.
+        MotionEvent cancel = MotionEvent.obtain(event);
+        cancel.setAction(MotionEvent.ACTION_CANCEL);
+        super.dispatchTouchEvent(cancel);
+        cancel.recycle();
+        performLauncherGesture(gesture);
+        return true;
+    }
+
+    private void performLauncherGesture(@NonNull String gesture) {
+        switch (gesture) {
+            case "side-open":
+                hideKeyboard();
+                if (isViewingSearchResults()) {
+                    displayKissBar(true);
+                }
+                break;
+            case "side-close":
+                if (isViewingAllApps()) {
+                    displayKissBar(false);
+                }
+                break;
+            default:
+                forwarderManager.performGesture("gesture-" + gesture);
+                break;
+        }
+    }
+
+    private boolean isEdge(@NonNull MotionEvent event, boolean left) {
+        int width = getWindow().getDecorView().getWidth();
+        if (width <= 0) {
+            width = getResources().getDisplayMetrics().widthPixels;
+        }
+        float edge = getResources().getDimension(R.dimen.gesture_edge_width);
+        float x = event.getRawX();
+        return left ? x >= 0 && x <= edge : x >= width - edge && x <= width;
+    }
+
+    private boolean isTextInput(@NonNull MotionEvent event) {
+        if (startsInView(event, searchEditText)) {
+            return true;
+        }
+        View focused = getCurrentFocus();
+        return focused instanceof EditText && startsInView(event, focused);
+    }
+
+    private boolean startsInScrollableView(@NonNull MotionEvent event, int direction) {
+        View resultLayout = findViewById(R.id.resultLayout);
+        if (resultLayout != null && resultLayout.isShown() && startsInView(event, resultLayout)) {
+            return list.canScrollVertically(direction);
+        }
+        if (emptyListView != null && emptyListView.isShown() && startsInView(event, emptyListView)) {
+            return emptyListView.canScrollVertically(direction);
+        }
+        View widgetScroll = findViewById(R.id.widgetScroll);
+        return widgetScroll != null && widgetScroll.isShown()
+                && startsInView(event, widgetScroll) && widgetScroll.canScrollVertically(direction);
+    }
+
+    private boolean startsInView(@NonNull MotionEvent event, @Nullable View view) {
+        return view != null && view.isShown() && view.getGlobalVisibleRect(launcherGestureHitRect)
+                && launcherGestureHitRect.contains((int) event.getRawX(), (int) event.getRawY());
     }
 
     private void displayClearOnInput() {
@@ -787,6 +932,21 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
             loaderSpinner.setAlpha(1);
             loaderSpinner.setVisibility(View.VISIBLE);
         }
+    }
+
+    private void migrateGestureDefaults() {
+        if (prefs.getBoolean("gesture-defaults-v2", false)) {
+            return;
+        }
+        SharedPreferences.Editor editor = prefs.edit().putBoolean("gesture-defaults-v2", true);
+        // Only factory-default values are changed. Custom actions are left intact.
+        if ("display-keyboard".equals(prefs.getString("gesture-up", "display-keyboard"))) {
+            editor.putString("gesture-up", "display-apps");
+        }
+        if ("display-notifications".equals(prefs.getString("gesture-down", "display-notifications"))) {
+            editor.putString("gesture-down", "display-search");
+        }
+        editor.apply();
     }
 
     private UserHandle getPrivateUser() {
@@ -842,7 +1002,6 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
     protected void displayKissBar(boolean display, boolean clearSearchText) {
         dismissPopup();
         cancelKissBarAnimation();
-        updateAppDrawerMode(display);
         // get the center for the clipping circle
         ViewGroup launcherButtonWrapper = (ViewGroup) launcherButton.getParent();
         int cx = (launcherButtonWrapper.getLeft() + launcherButtonWrapper.getRight()) / 2;
@@ -888,9 +1047,11 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
                 kissBar.setAlpha(1f);
             }
 
-            // Display the alphabet on the list scrollbar (#926). RecyclerView
-            // grid mode uses its own smooth vertical scrolling instead.
-            list.setFastScrollEnabled(!prefs.getBoolean("app-drawer-grid", false));
+            // The integrated list uses the touch-friendly alphabet rail instead
+            // of the system fast scroller.
+            list.setFastScrollEnabled(false);
+            appDrawerIndex.clear();
+            updateAppDrawerIndex();
         } else {
             isDisplayingKissBar = false;
             // Hide the bar
@@ -921,9 +1082,10 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
                 clearSearchText();
             }
 
-            // Do not display the alphabetical scrollbar (#926)
-            // They only make sense when displaying apps alphabetically, not for searching
+            // The alphabet belongs only to the all-apps view, never to a text query.
             list.setFastScrollEnabled(false);
+            appDrawerIndex.clear();
+            updateAppDrawerIndex();
         }
 
         forwarderManager.onDisplayKissBar(display);
@@ -1153,38 +1315,24 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
         systemUiVisibilityHelper.applyScrollSystemUi();
     }
 
-    private int getAppDrawerColumns() {
-        Object value = prefs.getAll().get("app-drawer-columns");
-        int columns = WidgetUtils.DEFAULT_WIDGET_COLUMNS;
-        if (value instanceof Number) {
-            columns = ((Number) value).intValue();
-        } else if (value != null) {
-            try {
-                columns = Integer.parseInt(value.toString());
-            } catch (NumberFormatException ignored) {
-                // Keep the safe default for malformed imported preferences.
-            }
-        }
-        return Math.max(2, Math.min(8, columns));
-    }
-
-    /** Switch between the original list and the optional all-apps grid. */
-    private void updateAppDrawerMode(boolean allApps) {
-        if (appDrawer == null || list == null) {
+    /**
+     * Refresh the alphabet only for the alphabetically sorted all-apps search.
+     * Query results and history keep the same list without a drawer-only rail.
+     */
+    public void updateAppDrawerIndex() {
+        if (appDrawerIndex == null || list == null) {
             return;
         }
-        boolean grid = allApps && prefs.getBoolean("app-drawer-grid", false);
-        list.setVisibility(grid ? View.GONE : View.VISIBLE);
-        appDrawer.setVisibility(grid ? View.VISIBLE : View.GONE);
-        View edgeEffect = findViewById(R.id.listEdgeEffect);
-        if (edgeEffect != null) {
-            edgeEffect.setVisibility(grid ? View.GONE : View.VISIBLE);
-        }
-        if (grid && appDrawer.getLayoutManager() instanceof GridLayoutManager) {
-            ((GridLayoutManager) appDrawer.getLayoutManager()).setSpanCount(getAppDrawerColumns());
-        }
-        if (grid && appDrawerAdapter != null) {
-            appDrawerAdapter.refresh();
+        Searcher.Type lastType = SearchHandler.getInstance().getLastSearchType();
+        boolean show = isViewingAllApps()
+                && lastType == Searcher.Type.APPLICATION
+                && adapter != null
+                && !adapter.isEmpty();
+        appDrawerIndex.setVisibility(show ? View.VISIBLE : View.GONE);
+        int indexWidth = show ? getResources().getDimensionPixelSize(R.dimen.alphabet_index_width) : 0;
+        list.setPaddingRelative(listPaddingStart, list.getPaddingTop(), listPaddingEnd + indexWidth, list.getPaddingBottom());
+        if (show) {
+            appDrawerIndex.refresh();
         }
     }
 
@@ -1202,15 +1350,11 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
     }
 
     public void beforeListChange() {
-        if (appDrawer == null || appDrawer.getVisibility() != View.VISIBLE) {
-            list.prepareChangeAnim();
-        }
+        list.prepareChangeAnim();
     }
 
     public void afterListChange() {
-        if (appDrawer == null || appDrawer.getVisibility() != View.VISIBLE) {
-            list.animateChange();
-        }
+        list.animateChange();
     }
 
     public void dismissPopup() {

@@ -5,7 +5,7 @@
     <fr.neamar.kiss.preference.TipPreference
         app:summary="@string/gestures_hint" />
     <ListPreference
-        app:defaultValue="display-keyboard"
+        app:defaultValue="display-apps"
         app:entries="@array/gestureEntries"
         app:entryValues="@array/gestureValues"
         app:key="gesture-up"
@@ -17,7 +17,7 @@
         app:title="@string/gesture_launch_item"
         app:useSimpleSummaryProvider="true" />
     <ListPreference
-        app:defaultValue="display-notifications"
+        app:defaultValue="display-search"
         app:entries="@array/gestureEntries"
         app:entryValues="@array/gestureValues"
         app:key="gesture-down"
