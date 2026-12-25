@@ -34,9 +34,6 @@
     <string name="icons_hide_desc">Útil em dispositivos lentos</string>
     <string name="search_providers_title">Selecionar fornecedores de pesquisa web</string>
     <string name="history_mode_name">Modo de histórico</string>
-    <string name="root_mode_desc">Se disponível, utilizar para hibernar aplicações</string>
-    <string name="root_mode_name">Modo root</string>
-    <string name="root_mode_error">Não foi possível obter privilégios de root.</string>
     <string name="freeze_history_name">Congelar histórico</string>
     <string name="freeze_history_warn">Tem certeza que deseja congelar o histórico e desativar qualquer alteração futura\? O seu histórico não será mais alterado.</string>
     <string name="icons_pack_name">Pacote de ícones (tema ADW.Launcher)</string>
@@ -110,17 +107,7 @@
     <string name="large_search_bar">Barra de pesquisa maior</string>
     <string name="transparent_search_bar">Barra de pesquisa transparente</string>
     <string name="transparent_favorites_bar">Barra de favoritos transparente</string>
-    <string name="menu_widget_add">Adicionar widget</string>
-    <string name="menu_widget_remove">Remover widget</string>
     <string name="rate_the_app">Avaliar aplicação</string>
-    <string name="lwp_touch">Enviar ações de toque ao papel de parede</string>
-    <string name="lwp_drag">Emular ação de arrasto para o papel de parede</string>
-    <string name="lwp_drag_desc">Enviar múltiplas ações de toque</string>
-    <string name="wp_drag_animate">Deslizar papel de parede</string>
-    <string name="wp_drag_animate_desc">Arrastar ← → para deslizar o papel de parede</string>
-    <string name="wp_animate_center">Centrar papel de parede</string>
-    <string name="wp_animate_center_desc">O papel de parede voltará ao centro após deslizar</string>
-    <string name="wp_animate_sides_desc">O papel de parede irá manter-se à esquerda ou à direita após deslizar</string>
     <string name="search_providers_delete">Remover fornecedores de pesquisa</string>
     <string name="custom_search_provider">Adicionar fornecedor de pesquisa</string>
     <string name="search_provider_reset">Repor fornecedores de pesquisa</string>
@@ -160,7 +147,6 @@
     <string name="show_history">Mostrar histórico</string>
     <string name="settings_excluded_apps">Entradas excluídas</string>
     <string name="ui_excluded_from_history_apps">Ver ou editar aplicações excluídas do histórico</string>
-    <string name="wp_animate_sides">Lateralizar papel de parede</string>
     <string name="excluded_app_history_added">Aplicação excluída do histórico. Pode repor a aplicação nas definições</string>
     <string name="menu_exclude_kiss">do KISS</string>
     <string name="menu_exclude_history">do histórico</string>
@@ -173,8 +159,6 @@
     <string name="contacts_call_on_click">Clique para ligar aos contactos</string>
     <string name="swap_kiss_button_with_menu">Botão KISS à direita</string>
     <string name="keyboard_suggestions">Ativar sugestões/preenchimento automático</string>
-    <string name="notification_support">Mostrar ícone para aplicações com notificações</string>
-    <string name="notification_dialog">Assinale KISS no menu seguinte para ativar.</string>
     <string name="cant_pin_shortcut">Não foi possível criar o atalho. KISS é o launcher padrão\?</string>
     <string name="search_results_options">Resultados da procura</string>
     <string name="search_provider_toggle">Ligações para aceder aos serviços de pesquisa</string>
@@ -182,15 +166,11 @@
     <string name="search_provider_default">Fornecedor de pesquisa predefinido</string>
     <string name="pref_fav_tags_select">Etiquetas a mostrar na barra de favoritos</string>
     <string name="menu_app_store">Ver na loja</string>
-    <string name="menu_widget_move_down">Mover para baixo</string>
-    <string name="menu_widget_move_up">Mover para cima</string>
     <string name="menu_size_up">Ampliar</string>
     <string name="menu_size_down">Reduzir</string>
-    <string name="double_tap_to_lock">Toque duplo para bloquear o ecrã</string>
     <string name="gesture_down_name">Ação ao deslizar para baixo</string>
     <string name="gesture_up_name">Ação ao deslizar para cima</string>
     <string name="gestures">Gestos</string>
-    <string name="enable_double_tap_to_lock">Toque duas vezes para bloquear as necessidades da API de acessibilidade do Android. Nenhum dado é processado, nenhum dado é armazenado. Para usar este recurso, ative o KISS no ecrã seguinte.</string>
     <string name="lock_service_description">Bloquear ecrã a partir do KISS</string>
     <string name="gesture_notifications">Mostrar sombra nas notificações</string>
     <string name="theme_shadow">Contorno do texto (sombra)</string>
@@ -258,7 +238,6 @@
     <string name="shape_octagon">Octógono</string>
     <string name="shape_hexagon">Hexágono</string>
     <string name="shape_rounded_rectangle">Retângulo arredondado</string>
-    <string name="always_default_web_search_on_enter">Acionar sempre o provedor de pesquisa da Web predefinido ao entrar</string>
     <string name="large_result_list_margins">Margens da lista maiores</string>
     <string name="shape_squircle">Círculo quadrado</string>
     <string name="shape_teardrop_bottom_right">Lágrima no canto inferior direito</string>
@@ -268,7 +247,6 @@
     <string name="shape_teardrop_random">Lágrima aleatória</string>
     <string name="search_provider_error_uri_cannot_be_handle">Não existem quaisquer aplicações capazes de manipular o URL.</string>
     <string name="menu_shortcut_pin">Fixar atalho</string>
-    <string name="enable_notification_history">Mostrar apps com novas notificações no histórico</string>
     <string name="color_system">Cores do Sistema</string>
     <string name="icons_themed_summary">Os ícones são coloridos com as cores do sistema</string>
     <string name="export_settings_done">Definições exportadas para a área de transferência</string>
@@ -276,7 +254,6 @@
     <string name="import_settings_save_not_possible">Não foi possível guardar as definições</string>
     <string name="tagged_result_sort_mode_default">Padrão, igual ao modo histórico</string>
     <string name="tagged_result_sort_mode_name">Ordenação dos resultados com etiqueta</string>
-    <string name="menu_widget_settings">Configurações</string>
     <string name="import_settings_done">Definições importadas.</string>
     <string name="export_settings_error">Não foi possível exportar as definições</string>
     <string name="results_size_medium">Médio</string>
@@ -290,9 +267,6 @@
     <string name="import_settings_error">Não foi possível importar as definições</string>
     <string name="results_size_default">Padrão</string>
     <string name="tags_category">Etiquetas</string>
-    <string name="ui_item_timer">Iniciar temporizador para %1$s</string>
-    <string name="timer_name">Iniciar temporizador</string>
-    <string name="timer_description">Exemplos: 5m, 1h 30 m, 45s</string>
     <string name="keyboard_hide">Ocultar teclado ao clicar na área de trabalho</string>
     <string name="shared_text_empty">Opa… o texto está vazio.</string>
     <string name="theme_opaque">Opaco</string>

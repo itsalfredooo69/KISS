@@ -109,6 +109,12 @@ public class AlphabetIndexView extends View {
         return !labels.isEmpty();
     }
 
+    /** Return a snapshot for accessibility clients and UI tests. */
+    @NonNull
+    public List<String> getSections() {
+        return new ArrayList<>(labels);
+    }
+
     /** Rebuild the scrubber index from the adapter's current sorted results. */
     public void refresh() {
         if (homeMode) {

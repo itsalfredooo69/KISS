@@ -22,8 +22,6 @@
     <string name="history_hide_name">Минималистичен интерфейс</string>
     <string name="icons_hide_desc">Полезно при бавни/стари устройства</string>
     <string name="search_providers_title">Изберете доставчици на уеб търсене</string>
-    <string name="root_mode_name">Root режим (само за root-нати устройства)</string>
-    <string name="root_mode_error">Не може да се получат root права.</string>
     <string name="freeze_history_name">Замразяване на историята</string>
     <string name="freeze_history_warn">Сигурни ли сте, че искате да замразите историята и да спрете бъдещите ѝ актуализации? Историята ви повече няма да се променя.</string>
     <string name="icons_pack_default_name">Системни икони</string>
@@ -121,21 +119,15 @@
     <string name="default_icon">Икона по подразбиране</string>
     <string name="custom_icon_hint">Филтриране по име</string>
     <string name="gestures">Жестове</string>
-    <string name="double_tap_to_lock">Докоснете два пъти, за да заключите екрана</string>
-    <string name="enable_double_tap_to_lock">За заключване с двойно докосване е необходима услугата за достъпност на Android. Не се обработват и не се съхраняват данни. За да използвате тази функция, активирайте KISS на следващия екран.</string>
     <string name="gesture_right_name">Действие при плъзгане надясно</string>
     <string name="gesture_left_name">Действие при плъзгане наляво</string>
     <string name="gesture_down_name">Действие при плъзгане надолу</string>
     <string name="gesture_up_name">Действие при плъзгане нагоре</string>
     <string name="lock_service_description">Заключване на екрана от Стартов панел KISS</string>
-    <string name="menu_widget_move_down">Преместване надолу</string>
-    <string name="menu_widget_move_up">Преместване нагоре</string>
     <string name="menu_size_up">Увеличаване</string>
     <string name="menu_size_down">Намаляване</string>
     <string name="copy_confirmation">Копирано в клипборда</string>
     <string name="cant_pin_shortcut">Не може да се добави пряк път. KISS вашият стартов панел по подразбиране ли е?</string>
-    <string name="notification_dialog">Проверете KISS в следващото меню, за да го включите.</string>
-    <string name="notification_support">Показване на точка върху приложенията с известия</string>
     <string name="unable_to_initialize_shortcuts">Не може да се инициализират преки пътища. KISS вашият стартов панел по подразбиране ли е?</string>
     <string name="pref_show_untagged">Показване на записа „Без етикет“ в менюто с етикети</string>
     <string name="show_untagged">Показване на елементите без етикет</string>
@@ -162,8 +154,6 @@
     <string name="user_interface_summary">Теми, прозрачност, цветове, икони и форми</string>
     <string name="history_settings_summary">Нулиране на историята, спиране, …</string>
     <string name="rate_the_app">Оценете приложението</string>
-    <string name="menu_widget_remove">Премахване на приспособление</string>
-    <string name="menu_widget_add">Добавяне на приспособление</string>
     <string name="hide_search_bar_hint">Премахни подсказващия текст от лентата за търсене</string>
     <string name="swap_kiss_button_with_menu">KISS бутонът вдясно</string>
     <string name="rounded_bars">Заоблени ъгли на лентите за търсене и любими</string>
@@ -203,7 +193,6 @@
     <string name="settings_display">Екран</string>
     <string name="settings_sound">Звук и сила на звука</string>
     <string name="icons_pack_name">Пакет с икони</string>
-    <string name="root_mode_desc">Добавя опция за хибернация при продължително натискане на приложение</string>
     <string name="history_mode_name">Ред на сортиране на историята</string>
     <string name="search_provider_error_exists">Доставчик с това име вече съществува</string>
     <string name="search_provider_error_url">Моля, използвайте валиден URL адрес</string>
@@ -218,12 +207,6 @@
     <string name="custom_search_provider">Добавете доставчик на уеб търсене</string>
     <string name="search_providers_delete">Изтрийте доставчици на уеб търсене</string>
     <string name="icons_hide_main">Скрий иконите</string>
-    <string name="wp_animate_sides_desc">Тапетът ще се залепи вляво или вдясно след превъртане</string>
-    <string name="wp_animate_center_desc">Тапетът ще се върне в центъра след превъртане</string>
-    <string name="wp_animate_center">Центриране на тапета</string>
-    <string name="wp_drag_animate_desc">Плъзнете ← → за превъртане на тапета</string>
-    <string name="wp_drag_animate">Превъртане на тапета</string>
-    <string name="lwp_drag_desc">За живи тапети, които реагират на движение на пръстите</string>
     <string name="portrait_title">Принудителен портретен режим</string>
     <string name="history_onclick_name">Показване на история при докосване на началния екран</string>
     <string name="history_hide_desc">Скриване на историята и началния екран с въведение; включване на приспособленията</string>
@@ -241,9 +224,6 @@
     <string name="clipboard_warning_dialog">Това ще замени съдържанието на клипборда ви.</string>
     <string name="screen_toggle_tags">Персонализиране на менюто с етикети</string>
     <string name="search_provider_error_placeholder">Моля, използвайте %s за заместител на заявката</string>
-    <string name="wp_animate_sides">Залепете тапета отстрани</string>
-    <string name="lwp_drag">Изпращане на плъзгания към тапет</string>
-    <string name="lwp_touch">Изпращане на докосвания към тапет</string>
     <string name="gesture_homescreen">Към началния екран</string>
     <string name="search_provider_error_uri_cannot_be_handle">Няма приложение на устройството ви, което да може да обработи този URI адрес.</string>
     <string name="large_result_list_margins">По-големи полета на списъка</string>
@@ -252,7 +232,6 @@
     <string name="color_system">Системен цвят</string>
     <string name="shape_rounded_rectangle">Заоблен правоъгълник</string>
     <string name="shape_teardrop_bottom_left">Сълза долу-вляво</string>
-    <string name="enable_notification_history">Показване в историята на приложенията с нови известия</string>
     <string name="history_time">Използвани по същото време на деня</string>
     <string name="results_size">Размер на резултатите</string>
     <string name="shape_circle">Кръг</string>
@@ -279,7 +258,6 @@
     <string name="tags_category">Етикети</string>
     <string name="ui_item_open">Отваряне на „%1$s“</string>
     <string name="gesture_launch_pojo">Стартиране…</string>
-    <string name="always_default_web_search_on_enter">Клавишът Enter търси в мрежата</string>
     <string name="history_onkeyboard_name">Покажи историята с клавиатурата</string>
     <string name="history_onkeyboard_desc">Показване на историята, когато софтуерната клавиатура е видима</string>
     <string name="import_settings_save_not_possible">Не може да се запазят настройки.</string>
@@ -290,7 +268,6 @@
     <string name="shape_app">Форма на приложение</string>
     <string name="export_settings_error">Не може да се изнесат настройки.</string>
     <string name="import_settings_done">Настройките са внесени.</string>
-    <string name="menu_widget_settings">Настройки</string>
     <string name="shared_text_empty">Опааа… текстът всъщност е празен.</string>
     <string name="results_size_largest">Най-голям</string>
     <string name="results_size_large">Голям</string>
@@ -302,16 +279,12 @@
     <string name="result_highlighting_underline">Подчертаване</string>
     <string name="result_highlighting_bold">Удебелен шрифт</string>
     <string name="result_highlighting_italic">Курсив</string>
-    <string name="ui_item_timer">Стартиране на таймера за %1$s</string>
-    <string name="timer_name">Таймери</string>
-    <string name="timer_description">Примери: 5 мин, 1 ч 30 мин, 45 сек</string>
     <string name="keyboard_hide">Скриване на клавиатурата при докосване извън лентата за търсене</string>
     <string name="theme_opaque">Непрозрачна</string>
     <string name="theme_night_mode">Тъмна тема</string>
     <string name="theme_night_mode_follow_system">По подразбиране за системата</string>
     <string name="yes">Да</string>
     <string name="no">Не</string>
-    <string name="widget_spacing_name">Разстояние между приспособленията</string>
     <string name="range_preference_clamped">Стойността е фиксирана до %1$d…%2$d</string>
     <string name="range_preference_invalid">Моля, въведете валидно число</string>
     <string name="settings_search_hint">Настройки за търсене</string>
@@ -327,8 +300,6 @@
     <string name="auto_launch_single_result_desc">Когато само един резултат съвпада, без да броим уеб търсенията и телефонните</string>
     <string name="search_provider_summary">Google и други търсачки</string>
     <string name="settings_summary">Wi-Fi, батерия, дисплей, …</string>
-    <string name="calculator_name">Математически формули</string>
-    <string name="calculator_description">Примери: 2+2, 3*(4-1), 80+20%</string>
     <string name="phone_name">Директни телефонни обаждания</string>
     <string name="phone_description">Въведете телефонен номер, за да се обадите</string>
     <string name="reset_excluded_list_name">Нулирайте този списък</string>
@@ -347,8 +318,6 @@
     <string name="menu_app_options">Опции на приложението</string>
     <string name="shortcut_pinned">\"%s\" закачено: сега се показва в резултатите от търсенето</string>
     <string name="shortcut_unpinned">\"%s\" откачено: вече не се показва в резултатите от търсенето</string>
-    <string name="enable_phone_call_screening_summary">Изисква KISS да бъде зададено като приложение за идентификация на обаждащия се и блокиране на спам</string>
-    <string name="enable_phone_call_screening_denied">Входящите обаждания могат да се показват само когато KISS е приложението за идентификация на обаждащия се и блокиране на спам</string>
     <string name="number_of_search_results">Максимален брой резултати от търсене</string>
     <string name="number_of_history_results">Максимален брой резултати от историята</string>
     <string name="black_notification_icons_summary">За светли тапети или светъл цвят на лентата на състоянието</string>
@@ -368,7 +337,6 @@
     <string name="contact_action_default">По подразбиране (%s)</string>
     <string name="contact_action_none">Нищо</string>
     <string name="contact_action_sms">SMS</string>
-    <string name="always_default_web_search_on_enter_desc">Вместо да отвори първия резултат</string>
     <string name="title_appearance">Външен вид</string>
     <string name="title_home_screen">Начален екран</string>
     <string name="title_search_bar">Лента за търсене и клавиатура</string>

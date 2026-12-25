@@ -18,8 +18,6 @@
     <string name="menu_phone_create">Створити контакт…</string>
     <string name="color_picker_default_title">Вибір кольору</string>
     <string name="color_swatch_description">Колір %1$d</string>
-    <string name="menu_widget_add">Додати віджет</string>
-    <string name="menu_widget_remove">Вилучити віджет</string>
     <string name="rate_the_app">Оцініть застосунок</string>
     <string name="title_history">Налаштування дієпису</string>
     <string name="menu_settings">Налаштування пристрою…</string>
@@ -50,23 +48,15 @@
     <string name="history_hide_desc">Сховати дієпис та екран введення, увімкнути віджети</string>
     <string name="search_provider_name">Назва постачальника</string>
     <string name="search_provider_error_char">Будь ласка, не використовуйте символ |</string>
-    <string name="root_mode_name">Root режим</string>
     <string name="title_wallpaper">Живе тло</string>
     <string name="title_providers">Налаштування пошуку</string>
     <string name="history_onclick_name">Показати дієпис при дотику</string>
     <string name="portrait_title">Примусовий портретний режим</string>
-    <string name="lwp_touch">Надсилайте дотичні події на тло</string>
-    <string name="lwp_drag">Відтворювати перетягування для тла</string>
-    <string name="lwp_drag_desc">Надіслати декілька подій дотику</string>
-    <string name="wp_drag_animate">Прокрутити тло</string>
-    <string name="wp_drag_animate_desc">Перетягуйте ← → для прокрутки тла</string>
     <string name="search_provider_reset_desc">Ви хочете скинути список постачальників пошуку?</string>
     <string name="search_provider_deleted">Постачальника(-ів) пошуку було видалено.</string>
     <string name="search_provider_error_placeholder">Будь ласка, використовуйте %s для заповнювача запитів</string>
     <string name="search_provider_error_exists">Служба з такою назвою вже існує</string>
     <string name="history_mode_name">Режим дієпису</string>
-    <string name="root_mode_desc">Якщо доступно, використовуйте його для приспання застосунків</string>
-    <string name="root_mode_error">Не вдається отримати root привілеї.</string>
     <string name="freeze_history_name">Заморозити дієпис</string>
     <string name="freeze_history_warn">Ви впевнені, що хочете заморозити дієпис та вимкнути подальші оновлення\? Ваш дієпис більше не зміниться.</string>
     <string name="icons_pack_name">Пакунок значків (тема ADW.Launcher)</string>
@@ -148,10 +138,6 @@
     <string name="shortcuts_no_host_permission">KISS вже не є вашим усталеним запускачем і не може отримати доступ до ваших ярликів.</string>
     <string name="colors">Кольори</string>
     <string name="black_notification_icons">Чорні значки сповіщень</string>
-    <string name="wp_animate_center">Осереднення тла</string>
-    <string name="wp_animate_center_desc">Осереднювати тло після прокручування</string>
-    <string name="wp_animate_sides">Краї тла</string>
-    <string name="wp_animate_sides_desc">Утримувати тло за краєм після прокрутки</string>
     <string name="screen_toggle_tags">Налаштувати меню міток</string>
     <string name="pref_toggle_tags_select">Мітки для показу в меню</string>
     <string name="ctx_menu">Меню KISS</string>
@@ -173,8 +159,6 @@
     <string name="contacts_call_on_click">Натисніть для виклику контактів</string>
     <string name="swap_kiss_button_with_menu">Коло KISS праворуч</string>
     <string name="keyboard_suggestions">Увімкнути самозаповнення/пропозиції</string>
-    <string name="notification_support">Крапка в застосунках зі сповіщеннями</string>
-    <string name="notification_dialog">Надайте доступ KISS у наступному меню, щоб увімкнути його.</string>
     <string name="cant_pin_shortcut">Не вдалося додати ярлик. KISS - це ваш усталений запускач\?</string>
     <string name="search_results_options">Підсумки пошуку</string>
     <string name="search_provider_toggle">Посилання на пошукові служби</string>
@@ -184,8 +168,6 @@
     <string name="menu_app_store">Переглянути в крамниці</string>
     <string name="menu_size_down">Зменшити</string>
     <string name="menu_size_up">Збільшити</string>
-    <string name="menu_widget_move_up">Перемістити вгору</string>
-    <string name="menu_widget_move_down">Перемістити вниз</string>
     <string name="theme_amoled">AMOLED темний</string>
     <string name="theme_semi_transparent_dark">Темна напівпрозора</string>
     <string name="theme_semi_transparent">Напівпрозора</string>
@@ -209,8 +191,6 @@
     <string name="theme_customize_default">Усталена тема</string>
     <string name="theme_shadow">Контур тексту (тінь)</string>
     <string name="gestures">Жести</string>
-    <string name="double_tap_to_lock">Двічі торкніться, щоб заблокувати екран</string>
-    <string name="enable_double_tap_to_lock">Функції \"Двічі торкнутися, щоб заблокувати\" потрібен API спеціальних можливостей Android. Жодні дані не обробляються, дані не зберігаються. Щоб скористатися цією функцією, увімкніть KISS на наступному екрані.</string>
     <string name="gesture_down_name">Дія на проведенні пальця вниз</string>
     <string name="gesture_up_name">Дія на проведенні пальця вгору</string>
     <string name="lock_service_description">Екран блокування від Запускача KISS</string>
@@ -263,7 +243,6 @@
     <string name="adaptive_shape_summary">Форма піктограм застосунків</string>
     <string name="ui_item_open">Відкрити «%1$s»</string>
     <string name="gesture_launch_pojo">Запустити…</string>
-    <string name="always_default_web_search_on_enter">Під час введення скористатися типовим постачальником веб-пошуку</string>
     <string name="results_size">Розмір відображення результатів</string>
     <string name="large_result_list_margins">Більші поля списку</string>
     <string name="color_system">Кольори системи</string>
@@ -271,7 +250,6 @@
     <string name="icons_themed_summary">Піктограми відтіняються системними кольорами (бета-версія)</string>
     <string name="search_provider_error_uri_cannot_be_handle">Наданий URI не може бути оброблений жодною програмою на вашому пристрої.</string>
     <string name="menu_shortcut_pin">Закріпити ярлик</string>
-    <string name="enable_notification_history">Показати програми з новими сповіщеннями в історії</string>
     <string name="history_time">Доступ в той самий час доби</string>
     <string name="export_settings_done">Налаштування експортовано в буфер обміну.</string>
     <string name="export_settings_error">Не вдалося експортувати налаштування.</string>
@@ -290,7 +268,6 @@
     <string name="import_settings_save_not_possible">Не вдалося зберегти налаштування.</string>
     <string name="import_settings_version_missing">Не вдалося імпортувати налаштування. Не виявлено дійсний рядок версії.</string>
     <string name="import_settings_upgrade_kiss">Оновіть свою версію KISS, перш ніж імпортувати ці налаштування.</string>
-    <string name="menu_widget_settings">Налаштування</string>
     <string name="shared_text_empty">Ой… текст насправді порожній.</string>
     <string name="results_size_largest">Найбільший</string>
     <string name="results_size_large">Великий</string>

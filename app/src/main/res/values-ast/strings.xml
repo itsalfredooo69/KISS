@@ -13,8 +13,6 @@
     <string name="settings_name">Axustes del preséu</string>
     <string name="main_menu">Menú</string>
     <string name="history_hide_name"/>
-    <string name="root_mode_name">Mou root</string>
-    <string name="root_mode_error">Nun puen consiguise los privilesos root.</string>
     <string name="settings_airplane">Mou avión</string>
     <string name="settings_device_info">Información del preséu</string>
     <string name="settings_applications">Aplicaciones</string>
@@ -37,7 +35,6 @@
     <string name="reset_name">Reanicia la to historia de KISS</string>
     <string name="keyboard_name"/>
     <string name="portrait_title"/>
-    <string name="root_mode_desc">Si ta disponible, úsalu pa hibernar aplicaciones</string>
     <string name="alias_phone">marcar,llamar,llamada,teléfonu,marcáu</string>
     <string name="alias_contacts">conautos,contautar,xente,persones,rellaciones,persona</string>
     <string name="alias_web">internet,web,restolador</string>

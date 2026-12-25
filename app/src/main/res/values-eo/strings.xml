@@ -43,7 +43,6 @@
     <string name="settings_prefix">"Agordo: "</string>
     <string name="icons_pack_default_name">Sistemaj ikonoj</string>
     <string name="freeze_history_name">Fiksi historion</string>
-    <string name="root_mode_name">Ĉefuzanta reĝimo (nur por malŝlosigitaj aparatoj)</string>
     <string name="history_mode_name">Historia ordigoreĝimo</string>
     <string name="settings_excluded_apps">Ekskludoj</string>
     <string name="search_results_options">Vidigo de rezultoj</string>
@@ -74,10 +73,7 @@
     <string name="default_icon">Defaŭlta ikono</string>
     <string name="custom_icon_hint">Filtri per nomo</string>
     <string name="gestures">Gestoj</string>
-    <string name="double_tap_to_lock">Frapeti duoble por ŝlosi ekranon</string>
     <string name="lock_service_description">Ŝlosi ekranon per KISS ĵetilo</string>
-    <string name="menu_widget_move_down">Movigi malsupren</string>
-    <string name="menu_widget_move_up">Movigi supren</string>
     <string name="menu_size_up">Grandigi</string>
     <string name="menu_size_down">Malgrandigi</string>
     <string name="copy_confirmation">Kopiita al tondujo</string>
@@ -88,8 +84,6 @@
     <string name="ctx_menu">Menuo de KISS</string>
     <string name="colors">Koloroj</string>
     <string name="rate_the_app">Taksi la aplikaĵon</string>
-    <string name="menu_widget_remove">Forigi fenestraĵon</string>
-    <string name="menu_widget_add">Aldoni fenestraĵon</string>
     <string name="color_swatch_description_selected" tools:ignore="PluralsCandidate">Koloro %1$d elektita</string>
     <string name="color_swatch_description">Koloro %1$d</string>
     <string name="color_picker_default_title">Elekti koloron</string>
@@ -139,8 +133,6 @@
     <string name="custom_search_provider">Aldoni serĉilon</string>
     <string name="search_providers_delete">Forigi serĉilojn</string>
     <string name="search_providers_title">Elekti serĉilojn</string>
-    <string name="wp_animate_center">Centrigi ekranfonon</string>
-    <string name="wp_drag_animate">Rulumi ekranfonon</string>
     <string name="history_hide_name">Minimuma fasado</string>
     <string name="shape_hexagon">Sesangulo</string>
     <string name="shape_octagon">Okangulo</string>
@@ -152,7 +144,6 @@
     <string name="shape_squircle">Ronda kvadrato</string>
     <string name="shape_rounded_rectangle">Ronda ortangulo</string>
     <string name="loading">Ŝargante…</string>
-    <string name="menu_widget_settings">Agordoj</string>
     <string name="contacts_call_on_click">Frapeti por voki kontaktojn</string>
     <string name="search_provider_toggle">Interreta serĉo</string>
     <string name="ui_excluded_from_history_apps">Aplikaĵoj ekskluditaj el la historio</string>
@@ -160,13 +151,6 @@
     <string name="history_onkeyboard_name">Montri historion kun klavaro</string>
     <string name="history_onkeyboard_desc">Montri historion kiam la klavaro videblas</string>
     <string name="portrait_title">Perforte uzi vertikalan orientiĝon</string>
-    <string name="lwp_touch">Sendi frapetojn al ekranfono</string>
-    <string name="lwp_drag">Sendi ŝovojn al ekranfono</string>
-    <string name="lwp_drag_desc">Por animaj ekranfonoj ke reagas al fingromovado</string>
-    <string name="wp_drag_animate_desc">Ŝovi ← → por rulumi ekranfonon</string>
-    <string name="wp_animate_center_desc">La ekranfono recentriĝos post la rulumo</string>
-    <string name="wp_animate_sides">Fiksi ekranfonon al flanko</string>
-    <string name="wp_animate_sides_desc">La ekranfono fiksiĝos al la (mal)dekstra flanko post rulumo</string>
     <string name="search_provider_reset">Restarigi serĉilojn</string>
     <string name="search_provider_default">Defaŭlta serĉilo</string>
     <string name="search_provider_reset_desc">Ĉu vi ŝatus restarigi la liston de serĉiloj?</string>
@@ -174,8 +158,6 @@
     <string name="search_provider_error_char">Bonvolu ne uzi la signon |</string>
     <string name="search_provider_error_placeholder">Bonvolu uzi %s por la informpeta lokokupilo</string>
     <string name="search_provider_error_uri_cannot_be_handle">Neniu aplikaĵo sur via aparato kapablas trakti ĉi tiun URI.</string>
-    <string name="root_mode_desc">Aldonas opcion de pasivumigi je longa premo sur aplikaĵo</string>
-    <string name="root_mode_error">Malsukceso de akiri ĉefuzantajn privilegiojn.</string>
     <string name="freeze_history_warn">Ĉu vi certas, ke vi volas fiksi la historion kaj malebligi pliajn aktualigojn? Via historio ne plu ŝanĝiĝos.</string>
     <string name="alias_phone">numerumi,voki,telefono</string>
     <string name="alias_market">bazaro,vendejo,aplikaĵocentro</string>
@@ -193,7 +175,6 @@
     <string name="toast_hibernate_error">%s ne pasivumigita.</string>
     <string name="enable_phone">Montri venantajn vokojn en historio</string>
     <string name="enable_app">Montri lastatempe instalitajn aplikaĵojn en historio</string>
-    <string name="enable_notification_history">Montri aplikaĵojn kun novaj sciigoj en historio</string>
     <string name="enable_favorites_bar">Montri ŝatatajn super serĉobreto</string>
     <string name="exclude_favorites_apps">Ekskludi ŝatajn el listo de aplikaĵoj</string>
     <string name="exclude_favorites_history">Ekskludi ŝatatajn el historio</string>
@@ -220,9 +201,6 @@
     <string name="providers_summary">Alĝustigi serĉajn rezultojn, aldoni serĉilojn, …</string>
     <string name="title_favorites">Ŝatataj</string>
     <string name="history_favorites_summary">Ŝatatobreto, etikedoj, etikedomenuo, …</string>
-    <string name="ui_item_timer">Komenci tempomezurilon por %1$s</string>
-    <string name="timer_name">Tempomezuriloj</string>
-    <string name="timer_description">Ekzemploj: 5m, 1h 30m, 45s</string>
     <string name="enable_favorites_bar_summary_on">Montri ŝatatajn super serĉobreto</string>
     <string name="title_wallpaper">Interagoj de animaciaj ekranfonoj</string>
     <string name="freeze_history_summary">Historio restas precize kiel ĝi estas nun</string>
@@ -238,14 +216,11 @@
     <string name="show_untagged">Montri senetikedajn</string>
     <string name="pref_show_untagged">Montri senetikedan elementon en etikedomenuo</string>
     <string name="unable_to_initialize_shortcuts">Ne povis ŝargi mallongirejojn. Ĉu KISS estas via defaŭlta ĵetilo?</string>
-    <string name="notification_support">Montri punkton sur aplikaĵoj kun sciigoj</string>
-    <string name="notification_dialog">Elektu KISS en la sekva dialogo por ŝalti ĝin.</string>
     <string name="cant_pin_shortcut">Malsukcesis aldoni mallongirejon. Ĉi KISS estas via defaŭlta ĵetilo?</string>
     <string name="gesture_up_name">Akcio je glito supren</string>
     <string name="gesture_down_name">Akcio je glito malsupren</string>
     <string name="gesture_left_name">Akcio je glito maldekstren</string>
     <string name="gesture_right_name">Akcio je glito dekstren</string>
-    <string name="enable_double_tap_to_lock">Ŝlosi per duobla frapo bezonas la alireblecan API de Android. Datumoj estas nek traktitaj nek garditaj. Por uzi tiun ĉi funkcion, ŝaltu KISS ĉe la sekva ekrano.</string>
     <string name="theme_semi_transparent">Kvazaŭ travidebla</string>
     <string name="theme_semi_transparent_dark">Kvazaŭ travidebla malluma</string>
     <string name="history_recency">Lastatempe atingitaj unue</string>
@@ -275,7 +250,6 @@
     <string name="shape_teardrop_top_left">Larmo supro-maldekstre</string>
     <string name="shape_teardrop_top_right">Larmo supro-dekstre</string>
     <string name="shape_teardrop_random">Larmo hazarde</string>
-    <string name="always_default_web_search_on_enter">Enigoklavo serĉas la interreton</string>
     <string name="icons_themed_name">Etosaj ikonoj</string>
     <string name="icons_themed_summary">Ikonoj estas tinkturataj de sistemaj koloroj</string>
     <string name="export_settings_done">Agordoj elportitaj al la tondujo.</string>
@@ -311,7 +285,6 @@
     <string name="theme_night_mode_follow_system">Sistema defaŭlto</string>
     <string name="yes">Jes</string>
     <string name="no">Ne</string>
-    <string name="widget_spacing_name">Spaco inter fenestraĵoj</string>
     <string name="range_preference_clamped">Valoro krampita inter %1$d kaj %2$d</string>
     <string name="range_preference_invalid">Bonvolu enigi validan nombron</string>
     <string name="settings_search_hint">Serĉi agordojn</string>
@@ -321,13 +294,9 @@
     <string name="auto_launch_single_result_desc">Kiam nur unu rezulto kongruas, krom interretaj serĉoj kaj telefonnumeroj</string>
     <string name="search_provider_summary">Google kaj aliaj serĉiloj</string>
     <string name="settings_summary">Vifio, baterio, ekrano, …</string>
-    <string name="calculator_name">Matematika formuloj</string>
-    <string name="calculator_description">Ekzemploj: 2+2, 3*(4-1), 80+20%</string>
     <string name="phone_name">Rektaj telefonvokoj</string>
     <string name="phone_description">Entajpi telefonnumeron por voki ĝin</string>
     <string name="reset_excluded_list_name">Viŝi ĉi tiun liston</string>
-    <string name="enable_phone_call_screening_summary">Necesas difini KISS kiel aplikaĵo de identigo de vokantoj kaj spamo</string>
-    <string name="enable_phone_call_screening_denied">Nur eblas montri venontajn vokojn kiam KISS estas via aplikaĵo de identigo de vokantoj kaj spamo</string>
     <string name="number_of_search_results">Maksimuma nombro de serĉaj rezultoj</string>
     <string name="number_of_history_results">Maksimuma nombro de historiaj rezultoj</string>
     <string name="black_notification_icons_summary">Por lumaj ekranfonoj aŭ luma koloro de statobreto</string>
@@ -347,7 +316,6 @@
     <string name="contact_action_default">Defaŭlta (%s)</string>
     <string name="contact_action_none">Nenio</string>
     <string name="contact_action_sms">SMS</string>
-    <string name="always_default_web_search_on_enter_desc">Anstataŭ malfermi la unuan rezulton</string>
     <string name="title_appearance">Aspekto</string>
     <string name="title_home_screen">Hejmekrano</string>
     <string name="title_search_bar">Serĉobreto &amp; klavaro</string>

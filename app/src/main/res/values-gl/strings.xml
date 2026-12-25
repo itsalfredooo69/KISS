@@ -22,9 +22,6 @@
     <string name="history_hide_desc">Agochar historial e pantalla de inicio, activar widgets</string>
     <string name="history_hide_name">Interface minimalista</string>
     <string name="portrait_title">Forzar modo vertical</string>
-    <string name="root_mode_desc">Se activo, úsao para hibernar apps</string>
-    <string name="root_mode_name">Modo root</string>
-    <string name="root_mode_error">Non foi posíbel obter privilexios de Root.</string>
     <string name="alias_phone">marcar,chamar,teléfono</string>
     <string name="alias_contacts">contactos,xente,relacións</string>
     <string name="alias_web">Internet,web,navegador</string>
@@ -91,7 +88,6 @@
     <string name="gesture_apps">Mostrar lista de apps</string>
     <string name="history_frequency">Accedidos dacotío</string>
     <string name="icons_themed_summary">As iconas teñen un tinte coas cores do sistema</string>
-    <string name="always_default_web_search_on_enter">Usar sempre o provedor de busca predeterminado ao buscar</string>
     <string name="default_icon">Icona predeterminada</string>
     <string name="theme_customize_default">Predeterminado do tema</string>
     <string name="theme_customize_disabled">Desactivado</string>
@@ -118,7 +114,6 @@
     <string name="shape_teardrop_random">Bágoa ao chou</string>
     <string name="icons_themed_name">Iconas personalizadas</string>
     <string name="shape_octagon">Octágono</string>
-    <string name="enable_notification_history">Mostrar no historial as apps con novas notificacións</string>
     <string name="enable_favorites_bar">Mostrar os favoritos enriba da barra de busca</string>
     <string name="exclude_favorites_apps">Excluír os favoritos da lista de apps</string>
     <string name="exclude_favorites_history">Excluír do historial aos favoritos</string>
@@ -139,7 +134,6 @@
     <string name="rounded_bars">Cantos da barra máis redondos</string>
     <string name="swap_kiss_button_with_menu">Botón KISS na dereita</string>
     <string name="hide_search_bar_hint">Retirar o texto de axuda da barra de busca</string>
-    <string name="menu_widget_add">Engadir widget</string>
     <string name="rate_the_app">Valora a app</string>
     <string name="providers_summary">Axustar resultados da busca, motores de busca, …</string>
     <string name="history_favorites_summary">Restablecer favoritos, eliminar barra, …</string>
@@ -163,16 +157,11 @@
     <string name="show_untagged">Mostrar sen etiqueta</string>
     <string name="pref_show_untagged">Mostrar acción sen etiqueta</string>
     <string name="unable_to_initialize_shortcuts">Non se iniciaron os atallos. É KISS o lanzador predeterminado?</string>
-    <string name="notification_support">Mostra o punto nas apps con notificacións</string>
-    <string name="notification_dialog">Marca KISS no seguinte menú para activalo.</string>
     <string name="copy_confirmation">Copiado ao portapapeis</string>
     <string name="menu_size_up">Aumentar</string>
-    <string name="menu_widget_move_up">Mover arriba</string>
-    <string name="menu_widget_move_down">Mover abaixo</string>
     <string name="gesture_up_name">Acción ao desprazar arriba</string>
     <string name="gesture_down_name">Acción ao desprazar abaixo</string>
     <string name="gesture_right_name">Acción ao desprazar á dereita</string>
-    <string name="enable_double_tap_to_lock">Toque dobre para bloquear precisa a API de Accesibilidade Android. Non se procesan datos nin se gardan. Para usar esta función activa KISS na seguinte pantalla.</string>
     <string name="gestures">Xestos</string>
     <string name="custom_icon_hint">Filtrar por nome</string>
     <string name="theme_shadow">Sombra no texto</string>
@@ -199,7 +188,6 @@
     <string name="import_settings_save_not_possible">Non se gardaron os axustes.</string>
     <string name="tagged_result_sort_mode_default">Predeterminado, como modo historial</string>
     <string name="tagged_result_sort_mode_name">Modo da orde dos resultados etiquetados</string>
-    <string name="menu_widget_remove">Retirar widget</string>
     <string name="search_provider_error_exists">Xa existe un provedor con este nome</string>
     <string name="search_provider_error_url">Utiliza un URL válido</string>
     <string name="search_provider_error_char">Por favor non uses o caracter |</string>
@@ -209,11 +197,6 @@
     <string name="search_providers_delete">Desbotar os provedores de busca na web</string>
     <string name="custom_search_provider">Engadir provedor de busca na web</string>
     <string name="search_providers_title">Elixe os provedores de busca na web</string>
-    <string name="wp_animate_center_desc">A imaxe de fondo volverá a centrarse despois de desprazala</string>
-    <string name="wp_animate_center">Centrar imaxe de fondo</string>
-    <string name="wp_drag_animate_desc">Arrastrar ← → para desprazar imaxe de fondo</string>
-    <string name="wp_drag_animate">Desprazar imaxe de fondo</string>
-    <string name="lwp_touch">Enviar eventos de toque á imaxe de fondo</string>
     <string name="reset_favorites_name">Restablece a lista de favoritas</string>
     <string name="reset_favorites_warn">Tes certeza de querer restablecer as apps favoritas?</string>
     <string name="contacts_call_on_click">Preme para chamar</string>
@@ -225,7 +208,6 @@
     <string name="theme_semi_transparent">Semitransparente</string>
     <string name="shape_circle">Círculo</string>
     <string name="shape_square">Cadrado</string>
-    <string name="lwp_drag">Emular evento de arrastre para imaxe de fondo</string>
     <string name="search_provider_reset">Restablecer provedores de busca na web</string>
     <string name="search_provider_default">Provedor de busca predeterminado ao premer Enter</string>
     <string name="search_provider_reset_desc">Queres restablecer a lista dos provedores de busca?</string>
@@ -247,7 +229,6 @@
     <string name="gesture_do_nothing">Non facer nada</string>
     <string name="user_interface_summary">Decoración, transparencia e cores</string>
     <string name="cant_pin_shortcut">Non se engadiu o atallo. É KISS o lanzador predeterminado?</string>
-    <string name="double_tap_to_lock">Toque doble para bloquear a pantalla</string>
     <string name="theme_transparent">Transparente</string>
     <string name="history_frecency">Accedidos con frecuencia recentemente</string>
     <string name="gesture_notifications">Mostrar sombra da notificación</string>
@@ -261,9 +242,6 @@
     <string name="settings_excluded_apps">Entradas excluídas</string>
     <string name="ui_excluded_apps_dialog_title">Elixe as aplicacións a excluír</string>
     <string name="keyboard_suggestions">Activar suxestións/autocompletar</string>
-    <string name="lwp_drag_desc">Enviar eventos de múltiples toques</string>
-    <string name="wp_animate_sides">Fixar imaxe a un lado</string>
-    <string name="wp_animate_sides_desc">A imaxe quedará fixa á dereita ou esquerda despois de desprazala</string>
     <string name="search_provider_deleted">Eliminouse o provedor(es) de busca.</string>
     <string name="search_provider_error_placeholder">Utiliza %s como parámetro na consulta</string>
     <string name="settings_nfc">NFC</string>
@@ -290,7 +268,6 @@
     <string name="menu_shortcut_remove">Retirar atallo</string>
     <string name="enable_app">Mostrar no historial as apps recén instaladas</string>
     <string name="import_settings_done">Importáronse os axustes.</string>
-    <string name="menu_widget_settings">Axustes</string>
     <string name="shared_text_empty">Agarda aí… o texto está baleiro.</string>
     <string name="results_size_largest">O máis grande</string>
     <string name="results_size_large">Grande</string>
@@ -302,11 +279,7 @@
     <string name="result_highlighting_underline">Subliñar</string>
     <string name="result_highlighting_bold">Letra grosa</string>
     <string name="result_highlighting_italic">Letra cursiva</string>
-    <string name="ui_item_timer">Iniciar o temporizador para %1$s</string>
-    <string name="timer_name">Iniciar o temporizador</string>
-    <string name="timer_description">Exemplos: 5m, 1h 30m, 45s</string>
     <string name="keyboard_hide">Agochar o teclado ao premer no escritorio</string>
-    <string name="widget_spacing_name">Espazo entre widgets (dp)</string>
     <string name="theme_opaque">Opaco</string>
     <string name="theme_night_mode">Tema escuro</string>
     <string name="theme_night_mode_follow_system">Predeterminado do sistema</string>

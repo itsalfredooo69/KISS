@@ -30,11 +30,6 @@
     <string name="history_hide_name">Minimalistisk UI</string>
     <string name="history_onclick_name">Visa historik när du rör vid startskärmen</string>
     <string name="portrait_title">Tvinga porträttläge</string>
-    <string name="lwp_touch">Skicka tryckningar till bakgrundsbilden</string>
-    <string name="lwp_drag">Skicka dragrörelser till bakgrundsbilden</string>
-    <string name="lwp_drag_desc">För levande bakgrundsbilder som reagerar på fingerrörelser</string>
-    <string name="wp_drag_animate">Bläddra bakgrundsbild</string>
-    <string name="wp_drag_animate_desc">Dra ← → för att skrolla bakgrundsbilden</string>
     <string name="icons_hide_main">Dölj ikoner</string>
     <string name="icons_hide_desc">Användbar på långsamma enheter</string>
     <string name="search_providers_title">Välj webbsökningsleverantörer</string>
@@ -51,9 +46,6 @@
     <string name="search_provider_error_url">Vänligen använd en giltig webbadress</string>
     <string name="search_provider_error_exists">En leverantör med detta namn finns redan</string>
     <string name="history_mode_name">Sorteringsordning för historik</string>
-    <string name="root_mode_desc">Lägger till alternativet Viloläge när du håller ned en app</string>
-    <string name="root_mode_name">Root-läge (endast enheter med root-åtkomst)</string>
-    <string name="root_mode_error">Misslyckades att få root-privilegier.</string>
     <string name="freeze_history_name">Frys historik</string>
     <string name="freeze_history_warn">Är du säker på att du vill frysa historiken och inaktivera alla ytterligare uppdateringar? Din historik kommer inte längre att förändras.</string>
     <string name="icons_pack_name">Ikonpaket</string>
@@ -85,9 +77,6 @@
     <string name="menu_favorites_add">Lägg till i favoriter</string>
     <string name="menu_tags_edit">Lägg till eller redigera taggar</string>
     <string name="tags_add_title">Lägg till markörer avgränsade med blanksteg</string>
-    <string name="wp_animate_center">Centrera bakgrundsbild</string>
-    <string name="wp_animate_center_desc">Bakgrundsbilden kommer att återvända till centrum efter rullning</string>
-    <string name="wp_animate_sides_desc">Bakgrundsbilden kommer att fästa sig till vänster eller höger efter rullning</string>
     <string name="tags_confirmation_added">Markörer tillagda</string>
     <string name="tags_visible">Visa markörer</string>
     <string name="excluded_app_list_erased">Lista över exkluderade appar raderad.</string>
@@ -133,8 +122,6 @@
     <string name="large_search_bar">Större sökfält</string>
     <string name="rounded_list">Rundade hörn på resultatlistan</string>
     <string name="rounded_bars">Rundade hörn på sök- och favoritfälten</string>
-    <string name="menu_widget_add">Lägg till gränssnittskomponent</string>
-    <string name="menu_widget_remove">Ta bort gränssnittskomponent</string>
     <string name="rate_the_app">Betygsätt appen</string>
     <string name="history_settings_summary">Nollställ din historik, frys den, …</string>
     <string name="user_interface_summary">Teman, genomskinlighet, färger, ikoner och former</string>
@@ -170,7 +157,6 @@
     <string name="show_untagged">Visa otaggade</string>
     <string name="pref_show_untagged">Visa posten ”Utan taggar” i taggmenyn</string>
     <string name="search_results_options">Resultatvisning</string>
-    <string name="wp_animate_sides">Fäst bakgrundsbilden vid en sida</string>
     <string name="icons_category">Ikoner</string>
     <string name="contacts_shape_summary">Form på kontaktikoner</string>
     <string name="contact_pack_mask">Använd ikonpaketets form för kontakter</string>
@@ -210,21 +196,15 @@
     <string name="default_icon">Standardikon</string>
     <string name="custom_icon_hint">Filtrera på namn</string>
     <string name="gestures">Gester</string>
-    <string name="double_tap_to_lock">Dubbeltryck för att låsa skärmen</string>
-    <string name="enable_double_tap_to_lock">För att kunna låsa skärmen genom ett dubbeltryck krävs ytterligare behörighet: vänligen aktivera KISS i följande inställningsmeny. Ingen av din data påverkas och ingen data kommer lagras.</string>
     <string name="gesture_right_name">Händelser vid svepning till höger</string>
     <string name="gesture_left_name">Händelser vid svepning till vänster</string>
     <string name="gesture_down_name">Händelser vid svepning nedåt</string>
     <string name="gesture_up_name">Händelser vid svepning uppåt</string>
     <string name="lock_service_description">Lås skärmen från KISS hemskärmen</string>
-    <string name="menu_widget_move_down">Flytta ner</string>
-    <string name="menu_widget_move_up">Flytta upp</string>
     <string name="menu_size_up">Förstora</string>
     <string name="menu_size_down">Minska</string>
     <string name="copy_confirmation">Kopierad till klippboken</string>
     <string name="cant_pin_shortcut">Kunde inte lägga till ny genväg. Är KISS din standardhemskärm\?</string>
-    <string name="notification_dialog">Ge behörighet till KISS i följande meny för att aktivera aviseringsmarkörer.</string>
-    <string name="notification_support">Visa en markör på appar som har aviseringar</string>
     <string name="pref_fav_tags_select">Taggar att visa i favoritfältet</string>
     <string name="hide_search_bar_hint">Ta bort antydande text från sökfältet</string>
     <string name="swap_kiss_button_with_menu">KISS-knappen på höger sida</string>
@@ -264,7 +244,6 @@
     <string name="shape_teardrop_random">Slumpmässig tår-droppe</string>
     <string name="gesture_launch_pojo">Starta…</string>
     <string name="results_size">Resultatsvisningsstorlek</string>
-    <string name="always_default_web_search_on_enter">Enter-tangenten söker på webben</string>
     <string name="large_result_list_margins">Större listmarginaler</string>
     <string name="color_system">Systemfärg</string>
     <string name="icons_themed_name">Temaikoner</string>
@@ -288,9 +267,7 @@
     <string name="gesture_menu">Skärmmeny</string>
     <string name="gesture_hide_keyboard">Dölj tangentbord</string>
     <string name="gesture_quicksettings">Visa snabba inställningar</string>
-    <string name="enable_notification_history">Visa appar med nya aviseringar i historiken</string>
     <string name="history_time">Åtkomst vid samma tid på dagen</string>
-    <string name="menu_widget_settings">Inställningar</string>
     <string name="shared_text_empty">Hoppsan… text är faktiskt tom.</string>
     <string name="results_size_largest">Största</string>
     <string name="results_size_large">Stor</string>
@@ -299,9 +276,6 @@
     <string name="result_highlighting_underline">Stryk under</string>
     <string name="result_highlighting_bold">Gör fetstilt</string>
     <string name="result_highlighting_italic">Kursivera</string>
-    <string name="ui_item_timer">Starta timer för %1$s</string>
-    <string name="timer_name">Tidtagare</string>
-    <string name="timer_description">Exempel: 5m, 1h 30m, 45s</string>
     <string name="keyboard_hide">Dölj tangentbordet när du trycker utanför sökfältet</string>
     <string name="theme_opaque">Opak</string>
     <string name="theme_night_mode">Mörkt läge</string>
@@ -311,7 +285,6 @@
     <string name="lock_private_space">Lås privat utrymme</string>
     <string name="yes">Ja</string>
     <string name="no">Nej</string>
-    <string name="widget_spacing_name">Avstånd mellan widgetar</string>
     <string name="range_preference_clamped">Värdet begränsas till %1$d…%2$d</string>
     <string name="range_preference_invalid">Ange ett giltigt tal</string>
     <string name="contact_actions">Kontaktåtgärder</string>
@@ -322,8 +295,6 @@
     <string name="contact_action_default">Standard (%s)</string>
     <string name="contact_action_none">Ingenting</string>
     <string name="contact_action_sms">SMS</string>
-    <string name="enable_phone_call_screening_summary">Kräver att KISS är inställt som app för nummerpresentation och skräppost</string>
-    <string name="enable_phone_call_screening_denied">Inkommande samtal kan bara visas när KISS är appen för nummerpresentation och skräppost</string>
     <string name="settings_search_hint">Sökinställningar</string>
     <string name="title_appearance">Utseende</string>
     <string name="title_home_screen">Startskärm</string>
@@ -343,8 +314,6 @@
     <string name="search_result_types">Inställningar efter resultattyp</string>
     <string name="search_provider_summary">Google och andra sökmotorer</string>
     <string name="settings_summary">Wifi, batteri, skärm, …</string>
-    <string name="calculator_name">Matematiska formler</string>
-    <string name="calculator_description">Exempel: 2+2, 3*(4-1), 80+20%</string>
     <string name="phone_name">Direkta telefonsamtal</string>
     <string name="phone_description">Skriv ett telefonnummer för att ringa det</string>
     <string name="reset_excluded_list_name">Återställ listan</string>
@@ -353,7 +322,6 @@
     <string name="black_notification_icons_summary">För ljusa bakgrundsbilder eller en ljus statusfältsfärg</string>
     <string name="pref_tags_menu_summary">Välj taggar från menyn ⋮</string>
     <string name="contact_pack_mask_desc">Åsidosätter kontaktformen när ikonpaketet har en egen</string>
-    <string name="always_default_web_search_on_enter_desc">I stället för att öppna det första resultatet</string>
     <string name="gestures_hint">Gester fungerar bara med det minimalistiska gränssnittet på tomma delar av startskärmen. Aktivera det minimalistiska gränssnittet i startskärmens inställningar för att konfigurera dem.</string>
     <string name="gesture_launch_item">Objekt att starta</string>
     <string name="favorites_per_row">Favoriter per rad</string>

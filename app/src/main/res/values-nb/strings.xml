@@ -23,9 +23,6 @@
     <string name="portrait_title">Tving stående modus</string>
     <string name="icons_hide_main">Skjul ikoner</string>
     <string name="icons_hide_desc">Nyttig på trege enheter</string>
-    <string name="root_mode_desc">Hvis tilgjengelig, bruk det til å sende programmer i dvalemodus</string>
-    <string name="root_mode_name">Root-modus</string>
-    <string name="root_mode_error">Klarte ikke få root-tilgang.</string>
     <string name="settings_prefix">"Innstilling: "</string>
     <string name="settings_airplane">Flymodus</string>
     <string name="settings_device_info">Om telefonen</string>
@@ -110,8 +107,6 @@
     <string name="large_search_bar">Større søkefelt</string>
     <string name="transparent_search_bar">Gjennomsiktig søkefelt</string>
     <string name="transparent_favorites_bar">Gjennomsiktig favorittfelt</string>
-    <string name="menu_widget_add">Legg til miniprogram</string>
-    <string name="menu_widget_remove">Fjern miniprogram</string>
     <string name="rate_the_app">Vurder programmet</string>
     <string name="search_providers_delete">Slett vev-søketilbydere</string>
     <string name="custom_search_provider">Legg til vev-søketilbyder</string>
@@ -125,11 +120,6 @@
     <string name="search_provider_error_placeholder">Bruk %s for spørrings-plassholderen</string>
     <string name="search_provider_error_url">Bruk en gyldig URL</string>
     <string name="search_provider_error_exists">En tilbyder med det navnet finnes alerede</string>
-    <string name="lwp_touch">Send pekehendelser til bakgrunnsbilde</string>
-    <string name="lwp_drag">Emuler dragingshendelse for bakgrunnsbilde</string>
-    <string name="lwp_drag_desc">Send flerfoldige pekehendelser</string>
-    <string name="wp_drag_animate">Rull bakgrunnsbilde</string>
-    <string name="wp_drag_animate_desc">Dra ← → for å rulle bakgrunnsbilde</string>
     <string name="pref_hide_navbar">Skjul navigeringsstolpe</string>
     <string name="pref_hide_statusbar">Skjul statusfelt</string>
     <string name="history_settings_summary">Tilbakestill historikken din, frys den…</string>
@@ -148,10 +138,6 @@
     <string name="colors">Farger</string>
     <string name="black_notification_icons">Vis merknadsikoner i svart</string>
     <string name="shortcuts_no_host_permission">KISS er ikke din hovedoppstarter lenger, og har ikke tilgang til snarveiene dine.</string>
-    <string name="wp_animate_center">Sentrer bakgrunn</string>
-    <string name="wp_animate_center_desc">Bakgrunnen vil returnere til senter etter rulling</string>
-    <string name="wp_animate_sides">Fest bakgrunn til siden</string>
-    <string name="wp_animate_sides_desc">Bakgrunnen vil feste seg til venstre eller høyre etter rulling</string>
     <string name="screen_toggle_tags">Tilpass etikettmeny</string>
     <string name="pref_toggle_tags_select">Etiketter å vise i menyen</string>
     <string name="ctx_menu">KISS-meny</string>
@@ -173,8 +159,6 @@
     <string name="contacts_call_on_click">Klikk for å ringe kontakter</string>
     <string name="swap_kiss_button_with_menu">KISS-knapp til høyre</string>
     <string name="keyboard_suggestions">Skru på autofullføring/forslag</string>
-    <string name="notification_support">Vis en dott for programmer med merknader</string>
-    <string name="notification_dialog">Merk KISS i følgende meny for å skru det på.</string>
     <string name="cant_pin_shortcut">Kunne ikke legge til snarvei. Er KISS din forvalgte oppstarter\?</string>
     <string name="search_results_options">Søkeresultater</string>
     <string name="search_provider_toggle">Lenker til vevsøketilbydere</string>
@@ -183,14 +167,10 @@
     <string name="pref_fav_tags_select">Etiketter å vise i favorittfelt</string>
     <string name="menu_app_store">Vis i butikk</string>
     <string name="menu_size_down">Forminsk</string>
-    <string name="menu_widget_move_down">Flytt nedover</string>
-    <string name="menu_widget_move_up">Flytt oppover</string>
     <string name="menu_size_up">Forstørr</string>
-    <string name="enable_double_tap_to_lock">For å skru på dobbeltklikk for å låse, må du innvilge kommende tilganger.</string>
     <string name="gesture_down_name">Handling ved nedoversveip</string>
     <string name="gesture_up_name">Handling ved oppoversveip</string>
     <string name="lock_service_description">Lås skjerm fra KISS-oppstarteren</string>
-    <string name="double_tap_to_lock">Dobbelttrykk for å låse skjerm</string>
     <string name="gestures">Håndvendinger</string>
     <string name="gesture_do_nothing">Ikke gjør noe</string>
     <string name="gesture_keyboard">Vis tastatur</string>
@@ -263,7 +243,6 @@
     <string name="shape_teardrop_bottom_right">Dråpe nederst til høyre</string>
     <string name="ui_item_open">Åpne «%1$s»</string>
     <string name="gesture_launch_pojo">Kjør …</string>
-    <string name="always_default_web_search_on_enter">Alltid utløs forvalgt nettsøketilbyder når enter trykkes</string>
     <string name="results_size">Resulterende visningsstørrelse</string>
     <string name="large_result_list_margins">Større listemarginer</string>
     <string name="color_system">Systemfargene</string>

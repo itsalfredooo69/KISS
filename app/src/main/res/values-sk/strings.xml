@@ -17,13 +17,6 @@
     <string name="color_swatch_description_selected">"Bola vybratá farba %1$d"</string>
     <string name="icons_hide_desc">Užitočné na pomalých zariadeniach</string>
     <string name="icons_hide_main">Skryť ikony</string>
-    <string name="wp_animate_center_desc">Pozadie obrazovky sa vráti do stredu po posúvaní</string>
-    <string name="wp_animate_center">Vycentrovať pozadie obrazovky</string>
-    <string name="wp_drag_animate_desc">Potiahnuť ← → pre posúvanie pozadia obrazovky</string>
-    <string name="lwp_drag">Emulovať udalosti potiahnutia pre pozadie obrazovky</string>
-    <string name="wp_drag_animate">Posúvať pozadie obrazovky</string>
-    <string name="lwp_drag_desc">Posielať viacnásobné udalosti dotyku</string>
-    <string name="lwp_touch">Posielať udalosti dotyku pozadiu obrazovky</string>
     <string name="portrait_title">Vynútiť vertikálne zobrazenie</string>
     <string name="history_onclick_name">Zobraziť históriu na dotyk</string>
     <string name="reset_excluded_apps_warn">Naozaj chcete vymazať zoznam aplikácií vyradených z KISS\?</string>

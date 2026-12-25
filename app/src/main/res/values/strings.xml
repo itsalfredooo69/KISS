@@ -9,7 +9,6 @@
     <string name="ui_item_visit">Visit “%1$s”</string>
     <string name="ui_item_phone">Call “%s”</string>
     <string name="ui_item_open">Open “%1$s”</string>
-    <string name="ui_item_timer">Start timer for %1$s</string>
     <string name="ui_item_contact_hint_message">Message</string>
     <string name="ui_item_contact_hint_call">Call</string>
     <string name="title_history">History</string>
@@ -33,10 +32,6 @@
     <string name="search_provider_summary">Google and other search engines</string>
     <string name="settings_name">Device settings</string>
     <string name="settings_summary">Wi-Fi, battery, display, …</string>
-    <string name="timer_name">Timers</string>
-    <string name="timer_description">Examples: 5m, 1h 30m, 45s</string>
-    <string name="calculator_name">Math formulae</string>
-    <string name="calculator_description">Examples: 2+2, 3*(4-1), 80+20%</string>
     <string name="phone_name">Direct phone calls</string>
     <string name="phone_description">Type a phone number to call it</string>
     <string name="stub_application" translatable="false">App name</string>
@@ -70,21 +65,12 @@
     <string name="keyboard_suggestions">Enable autocomplete/suggestions</string>
     <string name="keyboard_suggestions_desc">Some keyboards ignore this setting.</string>
     <string name="keyboard_hide">Hide keyboard when touching outside the search bar</string>
-    <string name="history_hide_desc">Hide history and intro screen, turn on widgets</string>
+    <string name="history_hide_desc">Hide history and the intro screen</string>
     <string name="history_hide_name">Minimalistic UI</string>
     <string name="history_onclick_name">Show history when touching the home screen</string>
     <string name="history_onkeyboard_name">Show history with keyboard</string>
     <string name="history_onkeyboard_desc">Show history when software keyboard is visible</string>
     <string name="portrait_title">Force portrait mode</string>
-    <string name="lwp_touch">Send taps to wallpaper</string>
-    <string name="lwp_drag">Send drags to wallpaper</string>
-    <string name="lwp_drag_desc">For live wallpapers that react to finger movement</string>
-    <string name="wp_drag_animate">Scroll wallpaper</string>
-    <string name="wp_drag_animate_desc">Drag ← → to scroll wallpaper</string>
-    <string name="wp_animate_center">Center wallpaper</string>
-    <string name="wp_animate_center_desc">The wallpaper will return to center after scrolling</string>
-    <string name="wp_animate_sides">Stick wallpaper to a side</string>
-    <string name="wp_animate_sides_desc">The wallpaper will stick to the left or right after scrolling</string>
     <string name="icons_hide_main">Hide icons</string>
     <string name="icons_hide_desc">Useful on slow devices</string>
     <string name="search_providers_title">Select web search providers</string>
@@ -104,11 +90,6 @@
     <string name="search_provider_error_uri_cannot_be_handle">No app on your device can handle this URI.</string>
     <string name="search_provider_error_exists">A provider with this name already exists</string>
     <string name="history_mode_name">History sort order</string>
-    <string name="root_mode_desc">Adds a Hibernate option when long-pressing an app</string>
-    <string name="root_mode_name">Root mode (rooted devices only)</string>
-    <string name="widget_spacing_name">Space between widgets</string>
-    <string name="widget_spacing_desc">Horizontal and vertical space between widget cells in dp</string>
-    <string name="root_mode_error">Unable to gain root privileges.</string>
     <string name="freeze_history_name">Freeze history</string>
     <string name="freeze_history_warn">Are you sure you want to freeze history and turn off further updates? Your history will not change anymore.</string>
     <string name="icons_pack_name">Icon pack</string>
@@ -174,10 +155,7 @@
     <string name="menu_phone_create">Create contact…</string>
     <string name="toast_favorites_added">%s was added to favorites</string>
     <string name="enable_phone">Show incoming calls in history</string>
-    <string name="enable_phone_call_screening_summary">Requires setting KISS as your caller ID &amp; spam app</string>
-    <string name="enable_phone_call_screening_denied">Incoming calls can only be shown when KISS is your caller ID &amp; spam app</string>
     <string name="enable_app">Show newly installed apps in history</string>
-    <string name="enable_notification_history">Show apps with new notifications in history</string>
     <string name="enable_favorites_bar">Show favorites above search bar</string>
     <string name="exclude_favorites_apps">Exclude favorites from apps list</string>
     <string name="exclude_favorites_history">Exclude favorites from history</string>
@@ -218,18 +196,7 @@
     <string name="swap_kiss_button_with_menu">KISS button on the right</string>
     <string name="hide_search_bar_hint">Remove hint text from search bar</string>
     <!-- Widget strings, preference ID should not be translated -->
-    <string name="menu_widget_add">Add widget</string>
-    <string name="menu_widget_remove">Remove widget</string>
-    <string name="menu_widget_move">Move freely</string>
-    <string name="menu_widget_resize">Resize freely</string>
-    <string name="widget_move_hint">Drag the widget to a free grid cell. Back cancels the move.</string>
-    <string name="widget_resize_hint">Drag the widget to resize it. Back cancels the resize.</string>
     <string name="app_drawer_category">App drawer</string>
-    <string name="widget_grid_category">Widget grid</string>
-    <string name="widget_grid_columns">Widget grid columns</string>
-    <string name="widget_grid_columns_desc">Columns available when moving and resizing widgets</string>
-    <string name="widget_cell_height">Widget row height</string>
-    <string name="widget_cell_height_desc">Height of one widget grid row in dp</string>
     <string name="rate_the_app">Rate the app</string>
     <string name="history_settings_summary">Reset your history, freeze it, …</string>
     <string name="user_interface_summary">Themes, transparency, colors, icons and shapes</string>
@@ -261,8 +228,6 @@
     <string name="pref_show_untagged">Show \'Untagged\' entry in tags menu</string>
     <string name="unable_to_initialize_shortcuts">Unable to initialize shortcuts. Is KISS your default launcher?</string>
     <string name="apps_a_on_top">Show apps from A to Z, top to bottom</string>
-    <string name="notification_support">Display a dot on apps with notifications</string>
-    <string name="notification_dialog">Check KISS in the following menu to turn it on.</string>
     <string name="cant_pin_shortcut">Could not add shortcut. Is KISS your default launcher\?</string>
     <string name="copy_confirmation">Copied to clipboard</string>
     <string name="favorites_bar_size">Favorites bar size</string>
@@ -270,16 +235,11 @@
     <string name="favorites_per_row_desc">When there are more favorites, they are split over several rows</string>
     <string name="menu_size_down">Reduce</string>
     <string name="menu_size_up">Enlarge</string>
-    <string name="menu_widget_move_up">Move up</string>
-    <string name="menu_widget_move_down">Move down</string>
-    <string name="menu_widget_settings">Settings</string>
     <string name="lock_service_description">Lock screen from KISS Launcher</string>
     <string name="gesture_up_name">Action on swipe up</string>
     <string name="gesture_down_name">Action on swipe down</string>
     <string name="gesture_left_name">Action on swipe left</string>
     <string name="gesture_right_name">Action on swipe right</string>
-    <string name="enable_double_tap_to_lock">Double-tap to lock needs the Android Accessibility API. No data is processed, no data is stored. To use this feature, enable KISS in the following screen.</string>
-    <string name="double_tap_to_lock">Double tap to lock screen</string>
     <string name="gestures">Gestures</string>
     <!-- custom icon dialog -->
     <string name="custom_icon_hint">Filter by name</string>
@@ -360,8 +320,6 @@
     <string name="contact_action_default">Default (%s)</string>
     <string name="contact_action_none">Nothing</string>
     <string name="contact_action_sms">SMS</string>
-    <string name="always_default_web_search_on_enter">Enter key searches the web</string>
-    <string name="always_default_web_search_on_enter_desc">Instead of opening the first result</string>
     <string name="icons_themed_name">Themed icons</string>
     <string name="icons_themed_summary">Icons are tinted with system colors</string>
     <string name="export_settings_done">Settings exported to clipboard.</string>
@@ -408,14 +366,14 @@
     <string name="text_contrast">Text &amp; contrast</string>
     <string name="shapes">Shapes</string>
     <string name="system_bars">System bars</string>
-    <string name="home_screen_summary">Minimalistic UI, system bars, live wallpaper, …</string>
+    <string name="home_screen_summary">Minimalistic UI, system bars, and app alphabet</string>
     <string name="title_app_list">App list</string>
     <string name="app_list_summary">Order of the list of all apps</string>
     <string name="search_bar_summary">Keyboard behavior, search bar size and buttons, …</string>
     <string name="gestures_summary">Swipes, long press, double tap</string>
     <string name="gestures_hint">Gestures only work with Minimalistic UI, on empty areas of the home screen. Turn on Minimalistic UI in Home screen settings to configure them.</string>
     <string name="backup_restore_summary">Export or import your settings and tags</string>
-    <string name="system_summary">Default launcher, root mode, restart KISS</string>
+    <string name="system_summary">Default launcher, restart KISS</string>
     <string name="searchable_shortcuts_apps">Searchable shortcuts</string>
     <string name="searchable_shortcuts_apps_summary">Show every shortcut of these apps in search, not only pinned ones</string>
     <string name="reset_searchable_shortcuts_apps_warn">Do you really want to turn off searchable shortcuts for the selected apps?</string>

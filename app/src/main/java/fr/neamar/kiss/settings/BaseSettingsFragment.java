@@ -97,7 +97,7 @@ public abstract class BaseSettingsFragment extends PreferenceFragmentCompat impl
             if (preference instanceof PreferenceGroup) {
                 markSubscreens((PreferenceGroup) preference);
             } else if (preference.getFragment() != null) {
-                preference.setWidgetLayoutResource(R.layout.pref_subscreen_widget);
+                preference.setWidgetLayoutResource(R.layout.pref_subscreen_chevron);
             }
         }
     }

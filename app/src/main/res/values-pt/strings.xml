@@ -24,13 +24,9 @@
     <string name="theme_customize_default">Tema padrão</string>
     <string name="theme_shadow">Contorno do texto (sombra)</string>
     <string name="gestures">Gestos</string>
-    <string name="double_tap_to_lock">Toque duplo para bloquear o ecrã</string>
-    <string name="enable_double_tap_to_lock">Toque duas vezes para bloquear as necessidades da API de acessibilidade do Android. Nenhum dado é processado, nenhum dado é armazenado. Para usar esse recurso, ative o KISS no ecrã seguinte.</string>
     <string name="gesture_down_name">Ação ao deslizar para baixo</string>
     <string name="gesture_up_name">Ação ao deslizar para cima</string>
     <string name="lock_service_description">Bloquear ecrã a partir do KISS</string>
-    <string name="menu_widget_move_down">Mover para baixo</string>
-    <string name="menu_widget_move_up">Mover para cima</string>
     <string name="menu_size_up">Ampliar</string>
     <string name="menu_size_down">Reduzir</string>
     <string name="menu_app_store">Ver na loja</string>
@@ -40,8 +36,6 @@
     <string name="search_provider_toggle">Ligações para aceder aos serviços de pesquisa</string>
     <string name="search_results_options">Resultados da pesquisa</string>
     <string name="cant_pin_shortcut">Não foi possível criar o atalho. KISS é o launcher padrão\?</string>
-    <string name="notification_dialog">Assinale KISS no menu seguinte para ativar.</string>
-    <string name="notification_support">Mostrar ícone para aplicações com notificações</string>
     <string name="keyboard_suggestions">Ativar sugestões/preenchimento automático</string>
     <string name="swap_kiss_button_with_menu">Botão KISS à direita</string>
     <string name="contacts_call_on_click">Clique para ligar aos contactos</string>
@@ -63,10 +57,6 @@
     <string name="ctx_menu">Menu KISS</string>
     <string name="pref_toggle_tags_select">Etiquetas a mostrar no menu</string>
     <string name="screen_toggle_tags">Personalizar menu de etiquetas</string>
-    <string name="wp_animate_sides_desc">O papel de parede irá manter-se à esquerda ou à direita após deslizar</string>
-    <string name="wp_animate_sides">Lateralizar papel de parede</string>
-    <string name="wp_animate_center_desc">O papel de parede voltará ao centro após deslizar</string>
-    <string name="wp_animate_center">Centrar papel de parede</string>
     <string name="black_notification_icons">Mostrar ícones de notificação em preto</string>
     <string name="colors">Cores</string>
     <string name="shortcuts_no_host_permission">KISS não é o launcher principal e não consegue aceder aos seus atalhos.</string>
@@ -149,18 +139,10 @@
     <string name="icons_pack_name">Pacote de ícones (tema ADW.Launcher)</string>
     <string name="freeze_history_warn">Tem a certeza de que deseja congelar o histórico e desativar qualquer alteração futura\? O seu histórico não será mais alterado.</string>
     <string name="freeze_history_name">Congelar histórico</string>
-    <string name="root_mode_error">Não foi possível obter privilégios de root.</string>
-    <string name="root_mode_name">Modo root</string>
-    <string name="root_mode_desc">Se disponível, utilizar para hibernar aplicações</string>
     <string name="history_mode_name">Modo de histórico</string>
     <string name="search_providers_title">Selecionar fornecedores de pesquisa web</string>
     <string name="pref_hide_statusbar">Ocultar barra de estado</string>
     <string name="pref_hide_navbar">Ocultar barra de navegação</string>
-    <string name="wp_drag_animate_desc">Arrastar ← → para deslizar o papel de parede</string>
-    <string name="wp_drag_animate">Deslizar papel de parede</string>
-    <string name="lwp_drag_desc">Enviar múltiplas ações de toque</string>
-    <string name="lwp_drag">Emular ação de arrasto para o papel de parede</string>
-    <string name="lwp_touch">Enviar ações de toque ao papel de parede</string>
     <string name="search_provider_error_exists">Já existe um fornecedor com este nome</string>
     <string name="search_provider_error_url">Por favor utilize um URL válido</string>
     <string name="search_provider_error_placeholder">Por favor, utilize %s para o marcador de pesquisa</string>
@@ -176,8 +158,6 @@
     <string name="rate_the_app">Avaliar aplicação</string>
     <string name="transparent_favorites_bar">Barra de favoritos transparente</string>
     <string name="transparent_search_bar">Barra de pesquisa transparente</string>
-    <string name="menu_widget_remove">Remover widget</string>
-    <string name="menu_widget_add">Adicionar widget</string>
     <string name="large_search_bar">Barra de pesquisa maior</string>
     <string name="color_swatch_description_selected" tools:ignore="PluralsCandidate">Cor %1$d selecionada</string>
     <string name="color_swatch_description">Cor %1$d</string>
@@ -263,7 +243,6 @@
     <string name="shape_squircle">Quadrado arredondado</string>
     <string name="ui_item_open">Abrir “%1$s”</string>
     <string name="gesture_launch_pojo">Iniciar…</string>
-    <string name="always_default_web_search_on_enter">Ativar sempre o fornecedor padrão de pesquisa na web</string>
     <string name="results_size">Tamanho de exibição dos resultados</string>
     <string name="large_result_list_margins">Margens da lista maiores</string>
     <string name="color_system">Cores do Sistema</string>
@@ -288,13 +267,8 @@
     <string name="results_size_small">Pequeno</string>
     <string name="import_settings_upgrade_kiss">Atualize a aplicação KISS antes de importar as definições.</string>
     <string name="import_settings_version_missing">Não foi possível importar as definições. Não foi detetada uma cadeia de versão válida.</string>
-    <string name="ui_item_timer">Iniciar temporizador para %1$s</string>
-    <string name="timer_name">Iniciar temporizador</string>
-    <string name="timer_description">Exemplos: 5m, 1h 30 m, 45s</string>
     <string name="keyboard_hide">Ocultar teclado ao clicar na área de trabalho</string>
     <string name="shared_text_empty">Opa… o texto está vazio.</string>
-    <string name="enable_notification_history">Mostrar apps com novas notificações no histórico</string>
-    <string name="menu_widget_settings">Configurações</string>
     <string name="theme_opaque">Opaco</string>
     <string name="theme_night_mode">Tema escuro</string>
     <string name="history_time">Acedido no mesmo horário do dia</string>

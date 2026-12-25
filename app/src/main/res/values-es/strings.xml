@@ -29,9 +29,6 @@
     <string name="portrait_title">Forzar modo vertical</string>
     <string name="icons_hide_main">Ocultar íconos de apps</string>
     <string name="icons_hide_desc">Útil en dispositivos lentos</string>
-    <string name="root_mode_desc">Añade una opción de hibernación al mantener pulsada una app</string>
-    <string name="root_mode_name">Modo root (solo dispositivos rooteados)</string>
-    <string name="root_mode_error">No se pudieron conceder permisos de administrador.</string>
     <string name="alias_phone">marcar,llamar,teléfono</string>
     <string name="alias_contacts">contactos,personas,relaciones</string>
     <string name="alias_web">Internet, web, navegador</string>
@@ -110,8 +107,6 @@
     <string name="large_search_bar">Barra de búsqueda grande</string>
     <string name="transparent_search_bar">Barra de búsqueda transparente</string>
     <string name="transparent_favorites_bar">Barra de favoritos transparente</string>
-    <string name="menu_widget_add">Agregar widget</string>
-    <string name="menu_widget_remove">Borrar widget</string>
     <string name="rate_the_app">Valora la aplicación</string>
     <string name="search_providers_delete">Eliminar motores de búsqueda</string>
     <string name="custom_search_provider">Añadir motor de búsqueda</string>
@@ -125,11 +120,6 @@
     <string name="search_provider_error_placeholder">Por favor, usa %s para las consultas</string>
     <string name="search_provider_error_url">Por favor, usa un enlace válido</string>
     <string name="search_provider_error_exists">Ya existe un buscador con este nombre</string>
-    <string name="lwp_touch">Enviar toques al fondo de pantalla</string>
-    <string name="lwp_drag">Enviar arrastres al fondo de pantalla</string>
-    <string name="lwp_drag_desc">Para fondos de pantalla animados que reaccionan al movimiento de los dedos</string>
-    <string name="wp_drag_animate">Desplazar fondo de escritorio</string>
-    <string name="wp_drag_animate_desc">Arrastrar ← → para desplazar el fondo de pantalla</string>
     <string name="pref_hide_navbar">Ocultar barra de navegación</string>
     <string name="pref_hide_statusbar">Ocultar barra de estado</string>
     <string name="history_settings_summary">Restablecer o congelar el historial, …</string>
@@ -143,10 +133,6 @@
     <string name="enable_favorites_bar_summary_on">Mostrar favoritos encima de la barra de búsqueda</string>
     <string name="get_help">Obtener ayuda</string>
     <string name="permission_denied">Se denegó el acceso</string>
-    <string name="wp_animate_center">Centrar fondo de escritorio</string>
-    <string name="wp_animate_center_desc">El fondo de escritorio volverá al centro después de desplazar la pantalla</string>
-    <string name="wp_animate_sides">Pegar fondo de pantalla a un lado</string>
-    <string name="wp_animate_sides_desc">El fondo de escritorio se pegará a izquierda o derecha después de desplazar la pantalla</string>
     <string name="rounded_list">Esquinas redondeadas en lista de resultados</string>
     <string name="rounded_bars">Esquinas redondeadas de la barra de búsqueda y de favoritos</string>
     <string name="colors">Colores</string>
@@ -173,8 +159,6 @@
     <string name="contacts_call_on_click">Toca para llamar a los contactos</string>
     <string name="swap_kiss_button_with_menu">Botón KISS a la derecha</string>
     <string name="keyboard_suggestions">Habilitar autocompletar/sugerencias</string>
-    <string name="notification_support">Mostrar un punto en apps con notificaciones</string>
-    <string name="notification_dialog">Elige KISS a continuación para activarlo.</string>
     <string name="cant_pin_shortcut">No se pudo agregar el atajo. ¿KISS es el launcher predeterminado\?</string>
     <string name="search_results_options">Visualización de resultados</string>
     <string name="search_provider_toggle">Búsqueda web</string>
@@ -184,13 +168,9 @@
     <string name="menu_app_store">Ver en tienda</string>
     <string name="menu_size_down">Reducir</string>
     <string name="menu_size_up">Ampliar</string>
-    <string name="menu_widget_move_up">Mover arriba</string>
-    <string name="menu_widget_move_down">Mover abajo</string>
-    <string name="enable_double_tap_to_lock">Tocar dos veces para bloquear necesita de la API de accesibilidad de Android. No se procesan datos, no se almacenan datos. Para usar esta función, habilite KISS en la siguiente pantalla.</string>
     <string name="gesture_down_name">Acción al deslizar hacia abajo</string>
     <string name="gesture_up_name">Acción al deslizar hacia arriba</string>
     <string name="lock_service_description">Bloquear la pantalla desde KISS Launcher</string>
-    <string name="double_tap_to_lock">Tocar dos veces para bloquear la pantalla</string>
     <string name="gestures">Gestos</string>
     <string name="gesture_history">Mostrar el historial</string>
     <string name="gesture_apps">Mostrar la lista de las aplicaciones</string>
@@ -263,7 +243,6 @@
     <string name="shape_teardrop_random">Lágrima aleatoria</string>
     <string name="history_onkeyboard_name">Mostrar historial con teclado</string>
     <string name="gesture_launch_pojo">Lanzar…</string>
-    <string name="always_default_web_search_on_enter">La tecla Enter busca en la web</string>
     <string name="large_result_list_margins">Márgenes de lista más grandes</string>
     <string name="results_size">Tamaño de los resultados</string>
     <string name="icons_themed_summary">Los iconos se tiñen con los colores del sistema</string>
@@ -288,9 +267,7 @@
     <string name="tags_category">Etiquetas</string>
     <string name="tagged_result_sort_mode_name">Orden de clasificación para resultados etiquetados</string>
     <string name="tagged_result_sort_mode_default">Por defecto, como el modo historia</string>
-    <string name="enable_notification_history">Mostrar aplicaciones con nuevas notificaciones en el historial</string>
     <string name="history_time">A la misma hora del día</string>
-    <string name="menu_widget_settings">Configuración</string>
     <string name="shared_text_empty">Oops… El texto está vacío.</string>
     <string name="results_size_largest">El más grande</string>
     <string name="results_size_large">Grande</string>
@@ -302,9 +279,6 @@
     <string name="menu_private_space">Espacio Privado</string>
     <string name="result_highlighting_bold">Negrita</string>
     <string name="result_highlighting_italic">Itálica</string>
-    <string name="ui_item_timer">Iniciar temporizador para %1$s</string>
-    <string name="timer_name">Temporizadores</string>
-    <string name="timer_description">Ejemplos: 5m, 1h 30m, 45s</string>
     <string name="yes">Sí</string>
     <string name="no">No</string>
     <string name="keyboard_hide">Ocultar teclado al tocar fuera de la barra de búsqueda</string>
@@ -324,13 +298,10 @@
     <string name="auto_launch_single_result_desc">Cuando solo coincide un resultado, sin contar las búsquedas en la web y los números de teléfono</string>
     <string name="search_provider_summary">Google y otros motores de búsqueda</string>
     <string name="settings_summary">Wi-Fi, batería, pantalla, …</string>
-    <string name="calculator_name">Fórmulas matemáticas</string>
-    <string name="calculator_description">Ejemplos: 2+2, 3*(4-1), 80+20%</string>
     <string name="phone_name">Llamadas telefónicas directas</string>
     <string name="phone_description">Escribe un número de teléfono para llamarlo</string>
     <string name="reset_excluded_list_name">Restablecer esta lista</string>
     <string name="keyboard_suggestions_desc">Algunos teclados ignoran esta configuración.</string>
-    <string name="widget_spacing_name">Espacio entre widgets</string>
     <string name="settings_wifi">Wi-Fi</string>
     <string name="settings_bluetooth">Bluetooth</string>
     <string name="settings_cast">Enviar</string>
@@ -339,8 +310,6 @@
     <string name="menu_app_options">Opciones de la app</string>
     <string name="shortcut_pinned">«%s» anclado: ahora aparece en los resultados de búsqueda</string>
     <string name="shortcut_unpinned">«%s» desanclado: ya no aparece en los resultados de búsqueda</string>
-    <string name="enable_phone_call_screening_summary">Requiere configurar KISS como tu app de identificación de llamadas y llamadas no deseadas</string>
-    <string name="enable_phone_call_screening_denied">Las llamadas entrantes solo se pueden mostrar cuando KISS es tu app de identificación de llamadas y llamadas no deseadas</string>
     <string name="number_of_search_results">Número máximo de resultados de búsqueda</string>
     <string name="number_of_history_results">Número máximo de resultados del historial</string>
     <string name="black_notification_icons_summary">Para fondos de pantalla claros o un color de barra de estado claro</string>
@@ -360,7 +329,6 @@
     <string name="contact_action_default">Predeterminada (%s)</string>
     <string name="contact_action_none">Nada</string>
     <string name="contact_action_sms">SMS</string>
-    <string name="always_default_web_search_on_enter_desc">En lugar de abrir el primer resultado</string>
     <string name="range_preference_clamped">Valor limitado a %1$d…%2$d</string>
     <string name="range_preference_invalid">Introduce un número válido</string>
     <string name="title_appearance">Apariencia</string>

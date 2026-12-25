@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="wp_animate_center_desc">Hình nền sẽ trở về trung tâm sau khi cuộn</string>
-    <string name="wp_animate_center">Định tâm hình nền</string>
-    <string name="wp_drag_animate_desc">Kéo ← → để cuộn hình nền</string>
-    <string name="wp_drag_animate">Cuộn hình nền</string>
-    <string name="lwp_drag_desc">Gửi nhiều sự kiện cảm ứng</string>
-    <string name="lwp_drag">Giả lập sự kiện kéo cho hình nền</string>
-    <string name="lwp_touch">Gửi sự kiện cảm ứng đến hình nền</string>
     <string name="portrait_title">Bắt buộc chế độ dọc</string>
     <string name="history_onclick_name">Hiện lịch sử khi chạm</string>
     <string name="history_hide_name">Giao diện tối giản</string>
@@ -68,11 +61,9 @@
     <string name="theme_shadow">Đường viền văn bản (bóng)</string>
     <string name="custom_icon_preview">Xem trước</string>
     <string name="custom_icon_hint">Lọc theo tên</string>
-    <string name="enable_double_tap_to_lock">Để kích hoạt chế độ khóa màn hình bằng thao tác nhấn-đúp, bạn cần cấp thêm quyền. Hãy bật KISS trong màn hình sau.</string>
     <string name="lock_service_description">Khoá màn hình từ trình chạy KISS</string>
     <string name="copy_confirmation">Đã sao chép vào bảng ghi tạm</string>
     <string name="cant_pin_shortcut">Không thể thêm lối tắt. KISS có phải là trình chạy mặc định chưa\?</string>
-    <string name="notification_dialog">Chọn KISS trong lệnh đơn sau để bật chức năng này.</string>
     <string name="unable_to_initialize_shortcuts">Không thể khởi tạo lối tắt. KISS có phải là trình khởi chạy mặc định chưa\?</string>
     <string name="pref_show_untagged">Hiện các hành động chưa gắn thẻ</string>
     <string name="show_untagged">Hiện các mục chưa được gắn thẻ</string>
@@ -87,8 +78,6 @@
     <string name="permission_denied">Quyền đã bị từ chối</string>
     <string name="get_help">Tìm sự trợ giúp</string>
     <string name="user_interface_summary">Chủ đề, độ trong suốt và màu sắc</string>
-    <string name="menu_widget_remove">Gỡ tiện ích (widget)</string>
-    <string name="menu_widget_add">Đặt thêm tiện ích (widget)</string>
     <string name="hide_search_bar_hint">Xoá văn bản gợi ý ở thanh tìm kiếm</string>
     <string name="color_transparent_white">Trắng trong suốt</string>
     <string name="color_transparent_dark">Tối trong suốt</string>
@@ -122,14 +111,12 @@
     <string name="search_provider_deleted">Công cụ tìm kiếm đã được xóa bỏ.</string>
     <string name="search_provider_name">Tên công cụ</string>
     <string name="search_provider_default">Công cụ mặc định ứng với phím nhập</string>
-    <string name="root_mode_desc">Khi thích hợp, áp dụng chức năng này cho các ứng dụng vào chế độ ngủ đông</string>
     <string name="excluded_app_list_added">Ứng dụng đã bị loại trừ khỏi KISS. Vào KISS cài đặt để thiết lập lại</string>
     <string name="toast_hibernate_error">%s không ở trong chế độ ngủ đông.</string>
     <string name="toast_hibernate_completed">%s trong chế độ ngủ đông, khởi chạy lại để đánh thức ứng dụng.</string>
     <string name="history_settings_summary">Thiết lập lại lịch sử, đóng băng lịch sử,…</string>
     <string name="rounded_bars">Bo tròn các góc của thanh</string>
     <string name="search_provider_added">Công cụ tìm kiếm đã được thêm vào danh sách.</string>
-    <string name="wp_animate_sides_desc">Ốp hình nền theo cạnh trái hay phải sau khi cuộn</string>
     <string name="icons_category">Biểu tượng</string>
     <string name="gesture_long_press_name">Thao tác khi nhấn và giữ</string>
     <string name="custom_name_set_default">Tên mặc định</string>
@@ -144,16 +131,12 @@
     <string name="theme_customize_default">Theo mặc định của chủ đề</string>
     <string name="default_icon">biểu tượng mặc định</string>
     <string name="gestures">Cử chỉ</string>
-    <string name="double_tap_to_lock">Nhấn đúp để khóa màn hình</string>
     <string name="gesture_right_name">Thao tác khi vuốt phải</string>
     <string name="gesture_left_name">Thao tác khi vuốt trái</string>
     <string name="gesture_down_name">Thao tác khi vuốt xuống</string>
     <string name="gesture_up_name">Thao tác khi vuốt lên</string>
-    <string name="menu_widget_move_down">Dời xuống</string>
-    <string name="menu_widget_move_up">Dời lên</string>
     <string name="menu_size_up">Phóng to</string>
     <string name="menu_size_down">Giảm</string>
-    <string name="notification_support">Hiện dấu chấm trên ứng dụng có thông báo</string>
     <string name="show_history">Hiển thị lịch sử</string>
     <string name="shortcuts_no_host_permission">KISS không phải là trình chạy mặc định vì vậy không thể truy cập các lối tắt.</string>
     <string name="black_notification_icons">Biểu tượng thanh thông báo màu đen</string>
@@ -222,8 +205,6 @@
     <string name="settings_airplane">Chế độ máy bay</string>
     <string name="settings_prefix">"Cài đặt: "</string>
     <string name="alias_contacts">danhba,nguoi,quanhe</string>
-    <string name="root_mode_error">Không thu được quyền truy cập ưu tiên (root).</string>
-    <string name="root_mode_name">Chế độ root</string>
     <string name="history_mode_name">Chế độ lịch sử</string>
     <string name="search_provider_error_url">Vui lòng sử dụng URL hợp lệ</string>
     <string name="search_provider_error_char">Vui lòng không dùng ký tự |</string>
@@ -235,7 +216,6 @@
     <string name="search_providers_title">Chọn công cụ tìm kiếm</string>
     <string name="icons_hide_desc">Hữu ích với các thiết bị chậm</string>
     <string name="icons_hide_main">Ẩn biểu tượng</string>
-    <string name="wp_animate_sides">Ốp cạnh hình nền</string>
     <string name="exclude_favorites_history">Loại trừ yêu thích khỏi mục lịch sử</string>
     <string name="exclude_favorites_apps">Loại trừ yêu thích khỏi danh sách ứng dụng</string>
     <string name="import_settings_dialog">Thao tác này sẽ ghi đè cài đặt và thẻ hiện tại của bạn bằng nội dung khay nhớ tạm. Các thẻ hiện có sẽ bị LOẠI BỎ. Bạn có chắc không\?</string>
@@ -263,5 +243,4 @@
     <string name="shape_octagon">Bát giác</string>
     <string name="ui_item_open">Mở \"%1$s\"</string>
     <string name="gesture_launch_pojo">Chạy…</string>
-    <string name="always_default_web_search_on_enter">Luôn gọi ứng dụng tìm kiếm web mặc định khi nhập</string>
 </resources>

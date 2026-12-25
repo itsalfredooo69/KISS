@@ -40,9 +40,6 @@
     <string name="menu_app_details">Alkalmazás információ</string>
     <string name="menu_app_uninstall">Eltávolítás</string>
     <string name="theme_name">Téma</string>
-    <string name="root_mode_desc">Ha elérhető, használja az alkalmazások hibernálásához</string>
-    <string name="root_mode_name">Root mód</string>
-    <string name="root_mode_error">Nem sikerült root jogot szerezni.</string>
     <string name="menu_app_hibernate">Hibernálás</string>
     <string name="toast_hibernate_completed">%s hibernálva lett, újbóli megnyitás a felébresztéshez.</string>
     <string name="toast_hibernate_error">%s hibernálása sikertelen volt.</string>
@@ -87,15 +84,6 @@
     <string name="custom_search_provider">Webes keresésszolgáltató hozzáadása</string>
     <string name="search_provider_reset">Webes keresésszolgáltatók visszaállítása</string>
     <string name="search_provider_reset_desc">Biztos benne, hogy visszaállítja a keresésszolgáltatók listáját\?</string>
-    <string name="lwp_touch">Érintési események küldése a háttérképnek</string>
-    <string name="lwp_drag">Húzási esemény emulálása a háttérkép számára</string>
-    <string name="lwp_drag_desc">Több érintési esemény küldése</string>
-    <string name="wp_drag_animate">Háttérkép görgetése</string>
-    <string name="wp_drag_animate_desc">Húzza ← → a háttérkép görgetéséhez</string>
-    <string name="wp_animate_center">Háttérkép középre igazítása</string>
-    <string name="wp_animate_center_desc">Görgetés után a háttérkép visszakerül középre</string>
-    <string name="wp_animate_sides">Oldalhoz tapadó háttérkép</string>
-    <string name="wp_animate_sides_desc">A háttérkép görgetés után a bal vagy jobb oldalhoz tapad</string>
     <string name="settings_excluded_apps">Kizárt bejegyzések</string>
     <string name="ui_excluded_from_history_apps">Az előzményekből kizárt alkalmazások megtekintése vagy szerkesztése</string>
     <string name="contacts_call_on_click">Kattintson a névjegyek hívásához</string>
@@ -118,7 +106,6 @@
     <string name="history_adaptive">Használathoz igazodó</string>
     <string name="history_frequency">Gyakran elérve</string>
     <string name="history_frecency">Legutóbb gyakran elérve</string>
-    <string name="enable_double_tap_to_lock">Koppintson duplán a zároláshoz, és szüksége van az Android Kisegítő lehetőségek API-jára. Nem dolgozunk fel adatokat, nem tárolunk adatokat. A funkció használatához engedélyezze a KISS funkciót a következő képernyőn.</string>
     <string name="lock_service_description">Képernyő lezárása a KISS kezdőképernyőből</string>
     <string name="pref_fav_tags_select">Kedvencek sávjában megjelenítendő címkék</string>
     <string name="menu_exclude_history">az előzményekből</string>
@@ -152,16 +139,12 @@
     <string name="theme_customize_default">Téma alapértelmezés</string>
     <string name="theme_shadow">Szöveg körvonal (árnyék)</string>
     <string name="gestures">Gesztusok</string>
-    <string name="double_tap_to_lock">Dupla koppintásra a képernyő lezárása</string>
     <string name="gesture_down_name">Művelet lehúzáskor</string>
     <string name="gesture_up_name">Művelet felhúzáskor</string>
-    <string name="menu_widget_move_down">Lentebb helyezés</string>
-    <string name="menu_widget_move_up">Fentebb helyezés</string>
     <string name="menu_size_up">Növelés</string>
     <string name="menu_size_down">Csökkentés</string>
     <string name="menu_app_store">Megtekintés áruházban</string>
     <string name="copy_confirmation">Vágólapra másolva</string>
-    <string name="notification_support">Pont megjelenítése az értesítésekkel rendelkező alkalmazásokon</string>
     <string name="swap_kiss_button_with_menu">KISS-gomb a bal oldalon</string>
     <string name="pref_hide_circle_desc">A gombok ugyanúgy működni fognak, csak láthatatlanok lesznek.</string>
     <string name="pref_hide_circle">A KISS-kör és a hárompontos menü elrejtése</string>
@@ -179,8 +162,6 @@
     <string name="rate_the_app">Alkalmazás értékelése</string>
     <string name="transparent_favorites_bar">Átlátszó kedvenc-sáv</string>
     <string name="transparent_search_bar">Átlátszó keresősáv</string>
-    <string name="menu_widget_remove">Widget eltávolítása</string>
-    <string name="menu_widget_add">Widget hozzáadása</string>
     <string name="large_search_bar">Nagyobb keresősáv</string>
     <string name="color_transparent">Átlátszó</string>
     <string name="color_transparent_white">Áttetsző fehér</string>
@@ -199,7 +180,6 @@
     <string name="exclude_favorites_history">Kedvencek kizárása az előzményekből</string>
     <string name="enable_favorites_bar">Kedvencek megjelenítése a keresősáv felett</string>
     <string name="rounded_list">Lista sarkainak lekerekítése</string>
-    <string name="notification_dialog">A következő menüben válassza ki a KISS-t és kapcsolja be.</string>
     <string name="rounded_bars">Sáv sarkainak lekerekítése</string>
     <string name="gesture_long_press_name">Művelet nyomva tartáskor</string>
     <string name="theme_wallpaper">Háttérkép</string>
@@ -265,7 +245,6 @@
     <string name="shape_teardrop_bottom_left">Könnycsepp balra lent</string>
     <string name="history_onkeyboard_name">Előzmények megjelenítése billentyűzettel</string>
     <string name="history_onkeyboard_desc">Mutasd meg a történelmet, amikor a szoftver billentyűzet látható</string>
-    <string name="always_default_web_search_on_enter">Mindig aktiválja az alapértelmezett webes keresési szolgáltatót az Enter billentyűvel</string>
     <string name="search_provider_error_uri_cannot_be_handle">A megadott URI-t egyetlen alkalmazás sem tudja kezelni az eszközön.</string>
     <string name="menu_shortcut_pin">Gyorsparancs kitűzése</string>
     <string name="color_system">A rendszer színei</string>

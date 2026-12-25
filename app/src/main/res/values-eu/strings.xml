@@ -1,23 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="lwp_drag_desc">Bidali hainbat ukipen-ekintza</string>
-    <string name="lwp_touch">Bidali ukipen-ekintzak horma-paperera</string>
-    <string name="lwp_drag">Emulatu arrastatze-ekintza horma-paperarentzat</string>
-    <string name="enable_double_tap_to_lock">\"Ukitu birritan blokeatzeko\" gaitzeko, baimen gehigarria eman behar duzu: gaitu KISS hurrengo pantailan.</string>
-    <string name="wp_animate_sides">Mantendu horma-papera alde batean</string>
-    <string name="double_tap_to_lock">Ukitu birritan pataila blokeatzeko</string>
     <string name="gesture_up_name">Ekintza hatza gorantz pasatzerakoan</string>
     <string name="gesture_down_name">Ekintza hatza beherantz pasatzerakoan</string>
     <string name="lock_service_description">KISS abiarazlearen blokeatutako pantaila</string>
-    <string name="menu_widget_move_down">Eraman behera</string>
-    <string name="menu_widget_move_up">Eraman gora</string>
     <string name="menu_size_up">Handitu</string>
     <string name="menu_size_down">Txikitu</string>
     <string name="copy_confirmation">Arbelera kopiatu da</string>
     <string name="cant_pin_shortcut">Ezin izan da lasterbidea gehitu. Zure lehenetsitako abiarazlea KISS da\?</string>
     <string name="unable_to_initialize_shortcuts">Ezin izan dira lasterbideak hasieratu. Zure lehenetsitako abiarazlea KISS da\?</string>
-    <string name="notification_dialog">Egiaztatu KISS hurrengo menuan aktibatzeko.</string>
-    <string name="notification_support">Bistaratu puntu bat jakinarazpenak dituzten aplikazioetan</string>
     <string name="pref_show_untagged">Erakutsi etiketatu gabeko ekintza</string>
     <string name="show_untagged">Erakutsi etiketatu gabekoak</string>
     <string name="show_history">Erakutsi historia</string>
@@ -44,8 +34,6 @@
     <string name="user_interface_summary">Gaiak, gardentasuna eta koloreak</string>
     <string name="history_settings_summary">Berrezarri historia, izoztu, …</string>
     <string name="rate_the_app">Baloratu aplikazioa</string>
-    <string name="menu_widget_remove">Kendu widget-a</string>
-    <string name="menu_widget_add">Gehitu widget-a</string>
     <string name="swap_kiss_button_with_menu">KISS botoia eskuinean</string>
     <string name="rounded_bars">Barra-izkin biribilduak</string>
     <string name="rounded_list">Zerrenda-izkin biribilduak</string>
@@ -130,9 +118,6 @@
     <string name="icons_pack_name">Ikono-paketea (ADW.Abiarazle gaia)</string>
     <string name="freeze_history_warn">Ziur historia izoztu eta eguneraketak itzali nahi dituzula\? Historia ez da gehiago aldatuko.</string>
     <string name="freeze_history_name">Izoztu historia</string>
-    <string name="root_mode_name">Admin modua</string>
-    <string name="root_mode_error">Ezin izan da administratzaile-baimenik eskuratu.</string>
-    <string name="root_mode_desc">Erabilgarri badago, erabili aplikazioak hibernatzeko</string>
     <string name="history_mode_name">Historia modua</string>
     <string name="search_provider_error_exists">Izen hau duen hornitzailea badago</string>
     <string name="search_provider_error_url">Erabili baliozko URLa</string>
@@ -152,12 +137,7 @@
     <string name="custom_search_provider">Gehitu bilaketa-hornitzailea</string>
     <string name="icons_hide_desc">Gailu moteletarako baliagarria</string>
     <string name="icons_hide_main">Ezkutatu ikonoak</string>
-    <string name="wp_animate_sides_desc">Horma-papera ezkerrean edo eskuinean mantenduko da korritu ondoren</string>
     <string name="ui_item_visit">Joan: “%1$s”</string>
-    <string name="wp_animate_center_desc">Horma-papera erdigunera itzuliko da korritu ondoren</string>
-    <string name="wp_animate_center">Zentratu horma-papera</string>
-    <string name="wp_drag_animate_desc">Arrastatu ← → horma-papera korritzeko</string>
-    <string name="wp_drag_animate">Korritu horma-papera</string>
     <string name="portrait_title">Behartu modu bertikala</string>
     <string name="history_onclick_name">Erakutsi historia ukitzerakoan</string>
     <string name="history_hide_name">EI minimalista</string>
@@ -263,5 +243,4 @@
     <string name="shape_teardrop_random">Ausaz</string>
     <string name="ui_item_open">Ireki \"%1$s\"</string>
     <string name="gesture_launch_pojo">Abiarazi…</string>
-    <string name="always_default_web_search_on_enter">Ireki lehenetsitako web bilaketa hornitzailea beti enter sakatzean</string>
 </resources>

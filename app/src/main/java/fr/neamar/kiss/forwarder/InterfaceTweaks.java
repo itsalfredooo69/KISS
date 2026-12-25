@@ -29,12 +29,14 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.preference.PreferenceManager;
 
+import java.util.List;
+
 
 import fr.neamar.kiss.MainActivity;
 import fr.neamar.kiss.R;
+import fr.neamar.kiss.utils.ViewGroupUtils;
 import fr.neamar.kiss.UIColors;
 import fr.neamar.kiss.result.TagDummyResult;
-import fr.neamar.kiss.utils.ViewGroupUtils;
 
 // Deals with any settings in the "User Interface" setting sub-screen
 public class InterfaceTweaks extends Forwarder {

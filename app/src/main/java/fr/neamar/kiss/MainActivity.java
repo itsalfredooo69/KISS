@@ -332,7 +332,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, V
         }));
 
         // Fixes bug when dropping onto a textEdit widget which can cause a NPE
-        // This fix should be on ALL TextEdit Widgets !!!
+        // This fix should be on ALL text edit views !!!
         // See : https://stackoverflow.com/a/23483957
         searchEditText.setOnDragListener((v, event) -> true);
 
@@ -962,12 +962,18 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, V
             isDisplayingKissBar = false;
             kissBar.setVisibility(View.GONE);
             pendingAlphabetSection = null;
+            boolean hadText = !TextUtils.isEmpty(searchEditText.getText());
             if (clearSearchText) {
                 clearSearchText();
             }
             list.setFastScrollEnabled(false);
             appDrawerIndex.clear();
             updateAppDrawerIndex();
+            // Clearing text already starts the appropriate query from the text listener.
+            // An empty app list needs an explicit history/empty-query refresh instead.
+            if (clearSearchText && !hadText) {
+                updateSearchRecords(false, "");
+            }
         }
         forwarderManager.onDisplayKissBar(display);
     }
@@ -1170,7 +1176,6 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, V
         return insets == null || insets.isVisible(WindowInsetsCompat.Type.ime());
     }
 
-    @Override
     public void hideKeyboard() {
         showKeyboardOnFocus = null;
         searchEditText.removeCallbacks(retryShowKeyboard);
@@ -1191,7 +1196,6 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, V
         }
     }
 
-    @Override
     public void applyScrollSystemUi() {
         systemUiVisibilityHelper.applyScrollSystemUi();
     }

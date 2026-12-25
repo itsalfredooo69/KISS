@@ -34,9 +34,6 @@
     <string name="icons_hide_desc">Naudinga lėtuose įrenginiuose</string>
     <string name="search_providers_title">Pasirinkti žiniatinklio paieškos teikėjus</string>
     <string name="history_mode_name">Istorijos rėžimas</string>
-    <string name="root_mode_desc">Jei įmanoma, naudokite tai programėlėms užmigdyti</string>
-    <string name="root_mode_name">Šakninis rėžimas</string>
-    <string name="root_mode_error">Negalima gauti šakninio rėžimo privilegijų.</string>
     <string name="freeze_history_name">Užšaldyti istoriją</string>
     <string name="freeze_history_warn">Ar tikrai norite įšaldyti istoriją ir išjungti tolesnius atnaujinimus\? Jūsų istorija nebebus keičiama.</string>
     <string name="icons_pack_name">Programėlių piktogramos (ADW.Launcher tema)</string>
@@ -110,15 +107,9 @@
     <string name="transparent_favorites_bar">Permatomas mėgstamųjų laukelis</string>
     <string name="large_search_bar">Didesnis paieškos laukelis</string>
     <string name="main_color">Pirminė spalva</string>
-    <string name="menu_widget_add">Pridėti valdiklį</string>
-    <string name="menu_widget_remove">Pašalinti valdiklį</string>
     <string name="rate_the_app">Įvertinti programėlę</string>
     <string name="custom_search_provider">Pridėti žiniatinklio paieškos teikėją</string>
     <string name="search_providers_delete">Ištrinti žiniatinklio paieškos teikėjus</string>
-    <string name="wp_animate_sides_desc">Po slinkimo ekrano paveikslėlis prilips prie kairės arba dešinės ekrano pusės</string>
-    <string name="wp_animate_sides">Necentruoti ekrano paveikslėlio</string>
-    <string name="wp_animate_center_desc">Po slinkimo ekrano paveikslėlis grįš į centrą</string>
-    <string name="wp_animate_center">Centruoti ekrano paveikslėlį</string>
     <string name="keyboard_suggestions">Įgalinti automatinį užbaigimą/pasiūlymus</string>
     <string name="ui_excluded_from_history_apps">Peržiūrėti arba redaguoti į istoriją neįtraukiamas programas</string>
     <string name="search_provider_toggle">Nuorodos į žiniatinklio paieškos paslaugų teikėjus</string>
@@ -130,17 +121,11 @@
     <string name="theme_separator">Rezultatų skyriklis</string>
     <string name="custom_icon_preview">Peržiūra</string>
     <string name="custom_icon_hint">Filtruoti pagal pavadinimą</string>
-    <string name="double_tap_to_lock">Dukart palieskite, kad užrakintumėte ekraną</string>
-    <string name="enable_double_tap_to_lock">Norėdami įjungti užrakinimą dvigubu bakstelėjimu, turėsite suteikti papildomų leidimų: įgalinkite KISS šiame ekrane.</string>
     <string name="gesture_right_name">Veiksmas perbraukus į dešinę</string>
     <string name="gesture_left_name">Veiksmas perbraukus į kairę</string>
     <string name="gesture_down_name">Veiksmas perbraukus žemyn</string>
     <string name="gesture_up_name">Veiksmas perbraukus aukštyn</string>
-    <string name="menu_widget_move_down">Judėti žemyn</string>
-    <string name="menu_widget_move_up">Judėti aukštyn</string>
     <string name="cant_pin_shortcut">Nepavyko pridėti sparčiosios nuorodos. Ar KISS yra jūsų numatytoji paleidimo programa\?</string>
-    <string name="notification_dialog">Šiame meniu pažymėkite KISS, kad jį įjungtumėte.</string>
-    <string name="notification_support">Rodyti taškelį prie programų su pranešimais</string>
     <string name="unable_to_initialize_shortcuts">Nepavyksta inicijuoti nuorodų. Ar KISS yra jūsų numatytoji paleidimo programa\?</string>
     <string name="show_untagged">Rodyti nepažymėtas</string>
     <string name="pref_tags_menu_dismiss">Uždaryti žymų meniu po pasirinkimo</string>
@@ -181,10 +166,6 @@
     <string name="search_provider_reset_desc">Ar norite iš naujo nustatyti paieškos teikėjų sąrašą\?</string>
     <string name="search_provider_default">Numatytasis žiniatinklio paieškos teikėjas įvedant</string>
     <string name="search_provider_reset">Iš naujo nustatyti žiniatinklio paieškos teikėjus</string>
-    <string name="wp_drag_animate_desc">Vilkite ← →, kad paslinktumėte ekrano paveikslėlį</string>
-    <string name="lwp_drag_desc">Perduoti kelis lietimo įvykius vienu metu</string>
-    <string name="lwp_drag">Imituoti ekrano paveikslėlio vilkimą</string>
-    <string name="lwp_touch">Perduoti prisilietimus į ekrano paveikslėlį</string>
     <string name="theme_shadow">Teksto kontūras (šešėlis)</string>
     <string name="copy_confirmation">Nukopijuota į iškarpinę</string>
     <string name="rounded_bars">Suapvalinti juostos kampai</string>
@@ -206,7 +187,6 @@
     <string name="ctx_menu">KISS meniu</string>
     <string name="title_favorites">Mėgstamiausiųjų nustatymai</string>
     <string name="pref_hide_navbar">Slėpti naršymo juostą</string>
-    <string name="wp_drag_animate">Slenkantis ekrano paveikslėlis</string>
     <string name="custom_name_rename">Pervadinti</string>
     <string name="menu_app_rename">Pervadinti</string>
     <string name="theme_wallpaper">Ekrano paveikslėlis</string>
@@ -264,6 +244,5 @@
     <string name="ui_item_open">Atidaryti „%1$s“</string>
     <string name="gesture_launch_pojo">Paleisti…</string>
     <string name="results_size">Rezultatų atvaizdo dydis</string>
-    <string name="always_default_web_search_on_enter">Visada naudokite numatytąjį žiniatinklio paieškos paslaugų teikėją įvedant</string>
     <string name="large_result_list_margins">Didesnės sąrašo paraštės</string>
 </resources>
