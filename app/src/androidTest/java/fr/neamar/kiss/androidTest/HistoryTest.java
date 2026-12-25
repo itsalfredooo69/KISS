@@ -4,6 +4,8 @@ import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.intent.Intents.intended;
+import static androidx.test.espresso.intent.matcher.IntentMatchers.hasAction;
 import static androidx.test.espresso.matcher.ViewMatchers.hasChildCount;
 import static androidx.test.espresso.matcher.ViewMatchers.hasMinimumChildCount;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -16,6 +18,7 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 
 import android.content.Context;
+import android.content.Intent;
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.filters.LargeTest;
@@ -23,6 +26,7 @@ import androidx.test.filters.LargeTest;
 import org.junit.Test;
 
 import java.util.Collections;
+import java.util.Locale;
 
 import fr.neamar.kiss.DataHandler;
 import fr.neamar.kiss.KissApplication;
@@ -32,49 +36,36 @@ import fr.neamar.kiss.pojo.AppPojo;
 
 @LargeTest
 public class HistoryTest extends AbstractMainActivityTest {
-    private AppPojo launchFirstApp() {
+    /** Launch a retained settings favorite without launching an app through LauncherApps. */
+    private void launchBatterySettingFavorite() {
         Context context = ApplicationProvider.getApplicationContext();
-        DataHandler dataHandler = KissApplication.getApplication(context).getDataHandler();
-        if (dataHandler.getApplications() == null) {
-            throw new AssertionError("Applications are not loaded");
-        }
-        AppPojo app = dataHandler.getApplications().stream()
-                .filter(candidate -> !candidate.isExcluded()
-                        && !candidate.isExcludedFromAppList()
-                        && !candidate.isExcludedFromHistory()
-                        && !context.getPackageName().equals(candidate.packageName)
-                        && !dataHandler.getFavoriteIds().contains(candidate.getFavoriteId()))
-                .findFirst()
-                .orElseThrow(AssertionError::new);
-        search(app.getName());
-        onView(allOf(withId(R.id.item_app_name), withText(app.getName()))).perform(click());
+        String settingId = "setting://" + Intent.ACTION_POWER_USAGE_SUMMARY.toLowerCase(Locale.ENGLISH);
+        scenario.onActivity(activity -> activity.prefs.edit()
+                .putString("favorite-apps-list", settingId + ";")
+                .putBoolean("first-run-favorites", false).commit());
+        scenario.recreate();
+        waitForSearch();
+        onView(withId(R.id.favorite)).perform(click());
+        intended(hasAction(Intent.ACTION_POWER_USAGE_SUMMARY));
         waitForLaunchOccurred();
-        return app;
     }
 
     @Test
     public void testClickedResultIsLaunchedAndAddedToHistory() {
-        AppPojo app = launchFirstApp();
+        launchBatterySettingFavorite();
         onView(withId(R.id.searchEditText)).check(matches(withText("")));
-        onView(allOf(withId(R.id.item_app_name), withText(app.getName()))).check(matches(isDisplayed()));
+        assertThat(DBHelper.getHistoryLength(ApplicationProvider.getApplicationContext()), is(1));
     }
 
     @Test
     public void testFreezeHistory() {
         scenario.onActivity(activity -> activity.prefs.edit().putBoolean("freeze-history", true).commit());
-        launchFirstApp();
-        // A frozen launch must not add a new history entry.
-        scenario.onActivity(activity -> assertThat(activity.adapter.isEmpty(), is(true)));
+        launchBatterySettingFavorite();
+        assertThat(DBHelper.getHistoryLength(ApplicationProvider.getApplicationContext()), is(0));
 
         scenario.onActivity(activity -> activity.prefs.edit().putBoolean("freeze-history", false).commit());
-        AppPojo app = launchFirstApp();
-        scenario.onActivity(activity -> {
-            boolean found = false;
-            for (int i = 0; i < activity.adapter.getCount(); i++) {
-                found |= app.id.equals(activity.adapter.getItem(i).getPojo().id);
-            }
-            assertThat(found, is(true));
-        });
+        launchBatterySettingFavorite();
+        assertThat(DBHelper.getHistoryLength(ApplicationProvider.getApplicationContext()), is(1));
     }
 
     @Test

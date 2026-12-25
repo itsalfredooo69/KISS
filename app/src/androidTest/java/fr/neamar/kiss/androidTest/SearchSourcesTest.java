@@ -1,6 +1,7 @@
 package fr.neamar.kiss.androidTest;
 
 import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.hasChildCount;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -39,8 +40,13 @@ public class SearchSourcesTest extends AbstractMainActivityTest {
     @Test
     public void testTextSearchExcludesObsoleteSources() {
         // These queries used to produce calculator, timer, phone, web, or settings rows.
-        for (String query : new String[]{"2+2", "5m", "0123456789", "batter", "blahblah"}) {
-            search(query);
+        String[] queries = {"2+2", "5m", "0123456789", "batter", "blahblah"};
+        for (int i = 0; i < queries.length; i++) {
+            if (i > 0) {
+                onView(withId(R.id.clearButton)).perform(click());
+                waitForSearch();
+            }
+            search(queries[i]);
             assertOnlyAllowedResults();
         }
     }

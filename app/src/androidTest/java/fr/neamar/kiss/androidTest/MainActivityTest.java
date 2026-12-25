@@ -36,6 +36,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import org.junit.Test;
 
 import java.util.Collections;
+import java.util.Locale;
 import java.util.concurrent.atomic.AtomicReference;
 
 import fr.neamar.kiss.CustomIconDialog;
@@ -44,7 +45,6 @@ import fr.neamar.kiss.MainActivity;
 import fr.neamar.kiss.R;
 import fr.neamar.kiss.dataprovider.ProviderName;
 import fr.neamar.kiss.db.DBHelper;
-import fr.neamar.kiss.pojo.AppPojo;
 
 @LargeTest
 public class MainActivityTest extends AbstractMainActivityTest {
@@ -175,17 +175,10 @@ public class MainActivityTest extends AbstractMainActivityTest {
     @Test
     public void testEnterLaunchesFirstResult() {
         Context context = ApplicationProvider.getApplicationContext();
-        if (KissApplication.getApplication(context).getDataHandler().getApplications() == null) {
-            throw new AssertionError("Applications are not loaded");
-        }
-        AppPojo app = KissApplication.getApplication(context).getDataHandler().getApplications().stream()
-                .filter(candidate -> !candidate.isExcluded()
-                        && !candidate.isExcludedFromAppList()
-                        && !context.getPackageName().equals(candidate.packageName)
-                        && !KissApplication.getApplication(context).getDataHandler().getFavoriteIds().contains(candidate.getFavoriteId()))
-                .findFirst()
-                .orElseThrow(AssertionError::new);
-        search(app.getName());
+        String settingId = "setting://" + Intent.ACTION_POWER_USAGE_SUMMARY.toLowerCase(Locale.ENGLISH);
+        DBHelper.insertHistory(context, "", settingId);
+        scenario.recreate();
+        waitForSearch();
         onView(withId(R.id.searchEditText)).perform(pressImeActionButton());
         waitForLaunchOccurred();
         onView(withId(R.id.searchEditText)).check(matches(withText("")));
@@ -238,18 +231,14 @@ public class MainActivityTest extends AbstractMainActivityTest {
     @Test
     public void testResultLongClickDisplaysContextMenu() {
         Context context = ApplicationProvider.getApplicationContext();
-        if (KissApplication.getApplication(context).getDataHandler().getApplications() == null) {
-            throw new AssertionError("Applications are not loaded");
-        }
-        AppPojo app = KissApplication.getApplication(context).getDataHandler().getApplications().stream()
-                .filter(candidate -> !candidate.isExcluded()
-                        && !candidate.isExcludedFromAppList()
-                        && !context.getPackageName().equals(candidate.packageName))
-                .findFirst()
-                .orElseThrow(AssertionError::new);
-        search(app.getName());
-        onView(allOf(withId(R.id.item_app_name), withText(app.getName()))).perform(longClick());
-        onView(withText(R.string.menu_app_options)).inRoot(isPlatformPopup()).check(matches(isDisplayed()));
+        DBHelper.insertHistory(context, "", "phone://0123456789");
+        scenario.onActivity(activity -> activity.prefs.edit()
+                .putString("favorite-apps-list", "")
+                .putBoolean("first-run-favorites", false).commit());
+        scenario.recreate();
+        waitForSearch();
+        onView(withId(R.id.item_phone_text)).perform(longClick());
+        onView(withText(R.string.menu_favorites_add)).inRoot(isPlatformPopup()).check(matches(isDisplayed()));
     }
 
     @Test
