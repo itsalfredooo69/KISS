@@ -32,11 +32,12 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 import fr.neamar.kiss.db.DBHelper;
+import fr.neamar.kiss.icons.DotIconPack;
 import fr.neamar.kiss.icons.IconPack;
 import fr.neamar.kiss.icons.SystemIconPack;
 import fr.neamar.kiss.pojo.AppPojo;
@@ -57,7 +58,7 @@ public class IconsHandler {
 
     private static final String TAG = IconsHandler.class.getSimpleName();
     // map with available icons packs
-    private final HashMap<String, String> iconsPacks = new HashMap<>();
+    private final Map<String, String> iconsPacks = new LinkedHashMap<>();
 
     private final PackageManager pm;
     private final Context baseContext;
@@ -394,6 +395,7 @@ public class IconsHandler {
      * Scan for installed icons packs
      */
     private void loadAvailableIconsPacks() {
+        iconsPacks.put(DotIconPack.PACKAGE_NAME, baseContext.getString(R.string.icons_pack_dot_name));
 
         List<ResolveInfo> launcherThemes = pm.queryIntentActivities(new Intent("fr.neamar.kiss.THEMES"), PackageManager.GET_META_DATA);
         List<ResolveInfo> adwLauncherThemes = pm.queryIntentActivities(new Intent("org.adw.launcher.THEMES"), PackageManager.GET_META_DATA);

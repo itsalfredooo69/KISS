@@ -9,6 +9,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.drawable.AdaptiveIconDrawable;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.InsetDrawable;
 import android.net.Uri;
@@ -366,14 +367,14 @@ public class ContactsResult extends CallResult<ContactsPojo> {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && pojo.phone == null && pojo.getContactData() != null) {
             ContactsContract.QuickContact.showQuickContact(
                     context,
-                    getViewBounds(v),
+                    (Rect) null,
                     contactUri,
                     null,
                     pojo.getContactData().getMimeType());
         } else {
             ContactsContract.QuickContact.showQuickContact(
                     context,
-                    getViewBounds(v),
+                    (Rect) null,
                     contactUri,
                     ContactsContract.QuickContact.MODE_LARGE,
                     null);
@@ -395,7 +396,6 @@ public class ContactsResult extends CallResult<ContactsPojo> {
     private void launchIm(final Context context, final View view, final ContactData contactData) {
         Intent intent = MimeTypeUtils.getRegisteredIntentByMimeType(context, contactData.getMimeType(), contactData.getId(), contactData.getIdentifier());
         if (intent != null) {
-            setSourceBounds(intent, view);
             context.startActivity(intent);
         }
     }

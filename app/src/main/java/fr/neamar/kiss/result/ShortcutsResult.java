@@ -168,7 +168,6 @@ public class ShortcutsResult extends ResultWithTags<ShortcutPojo> {
             // Pre-oreo shortcuts
             try {
                 Intent intent = Intent.parseUri(pojo.intentUri, 0);
-                setSourceBounds(intent, v);
                 context.startActivity(intent);
             } catch (Exception e) {
                 // Application was just removed?

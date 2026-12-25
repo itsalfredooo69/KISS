@@ -162,14 +162,8 @@ public class DataHandler implements SharedPreferences.OnSharedPreferenceChangeLi
 
     private IProvider<?> getProviderInstance(Context context, ProviderName providerName) {
         switch (providerName) {
-            case CALCULATOR:
-                return new CalculatorProvider(PreferenceManager.getDefaultSharedPreferences(context));
-            case TIMER:
-                return new TimerProvider(context);
             case PHONE:
                 return new PhoneProvider(context);
-            case SEARCH:
-                return new SearchProvider(context);
             case SETTINGS:
                 return new SettingsProvider(context);
             case TAGS:
@@ -349,13 +343,18 @@ public class DataHandler implements SharedPreferences.OnSharedPreferenceChangeLi
      * @param searcher the searcher currently running
      */
     public void requestResults(String query, Searcher searcher) {
-        for (ProviderEntry entry : this.providers.values()) {
-            if (searcher.isCancelled())
+        // Text search is deliberately limited to launchable content. PHONE and
+        // SETTINGS remain available to explicit history/favorite flows, but must
+        // never contribute phone or settings rows to a text query.
+        ProviderName[] searchProviders = {APPS, CONTACTS, SHORTCUTS};
+        for (ProviderName providerName : searchProviders) {
+            if (searcher.isCancelled()) {
                 break;
-            if (entry.provider == null)
-                continue;
-            // Retrieve results for query:
-            entry.provider.requestResults(query, searcher);
+            }
+            ProviderEntry entry = this.providers.get(providerName);
+            if (entry != null && entry.provider != null) {
+                entry.provider.requestResults(query, searcher);
+            }
         }
     }
 
@@ -1043,9 +1042,6 @@ public class DataHandler implements SharedPreferences.OnSharedPreferenceChangeLi
      */
     public void addPhoneNumberToHistory(String phoneNumber) {
         if (TextUtils.isEmpty(phoneNumber)) {
-            return;
-        }
-        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean("enable-phone-history", false)) {
             return;
         }
         PhoneProvider phoneProvider = (PhoneProvider) getProvider(PHONE);

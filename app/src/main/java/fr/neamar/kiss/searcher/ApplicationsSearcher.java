@@ -56,15 +56,11 @@ public class ApplicationsSearcher extends Searcher {
     }
 
     @Override
-    protected void onPostExecute(Void param) {
-        super.onPostExecute(param);
-
-        MainActivity activity = activityWeakReference.get();
-        if (activity == null)
-            return;
-
-        // Build sections for fast scrolling
+    protected void afterResultsDisplayed(MainActivity activity) {
+        // Build sections only after the adapter contains this search's actual order.
         activity.adapter.buildSections();
+        activity.updateAppDrawerIndex();
+        activity.jumpToPendingAlphabetSection();
     }
 
     /**

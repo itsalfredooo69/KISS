@@ -15,7 +15,6 @@
     <color name="kiss_icon_background_neutral">#F0F0F0</color>
     <color name="kiss_icon_foreground">#5daf61</color>
     <color name="kiss_notification_bar_color">@color/kiss_green</color>
-    <color name="kiss_notification_dot_color">@color/kiss_green</color>
 
 <!--    colors used for day and night themes-->
     <color name="list_separator">#e0e0e0</color>

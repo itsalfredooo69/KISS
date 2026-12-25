@@ -10,8 +10,6 @@
     <string name="title_history">تنظیمات تاریخچه</string>
     <string name="menu_settings">تنظیمات دستگاه …</string>
     <string name="contacts_name">مخاطبین</string>
-    <string name="search_name">ارائه دهندگان جستجوی وب</string>
-    <string name="settings_name">تنظیمات دستگاه</string>
     <string name="main_menu">فهرست</string>
     <string name="main_clear">پاک کردن نوار جستجو</string>
     <string name="main_kiss">نمایش موارد دلخواه و لیست برنامه ها</string>
@@ -28,7 +26,6 @@
     <string name="ui_excluded_apps">برنامه های مستثنی از KISS را مشاهده یا ویرایش کنید</string>
     <string name="settings_excluded_apps">برنامه های مستثنی</string>
     <string name="reset_excluded_apps_warn">آیا واقعاً می خواهید لیست برنامه های مستثنی را دوباره تنظیم کنید؟</string>
-    <string name="search_provider_toggle">پیوندها به ارائه دهندگان جستجوی وب</string>
     <string name="search_results_options">نتایج جستجو</string>
     <string name="contacts_call_on_click">برای تماس با مخاطبین ضربه بزنید</string>
     <string name="title_providers">جستجوی تنظیمات</string>

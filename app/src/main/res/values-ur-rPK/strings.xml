@@ -14,9 +14,6 @@
     <string name="contacts_name">روابط</string>
     <string name="contacts_call_on_click">روابط کو کال ملانے کے لیے دبائیں</string>
     <string name="search_results_options">تلاش کرنے کے نتائج</string>
-    <string name="search_name">ویب پر تلاش کرنے والے مہیا کنندگان</string>
-    <string name="search_provider_toggle">ویب پر تلاش کرنے والے مہیا کنندگان کے رے لنک</string>
-    <string name="settings_name">آلاتی ترتیبات</string>
     <string name="main_menu">فہرست</string>
     <string name="main_clear">تلاش کرنے والے خانے کو خالی کریں</string>
     <string name="main_kiss">ایپس کی فہرست دکھائی جائے</string>
@@ -26,7 +23,6 @@
     <string name="settings_excluded_apps">خارج کیے گئے ایپس</string>
     <string name="title_favorites">پسندیدہ کی ترتیبات</string>
     <string name="history_favorites_summary">اپنی پسندیدگی کو متروک کریں، پسندیدگی کے خانے کو ہٹائیں، …</string>
-    <string name="title_wallpaper">لائیو والپیپر سے تعامل</string>
     <string name="freeze_history_summary">تاریخ کو ویسے کا ویسا ہی رہنے دیا جائے جب تک کہ غیر منتخب نہ کی جائے</string>
     <string name="enable_favorites_bar_summary_off">فقط تبھی پسندیدہ دکھائے جائیں جب کِس کو دبایا جائے</string>
     <string name="enable_favorites_bar_summary_on">پسندیدگی کو سرچ کے خانے کے اوپر دکھایا جائے</string>

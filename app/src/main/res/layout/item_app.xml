@@ -18,17 +18,7 @@
             android:contentDescription="@null"
             tools:src="@drawable/ic_launcher_white" />
 
-        <ImageView
-            android:id="@+id/item_notification_dot"
-            android:layout_width="?attr/resultNotificationDotSize"
-            android:layout_height="?attr/resultNotificationDotSize"
-            android:layout_gravity="top|end"
-            android:contentDescription="@null"
-            android:src="@drawable/notification_dot"
-            android:visibility="gone"
-            tools:layout_height="@dimen/result_notification_dot_size"
-            tools:layout_width="@dimen/result_notification_dot_size"
-            tools:visibility="visible" />
+
     </FrameLayout>
 
     <LinearLayout
@@ -39,7 +29,7 @@
         android:gravity="center_vertical"
         android:orientation="vertical">
 
-        <TextView
+        <TextView android:fontFamily="@font/source_code_pro_bold"
             android:id="@+id/item_app_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -58,7 +48,7 @@
             tools:ignore="RtlSymmetry,UnusedAttribute"
             tools:text="@string/stub_application" />
 
-        <TextView
+        <TextView android:fontFamily="@font/source_code_pro_bold"
             android:id="@+id/item_app_tag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

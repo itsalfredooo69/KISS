@@ -171,21 +171,19 @@ public class ListPopup extends PopupWindow {
         if (distanceToBottom > linearLayout.getMeasuredHeight()) {
             // show below anchor
             yOffset = relativeAnchorPos;
-            setAnimationStyle(R.style.PopupAnimationTop);
         } else if (distanceToBottom >= distanceToTop) {
             // show below anchor with scroll depending on menu height
             yOffset = relativeAnchorPos;
             int menuHeight = Math.min(distanceToBottom, linearLayout.getMeasuredHeight());
             setHeight(menuHeight);
-            setAnimationStyle(R.style.PopupAnimationTop);
         } else {
             // show above anchor with scroll depending on menu height
             int menuHeight = Math.min(distanceToTop, linearLayout.getMeasuredHeight());
             yOffset = relativeAnchorPos - menuHeight;
             setHeight(menuHeight);
-            setAnimationStyle(R.style.PopupAnimationBottom);
         }
 
+        setAnimationStyle(0);
         showAsDropDown(anchor, xOffset, yOffset);
     }
 

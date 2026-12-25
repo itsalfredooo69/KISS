@@ -5,7 +5,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
-import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Handler;
@@ -77,8 +76,6 @@ public abstract class Result<T extends Pojo> {
             return new AppResult(parent, (AppPojo) pojo);
         else if (pojo instanceof ContactsPojo)
             return new ContactsResult(parent, (ContactsPojo) pojo);
-        else if (pojo instanceof SearchPojo)
-            return new SearchResult((SearchPojo) pojo);
         else if (pojo instanceof SettingPojo)
             return new SettingsResult((SettingPojo) pojo);
         else if (pojo instanceof PhonePojo)
@@ -94,18 +91,16 @@ public abstract class Result<T extends Pojo> {
     public static int getItemViewType(Result<?> result) {
         if (result instanceof AppResult)
             return 0;
-        else if (result instanceof SearchResult)
-            return 1;
         else if (result instanceof ContactsResult)
-            return 2;
+            return 1;
         else if (result instanceof SettingsResult)
-            return 3;
+            return 2;
         else if (result instanceof PhoneResult)
-            return 4;
+            return 3;
         else if (result instanceof ShortcutsResult)
-            return 5;
+            return 4;
         else if (result instanceof TagDummyResult)
-            return 6;
+            return 5;
         else
             return -1;
     }
@@ -234,10 +229,13 @@ public abstract class Result<T extends Pojo> {
         try {
             // get the normalized first letter of the pojo
             // Ensure accented characters are never displayed. (É => E)
-            String ch = Character.toString((char) pojo.normalizedName.codePoints[0]);
+            if (pojo.normalizedName == null || pojo.normalizedName.codePoints.length == 0) {
+                return "-";
+            }
+            String ch = new String(Character.toChars(pojo.normalizedName.codePoints[0]));
             // convert to uppercase otherwise lowercase a -z will be sorted
             // after upper A-Z
-            return ch.toUpperCase(Locale.getDefault());
+            return ch.toUpperCase(Locale.ROOT);
         } catch (ArrayIndexOutOfBoundsException e) {
             // Normalized name is empty.
             return "-";
@@ -376,16 +374,22 @@ public abstract class Result<T extends Pojo> {
             Pojo recordLaunchPojo = getPojoForRecordLaunch(context);
             KissApplication.getApplication(context).getDataHandler().addToHistory(recordLaunchPojo.getHistoryId());
         }
-        // Record the launch after some period,
-        // * to ensure the animation runs smoothly
-        // * to avoid a flickering -- launchOccurred will refresh the list
-        // Thus TOUCH_DELAY * 3
+        long delay = KissApplication.TOUCH_DELAY * 3L;
+        if (delay <= 0) {
+            if (queryInterface != null) {
+                queryInterface.launchOccurred();
+            }
+            return;
+        }
+        // Retain the optional delay for nonzero configurations. With the revamped
+        // launcher's zero delay, cleanup happens synchronously instead of posting a
+        // no-op delayed callback.
         Handler handler = new Handler(Looper.getMainLooper());
         handler.postDelayed(() -> {
             if (queryInterface != null) {
                 queryInterface.launchOccurred();
             }
-        }, KissApplication.TOUCH_DELAY * 3);
+        }, delay);
     }
 
     @NonNull
@@ -566,25 +570,11 @@ public abstract class Result<T extends Pojo> {
         return prefs.getBoolean("tags-visible", true);
     }
 
-    protected void setSourceBounds(@NonNull Intent intent, @Nullable View view) {
-        intent.setSourceBounds(getViewBounds(view));
-    }
-
-    @Nullable
-    protected Rect getViewBounds(@Nullable View view) {
-        if (view != null) {
-            return view.getClipBounds();
-        }
-        return null;
-    }
-
     protected void setTranscriptModeAlwaysScroll(RecordAdapter adapter) {
-        // We'll need to reset the list view to its previous transcript mode,
-        // but it has to happen *after* the keyboard is hidden, otherwise scroll will be reset
-        // Let's wait for half a second, that's ugly but we don't have any other option :(
-        final Handler handler = new Handler(Looper.getMainLooper());
-        handler.postDelayed(() -> adapter.updateTranscriptMode(AbsListView.TRANSCRIPT_MODE_ALWAYS_SCROLL), 500);
+        adapter.updateTranscriptMode(AbsListView.TRANSCRIPT_MODE_ALWAYS_SCROLL);
     }
+
+
 
     protected void setTranscriptModeDisabled(RecordAdapter adapter) {
         adapter.updateTranscriptMode(AbsListView.TRANSCRIPT_MODE_DISABLED);

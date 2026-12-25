@@ -2,16 +2,13 @@ package fr.neamar.kiss.result;
 
 import static fr.neamar.kiss.dataprovider.ProviderName.APPS;
 
-import android.app.ActivityOptions;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.LauncherApps;
 import android.content.pm.ShortcutInfo;
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
@@ -48,12 +45,9 @@ import fr.neamar.kiss.IconsHandler;
 import fr.neamar.kiss.KissApplication;
 import fr.neamar.kiss.MainActivity;
 import fr.neamar.kiss.R;
-import fr.neamar.kiss.UIColors;
 import fr.neamar.kiss.adapter.RecordAdapter;
 import fr.neamar.kiss.dataprovider.ShortcutsProvider;
 import fr.neamar.kiss.icons.IconPack;
-import fr.neamar.kiss.loader.PackageNameFilter;
-import fr.neamar.kiss.notification.NotificationListener;
 import fr.neamar.kiss.pojo.AppPojo;
 import fr.neamar.kiss.pojo.ShortcutPojo;
 import fr.neamar.kiss.searcher.QueryInterface;
@@ -97,7 +91,6 @@ public class AppResult extends ResultWithTags<AppPojo> {
             appIcon.setImageDrawable(null);
         }
 
-        displayNotificationDot(context, view, false);
 
         return view;
     }
@@ -246,23 +239,9 @@ public class AppResult extends ResultWithTags<AppPojo> {
     @Override
     public void inflateFavorite(@NonNull Context context, @NonNull View favoriteView) {
         super.inflateFavorite(context, favoriteView);
-        displayNotificationDot(context, favoriteView, true);
     }
 
-    private void displayNotificationDot(Context context, View view, boolean isFavorite) {
-        String packageKey = getPackageKey();
 
-        SharedPreferences notificationPrefs = context.getSharedPreferences(NotificationListener.NOTIFICATION_PREFERENCES_NAME, Context.MODE_PRIVATE);
-        ImageView notificationView = view.findViewById(R.id.item_notification_dot);
-        notificationView.setVisibility(notificationPrefs.contains(packageKey) ? View.VISIBLE : View.GONE);
-        notificationView.setTag(packageKey);
-        int dotColor = UIColors.getNotificationDotColor(context, isFavorite);
-        notificationView.setColorFilter(dotColor);
-    }
-
-    private String getPackageKey() {
-        return pojo.getPackageKey();
-    }
 
     @Override
     public ListPopup getPopupMenu(final Context context, final RecordAdapter parent, final View parentView) {
@@ -308,10 +287,6 @@ public class AppResult extends ResultWithTags<AppPojo> {
             adapter.add(new ListPopup.Item(context, R.string.menu_app_uninstall));
         }
 
-        // append root menu if available
-        if (KissApplication.getApplication(context).getRootHandler().isRootActivated()) {
-            adapter.add(new ListPopup.Item(context, R.string.menu_app_hibernate));
-        }
     }
 
     @Override
@@ -324,9 +299,6 @@ public class AppResult extends ResultWithTags<AppPojo> {
             return true;
         } else if (stringId == R.string.menu_app_uninstall) {
             launchUninstall(context);
-            return true;
-        } else if (stringId == R.string.menu_app_hibernate) {
-            hibernate(context);
             return true;
         } else if (stringId == R.string.menu_exclude) {
             final int EXCLUDE_HISTORY_ID = 0;
@@ -467,16 +439,7 @@ public class AppResult extends ResultWithTags<AppPojo> {
         }
     }
 
-    private void hibernate(Context context) {
-        String msg = context.getResources().getString(R.string.toast_hibernate_completed);
-        if (!KissApplication.getApplication(context).getRootHandler().hibernateApp(pojo.packageName)) {
-            msg = context.getResources().getString(R.string.toast_hibernate_error);
-        } else {
-            KissApplication.getApplication(context).getDataHandler().reload(new PackageNameFilter(pojo.packageName), APPS);
-        }
 
-        Toast.makeText(context, String.format(msg, pojo.getName()), Toast.LENGTH_SHORT).show();
-    }
 
     /**
      * Open an activity to uninstall the current package
@@ -517,27 +480,7 @@ public class AppResult extends ResultWithTags<AppPojo> {
         try {
             LauncherApps launcher = ContextCompat.getSystemService(context, LauncherApps.class);
             assert launcher != null;
-            Rect sourceBounds = null;
-            Bundle opts = null;
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                // We're on a modern Android and can display activity animations
-                // If AppResult, find the icon
-                View potentialIcon = v.findViewById(R.id.item_app_icon);
-                if (potentialIcon == null) {
-                    // If favorite, find the icon
-                    potentialIcon = v.findViewById(R.id.favorite);
-                }
-
-                if (potentialIcon != null) {
-                    sourceBounds = getViewBounds(potentialIcon);
-
-                    // If we got an icon, we create options to get a nice animation
-                    opts = ActivityOptions.makeClipRevealAnimation(potentialIcon, 0, 0, potentialIcon.getMeasuredWidth(), potentialIcon.getMeasuredHeight()).toBundle();
-                }
-            }
-
-            launcher.startMainActivity(getClassName(), pojo.userHandle.getRealHandle(), sourceBounds, opts);
+            launcher.startMainActivity(getClassName(), pojo.userHandle.getRealHandle(), null, null);
         } catch (ActivityNotFoundException | NullPointerException | SecurityException e) {
             Log.w(TAG, "Unable to launch activity", e);
             // Application was just removed?
@@ -546,17 +489,7 @@ public class AppResult extends ResultWithTags<AppPojo> {
         }
     }
 
-    @Nullable
-    @Override
-    protected Rect getViewBounds(@Nullable View view) {
-        if (view == null) {
-            return null;
-        }
 
-        int[] location = new int[2];
-        view.getLocationOnScreen(location);
-        return new Rect(location[0], location[1], location[0] + view.getWidth(), location[1] + view.getHeight());
-    }
 
     public String getComponentName() {
         return pojo.getComponentName();

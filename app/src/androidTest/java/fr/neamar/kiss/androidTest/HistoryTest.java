@@ -26,6 +26,7 @@ import androidx.test.filters.LargeTest;
 import org.junit.Test;
 
 import java.util.Collections;
+import java.util.Locale;
 
 import fr.neamar.kiss.DataHandler;
 import fr.neamar.kiss.KissApplication;
@@ -35,31 +36,36 @@ import fr.neamar.kiss.pojo.AppPojo;
 
 @LargeTest
 public class HistoryTest extends AbstractMainActivityTest {
-    private void launchBatterySetting() {
-        search("batter");
-        onView(withText("Battery")).perform(click());
+    /** Launch a retained settings favorite without launching an app through LauncherApps. */
+    private void launchBatterySettingFavorite() {
+        Context context = ApplicationProvider.getApplicationContext();
+        String settingId = "setting://" + Intent.ACTION_POWER_USAGE_SUMMARY.toLowerCase(Locale.ENGLISH);
+        scenario.onActivity(activity -> activity.prefs.edit()
+                .putString("favorite-apps-list", settingId + ";")
+                .putBoolean("first-run-favorites", false).commit());
+        scenario.recreate();
+        waitForSearch();
+        onView(withId(R.id.favorite)).perform(click());
         waitForLaunchOccurred();
     }
 
     @Test
     public void testClickedResultIsLaunchedAndAddedToHistory() {
-        launchBatterySetting();
+        launchBatterySettingFavorite();
         intended(hasAction(Intent.ACTION_POWER_USAGE_SUMMARY));
         onView(withId(R.id.searchEditText)).check(matches(withText("")));
-        onView(withId(R.id.item_setting_name)).check(matches(withText("Battery")));
+        assertThat(DBHelper.getHistoryLength(ApplicationProvider.getApplicationContext()), is(1));
     }
 
     @Test
     public void testFreezeHistory() {
         scenario.onActivity(activity -> activity.prefs.edit().putBoolean("freeze-history", true).commit());
-        launchBatterySetting();
-        // The list is hidden, not emptied, when there is no history
-        // The hidden list still holds the "batter" results, Battery saver included
-        onView(allOf(withId(R.id.item_setting_name), withText("Battery"))).check(matches(not(isDisplayed())));
+        launchBatterySettingFavorite();
+        assertThat(DBHelper.getHistoryLength(ApplicationProvider.getApplicationContext()), is(0));
 
         scenario.onActivity(activity -> activity.prefs.edit().putBoolean("freeze-history", false).commit());
-        launchBatterySetting();
-        onView(withId(R.id.item_setting_name)).check(matches(withText("Battery")));
+        launchBatterySettingFavorite();
+        assertThat(DBHelper.getHistoryLength(ApplicationProvider.getApplicationContext()), is(1));
     }
 
     @Test
@@ -105,7 +111,7 @@ public class HistoryTest extends AbstractMainActivityTest {
             onView(withId(R.id.whiteLauncherButton)).perform(click());
 
             search(settings.getName());
-            onView(withId(R.id.item_search_text)).check(matches(isDisplayed()));
+            onView(withId(android.R.id.empty)).check(matches(isDisplayed()));
             onView(allOf(withId(R.id.item_app_name), withText(settings.getName()))).check(doesNotExist());
         } finally {
             // The provider outlives the activity, restore it for the next tests

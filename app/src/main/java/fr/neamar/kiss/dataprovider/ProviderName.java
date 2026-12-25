@@ -4,10 +4,7 @@ public enum ProviderName {
     APPS(true, "app"),
     CONTACTS(true, "contacts"),
     SHORTCUTS(true, "shortcuts"),
-    CALCULATOR(false, "calculator"),
-    TIMER(false, "timer"),
     PHONE(false, "phone"),
-    SEARCH(false, "search"),
     SETTINGS(false, "settings"),
     TAGS(false, "tags");
 

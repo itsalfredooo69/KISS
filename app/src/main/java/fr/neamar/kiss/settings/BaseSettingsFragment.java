@@ -8,6 +8,7 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
@@ -18,8 +19,6 @@ import fr.neamar.kiss.DataHandler;
 import fr.neamar.kiss.KissApplication;
 import fr.neamar.kiss.R;
 import fr.neamar.kiss.SettingsActivity;
-import fr.neamar.kiss.preference.AddSearchProviderPreference;
-import fr.neamar.kiss.preference.AddSearchProviderPreferenceDialogFragment;
 import fr.neamar.kiss.preference.ColorPreference;
 import fr.neamar.kiss.preference.ColorPreferenceDialogFragment;
 import fr.neamar.kiss.preference.DialogShowingPreference;
@@ -45,6 +44,10 @@ public abstract class BaseSettingsFragment extends PreferenceFragmentCompat impl
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        RecyclerView recyclerView = view.findViewById(androidx.preference.R.id.recycler_view);
+        if (recyclerView != null) {
+            recyclerView.setItemAnimator(null);
+        }
         Bundle args = getArguments();
         String key = args == null ? null : args.getString(ARG_SCROLL_TO_KEY);
         if (key != null) {
@@ -94,7 +97,7 @@ public abstract class BaseSettingsFragment extends PreferenceFragmentCompat impl
             if (preference instanceof PreferenceGroup) {
                 markSubscreens((PreferenceGroup) preference);
             } else if (preference.getFragment() != null) {
-                preference.setWidgetLayoutResource(R.layout.pref_subscreen_widget);
+                preference.setWidgetLayoutResource(R.layout.pref_subscreen_chevron);
             }
         }
     }
@@ -160,8 +163,6 @@ public abstract class BaseSettingsFragment extends PreferenceFragmentCompat impl
             dialogFragment = DialogShowingPreferenceDialogFragment.newInstance(preference.getKey());
         } else if (preference instanceof ColorPreference) {
             dialogFragment = ColorPreferenceDialogFragment.newInstance(preference.getKey());
-        } else if (preference instanceof AddSearchProviderPreference) {
-            dialogFragment = AddSearchProviderPreferenceDialogFragment.newInstance(preference.getKey());
         }
 
         if (dialogFragment == null) {

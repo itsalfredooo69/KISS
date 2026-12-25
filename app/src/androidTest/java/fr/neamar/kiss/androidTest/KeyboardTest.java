@@ -5,12 +5,14 @@ import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.actionWithAssertions;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 
+import android.content.Intent;
 import android.view.InputDevice;
 import android.view.MotionEvent;
+
+import java.util.Locale;
 
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -30,6 +32,7 @@ import org.junit.Test;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import fr.neamar.kiss.R;
+import fr.neamar.kiss.db.DBHelper;
 
 @LargeTest
 public class KeyboardTest extends AbstractMainActivityTest {
@@ -57,12 +60,18 @@ public class KeyboardTest extends AbstractMainActivityTest {
                 .edit().putBoolean("display-keyboard", true).commit();
     }
 
+    private void startAsHomeWithBatteryHistory() {
+        String batteryId = "setting://" + Intent.ACTION_POWER_USAGE_SUMMARY.toLowerCase(Locale.ENGLISH);
+        DBHelper.insertHistory(ApplicationProvider.getApplicationContext(), "", batteryId);
+        startAsHome();
+    }
+
     private void openSearchResult() {
         // Actually leave KISS: drop the stub that keeps every intent inside it
         Intents.release();
         Intents.init();
-        search("batter");
-        onView(withText("Battery")).perform(click());
+        // Settings are available through the explicit history flow, not text search.
+        onView(withId(R.id.item_setting_name)).perform(click());
         assertThat(device.wait(Until.gone(By.pkg(getKissPackage()).depth(0)), 10_000), is(true));
     }
 
@@ -91,7 +100,7 @@ public class KeyboardTest extends AbstractMainActivityTest {
 
     @Test
     public void testKeyboardOnStartDisabledAfterResultThenHome() {
-        startAsHome();
+        startAsHomeWithBatteryHistory();
         openSearchResult();
         pressHome();
         assertKeyboardVisible(false);
@@ -99,7 +108,7 @@ public class KeyboardTest extends AbstractMainActivityTest {
 
     @Test
     public void testKeyboardOnStartDisabledAfterResultThenBack() {
-        startAsHome();
+        startAsHomeWithBatteryHistory();
         openSearchResult();
         pressBackToKiss();
         assertKeyboardVisible(false);
@@ -118,7 +127,7 @@ public class KeyboardTest extends AbstractMainActivityTest {
     @Test
     public void testKeyboardOnStartEnabledAfterResultThenHome() {
         enableKeyboardOnStart();
-        startAsHome();
+        startAsHomeWithBatteryHistory();
         openSearchResult();
         pressHome();
         assertKeyboardVisible(true);
@@ -127,7 +136,7 @@ public class KeyboardTest extends AbstractMainActivityTest {
     @Test
     public void testKeyboardOnStartEnabledAfterResultThenBack() {
         enableKeyboardOnStart();
-        startAsHome();
+        startAsHomeWithBatteryHistory();
         openSearchResult();
         pressBackToKiss();
         assertKeyboardVisible(true);

@@ -20,7 +20,6 @@ public abstract class CallResult<T extends Pojo> extends Result<T> {
 
     public void launchCall(Context context, View v, String phone) {
         Intent phoneIntent = new Intent(Intent.ACTION_CALL, Uri.parse("tel:" + Uri.encode(phone)));
-        setSourceBounds(phoneIntent, v);
         phoneIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
         // Make sure we have permission to call someone as this is considered a dangerous permission
@@ -46,7 +45,6 @@ public abstract class CallResult<T extends Pojo> extends Result<T> {
 
     protected void launchMessaging(Context context, View v, String phone) {
         Intent messageIntent = new Intent(Intent.ACTION_SENDTO, Uri.parse("sms:" + Uri.encode(phone)));
-        setSourceBounds(messageIntent, v);
         messageIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(messageIntent);
     }

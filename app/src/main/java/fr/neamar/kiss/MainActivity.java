@@ -3,8 +3,6 @@ package fr.neamar.kiss;
 import static android.content.res.Configuration.UI_MODE_NIGHT_MASK;
 import static android.view.HapticFeedbackConstants.LONG_PRESS;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -27,6 +25,8 @@ import android.text.TextUtils;
 import android.view.*;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AbsListView;
+import android.widget.ListView;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.PopupWindow;
 import android.widget.Toast;
@@ -45,20 +45,19 @@ import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import fr.neamar.kiss.adapter.RecordAdapter;
-import fr.neamar.kiss.broadcast.IncomingCallHandler;
-import fr.neamar.kiss.dataprovider.simpleprovider.SearchProvider;
-import fr.neamar.kiss.forwarder.ForwarderManager;
-import fr.neamar.kiss.pojo.SearchPojo;
+import fr.neamar.kiss.pojo.AppPojo;
 import fr.neamar.kiss.result.Result;
+import fr.neamar.kiss.forwarder.ForwarderManager;
 import fr.neamar.kiss.searcher.QueryInterface;
 import fr.neamar.kiss.searcher.SearchHandler;
 import fr.neamar.kiss.searcher.Searcher;
 import fr.neamar.kiss.settings.SettingsFragment;
-import fr.neamar.kiss.ui.AnimatedListView;
-import fr.neamar.kiss.ui.KeyboardScrollHider;
+import fr.neamar.kiss.ui.AlphabetIndexView;
 import fr.neamar.kiss.ui.ListPopup;
 import fr.neamar.kiss.ui.SearchEditText;
 import fr.neamar.kiss.utils.Log;
@@ -67,7 +66,7 @@ import fr.neamar.kiss.utils.Permission;
 import fr.neamar.kiss.utils.SystemUiVisibilityHelper;
 import fr.neamar.kiss.utils.TrimmingTextChangedListener;
 
-public class MainActivity extends AppCompatActivity implements QueryInterface, KeyboardScrollHider.KeyboardHandler, View.OnTouchListener {
+public class MainActivity extends AppCompatActivity implements QueryInterface, View.OnTouchListener {
     private static final Handler GC_HANDLER = new Handler(Looper.getMainLooper());
     private static final Runnable GC_AFTER_LOAD = () -> AsyncTask.THREAD_POOL_EXECUTOR.execute(System::gc);
 
@@ -95,8 +94,13 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
     /**
      * Main list view
      */
-    public AnimatedListView list;
+    public ListView list;
     public View listContainer;
+    /** Alphabetical index shown only while browsing the integrated app list. */
+    public AlphabetIndexView appDrawerIndex;
+    public AlphabetIndexView homeAlphabetIndex;
+    private int listPaddingStart;
+    private int listPaddingEnd;
     /**
      * View to display when list is empty
      */
@@ -104,7 +108,6 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
     /**
      * Utility for automatically hiding the keyboard when scrolling down
      */
-    public KeyboardScrollHider hider;
 
     /**
      * The ViewGroup that wraps the buttons at the right hand side of the searchEditText
@@ -123,11 +126,6 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
      * or the external favorites bar (default)
      */
     public RecyclerView favoritesBar;
-    /**
-     * Progress bar displayed when loading
-     */
-    private View loaderSpinner;
-
     /**
      * The ViewGroup that wraps the buttons at the left hand side of the searchEditText
      */
@@ -172,12 +170,27 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
      */
     private PointF hideKeyboardTouchStart = null;
 
+    // Activity-level gestures are scroll-aware and never steal a list's scrolling direction.
+    private float launcherGestureDownX;
+    private float launcherGestureDownY;
+    private boolean launcherGestureTracking;
+    private boolean launcherGestureTriggered;
+    private boolean launcherGestureSideAllowed;
+    private boolean launcherGestureFromLeft;
+    private boolean launcherGestureFromRight;
+    private boolean launcherGestureUpAllowed;
+    private boolean launcherGestureDownAllowed;
+    private boolean launcherGestureHorizontalAllowed;
+    private final Rect launcherGestureHitRect = new Rect();
+
     /**
      * Is the KISS bar currently displayed?
      * (flag updated before animation is over)
      */
     private static final String STATE_DISPLAYING_KISS_BAR = "displayingKissBar";
     private boolean isDisplayingKissBar = false;
+    @Nullable
+    private String pendingAlphabetSection;
 
     private PopupWindow mPopup;
 
@@ -212,6 +225,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
                     .apply();
         }
         SettingsFragment.setDefaultValues(this, false);
+        migrateGestureDefaults();
 
         /*
          * Initialize all forwarders
@@ -238,12 +252,15 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
         setContentView(R.layout.main);
         this.list = this.findViewById(android.R.id.list);
         this.listContainer = (View) this.list.getParent();
+        this.listPaddingStart = this.list.getPaddingStart();
+        this.listPaddingEnd = this.list.getPaddingEnd();
+        this.appDrawerIndex = this.findViewById(R.id.appDrawerIndex);
+        this.homeAlphabetIndex = this.findViewById(R.id.homeAlphabetIndex);
         this.emptyListView = this.findViewById(android.R.id.empty);
         this.kissBar = findViewById(R.id.mainKissbar);
         this.rightHandSideButtonsWrapper = findViewById(R.id.rightHandSideButtonsWrapper);
         this.menuButton = findViewById(R.id.menuButton);
         this.searchEditText = findViewById(R.id.searchEditText);
-        this.loaderSpinner = findViewById(R.id.loaderBar);
         this.leftHandSideButtonsWrapper = findViewById(R.id.leftHandSideButtonsWrapper);
         this.launcherButton = findViewById(R.id.launcherButton);
         this.whiteLauncherButton = findViewById(R.id.whiteLauncherButton);
@@ -271,6 +288,11 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
             return true;
         });
 
+        // Search and the all-apps drawer share this list, including accessibility,
+        // scrolling, tags, and result actions.
+        this.appDrawerIndex.setList(this.list, this.adapter);
+        this.homeAlphabetIndex.setHomeSections(new ArrayList<>(), this::onHomeSectionSelected);
+
         // Clear text content when touching the cross button
         clearButton.setOnClickListener(v -> clearSearchText());
 
@@ -297,6 +319,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
                 }
 
                 forwarderManager.onDataSetChanged();
+                updateAppDrawerIndex();
 
             }
         });
@@ -310,7 +333,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
         }));
 
         // Fixes bug when dropping onto a textEdit widget which can cause a NPE
-        // This fix should be on ALL TextEdit Widgets !!!
+        // This fix should be on ALL text edit views !!!
         // See : https://stackoverflow.com/a/23483957
         searchEditText.setOnDragListener((v, event) -> true);
 
@@ -322,7 +345,6 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
                     mPopup.dismiss();
                     return true;
                 }
-                hider.fixScroll();
                 return false;
             }
 
@@ -331,12 +353,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
                 return true;
             }
 
-            if (prefs.getBoolean("always-default-web-search-on-enter", false)) {
-                SearchPojo pojo = SearchProvider.getDefaultSearch(v.getText().toString(), MainActivity.this, prefs);
-                if (pojo != null) {
-                    Result.fromPojo(MainActivity.this, pojo).fastLaunch(MainActivity.this, null);
-                }
-            } else {
+            if (adapter.getCount() > 0) {
                 adapter.onClick(adapter.getCount() - 1, v);
             }
 
@@ -344,17 +361,6 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
         });
 
         registerForContextMenu(menuButton);
-
-        // When scrolling down on the list,
-        // Hide the keyboard.
-        this.hider = new KeyboardScrollHider(this,
-                this.list,
-                this.findViewById(R.id.listEdgeEffect)
-        );
-        this.hider.start();
-
-        // Enable/disable phone broadcast receiver
-        IncomingCallHandler.setEnabled(this, prefs.getBoolean("enable-phone-history", false));
 
         // Hide the "X" after the text field, instead displaying the menu button
         displayClearOnInput();
@@ -369,7 +375,8 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
         forwarderManager.onCreate();
 
         if (savedInstanceState != null && savedInstanceState.getBoolean(STATE_DISPLAYING_KISS_BAR)) {
-            // Posted so it runs once the view is attached, after onResume() hid the app list
+            // onResume() hides an app list before posted callbacks run. Restore the
+            // drawer afterwards so rotation does not discard the saved UI state.
             kissBar.post(() -> displayKissBar(true));
         }
     }
@@ -558,6 +565,9 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
     }
 
     private void handleOnBackPressed() {
+        if (forwarderManager.onBackPressed()) {
+            return;
+        }
         if (mPopup != null) {
             mPopup.dismiss();
         } else if (isViewingAllApps()) {
@@ -673,11 +683,14 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
      */
     private void onLauncherButtonClicked(View launcherButton) {
         // Display or hide the kiss bar, according to current view tag (showMenu / hideMenu).
-        displayKissBar(launcherButton.getTag().equals("showMenu"));
+        displayKissBar("showMenu".equals(launcherButton.getTag()));
     }
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (handleLauncherGesture(ev)) {
+            return true;
+        }
         if (ev.getAction() == MotionEvent.ACTION_DOWN) {
             hideKeyboardTouchStart = null;
             View v = getCurrentFocus();
@@ -714,6 +727,148 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
         return super.dispatchTouchEvent(ev);
     }
 
+    /**
+     * Recognize launcher gestures before child views consume them. A gesture is only
+     * claimed after a deliberate movement; ordinary taps and list scrolling continue
+     * through Android's normal dispatch path.
+     */
+    private boolean handleLauncherGesture(@NonNull MotionEvent event) {
+        if (forwarderManager == null) {
+            return false;
+        }
+        int action = event.getActionMasked();
+        if (action == MotionEvent.ACTION_DOWN) {
+            launcherGestureDownX = event.getRawX();
+            launcherGestureDownY = event.getRawY();
+            launcherGestureTracking = true;
+            launcherGestureTriggered = false;
+
+            boolean textInput = isTextInput(event);
+            boolean homeGestures = true;
+            launcherGestureFromLeft = isEdge(event, true);
+            launcherGestureFromRight = isEdge(event, false);
+            launcherGestureSideAllowed = !textInput
+                    && (launcherGestureFromLeft || launcherGestureFromRight);
+            launcherGestureUpAllowed = homeGestures && !textInput && !isViewingAllApps()
+                    && !startsInScrollableView(event, 1);
+            launcherGestureDownAllowed = homeGestures && !textInput
+                    && !startsInScrollableView(event, -1);
+            launcherGestureHorizontalAllowed = homeGestures && !isViewingAllApps() && !textInput;
+            return false;
+        }
+
+        if (!launcherGestureTracking) {
+            return false;
+        }
+        if (launcherGestureTriggered) {
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                launcherGestureTracking = false;
+                launcherGestureTriggered = false;
+            }
+            return true;
+        }
+        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+            launcherGestureTracking = false;
+            return false;
+        }
+        if (action != MotionEvent.ACTION_MOVE) {
+            return false;
+        }
+
+        float dx = event.getRawX() - launcherGestureDownX;
+        float dy = event.getRawY() - launcherGestureDownY;
+        float threshold = ViewConfiguration.get(this).getScaledTouchSlop() * 2f;
+        String gesture = null;
+
+        if (launcherGestureSideAllowed && Math.abs(dx) > threshold
+                && Math.abs(dx) > Math.abs(dy) * 1.5f) {
+            boolean inward = (launcherGestureFromLeft && dx > 0) || (launcherGestureFromRight && dx < 0);
+            boolean outward = isViewingAllApps()
+                    && ((launcherGestureFromLeft && dx < 0) || (launcherGestureFromRight && dx > 0));
+            if (inward) {
+                gesture = "side-open";
+            } else if (outward) {
+                gesture = "side-close";
+            }
+        }
+        if (gesture == null && launcherGestureDownAllowed && dy > threshold && dy > Math.abs(dx) * 2f) {
+            gesture = "down";
+        } else if (gesture == null && launcherGestureUpAllowed && -dy > threshold && -dy > Math.abs(dx) * 2f) {
+            gesture = "up";
+        } else if (gesture == null && launcherGestureHorizontalAllowed
+                && Math.abs(dx) > threshold && Math.abs(dx) > Math.abs(dy) * 2f) {
+            gesture = dx > 0 ? "right" : "left";
+        }
+
+        if (gesture == null) {
+            return false;
+        }
+
+        launcherGestureTriggered = true;
+        // Cancel the child gesture so a recognized swipe cannot also scroll, click,
+        // or trigger the older GestureDetector fling handler.
+        MotionEvent cancel = MotionEvent.obtain(event);
+        cancel.setAction(MotionEvent.ACTION_CANCEL);
+        super.dispatchTouchEvent(cancel);
+        cancel.recycle();
+        performLauncherGesture(gesture);
+        return true;
+    }
+
+    private void performLauncherGesture(@NonNull String gesture) {
+        switch (gesture) {
+            case "side-open":
+                hideKeyboard();
+                if (isViewingSearchResults()) {
+                    displayKissBar(true);
+                }
+                break;
+            case "side-close":
+                if (isViewingAllApps()) {
+                    hideKeyboard();
+                    showSearch();
+                }
+                break;
+            default:
+                forwarderManager.performGesture("gesture-" + gesture);
+                break;
+        }
+    }
+
+    private boolean isEdge(@NonNull MotionEvent event, boolean left) {
+        int width = getWindow().getDecorView().getWidth();
+        if (width <= 0) {
+            width = getResources().getDisplayMetrics().widthPixels;
+        }
+        float edge = getResources().getDimension(R.dimen.gesture_edge_width);
+        float x = event.getRawX();
+        return left ? x >= 0 && x <= edge : x >= width - edge && x <= width;
+    }
+
+    private boolean isTextInput(@NonNull MotionEvent event) {
+        if (startsInView(event, searchEditText)) {
+            return true;
+        }
+        View focused = getCurrentFocus();
+        return focused instanceof EditText && startsInView(event, focused);
+    }
+
+    private boolean startsInScrollableView(@NonNull MotionEvent event, int direction) {
+        View resultLayout = findViewById(R.id.resultLayout);
+        if (resultLayout != null && resultLayout.isShown() && startsInView(event, resultLayout)) {
+            return list.canScrollVertically(direction);
+        }
+        if (emptyListView != null && emptyListView.isShown() && startsInView(event, emptyListView)) {
+            return emptyListView.canScrollVertically(direction);
+        }
+        return false;
+    }
+
+    private boolean startsInView(@NonNull MotionEvent event, @Nullable View view) {
+        return view != null && view.isShown() && view.getGlobalVisibleRect(launcherGestureHitRect)
+                && launcherGestureHitRect.contains((int) event.getRawX(), (int) event.getRawY());
+    }
+
     private void displayClearOnInput() {
         Searcher.Type lastSearchType = SearchHandler.getInstance().getLastSearchType();
         if (!TextUtils.isEmpty(searchEditText.getText()) ||
@@ -729,37 +884,26 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
     }
 
     public void displayLoader(boolean display) {
-        if (!display) {
-            // Do not display animation if launcher button is already visible
-            if (launcherButton.getVisibility() != View.VISIBLE) {
-                launcherButton.setVisibility(View.VISIBLE);
+        // Keep the launcher control stable while providers load; there is no spinner
+        // or cross-fade to run.
+        launcherButton.setVisibility(View.VISIBLE);
+        launcherButton.setAlpha(1f);
+    }
 
-                int animationDuration = getResources().getInteger(android.R.integer.config_longAnimTime);
 
-                // Animate transition from loader to launch button
-                launcherButton.animate()
-                        .alpha(1f)
-                        .setDuration(animationDuration)
-                        .setListener(null);
-                loaderSpinner.animate()
-                        .alpha(0f)
-                        .setDuration(animationDuration)
-                        .setListener(new AnimatorListenerAdapter() {
-                            @Override
-                            public void onAnimationEnd(Animator animation) {
-                                loaderSpinner.setVisibility(View.GONE);
-                            }
-                        });
-            }
-        } else {
-            launcherButton.animate().cancel();
-            launcherButton.setAlpha(0);
-            launcherButton.setVisibility(View.INVISIBLE);
-
-            loaderSpinner.animate().cancel();
-            loaderSpinner.setAlpha(1);
-            loaderSpinner.setVisibility(View.VISIBLE);
+    private void migrateGestureDefaults() {
+        if (prefs.getBoolean("gesture-defaults-v2", false)) {
+            return;
         }
+        SharedPreferences.Editor editor = prefs.edit().putBoolean("gesture-defaults-v2", true);
+        // Only factory-default values are changed. Custom actions are left intact.
+        if ("display-keyboard".equals(prefs.getString("gesture-up", "display-keyboard"))) {
+            editor.putString("gesture-up", "display-apps");
+        }
+        if ("display-notifications".equals(prefs.getString("gesture-down", "display-notifications"))) {
+            editor.putString("gesture-down", "display-search");
+        }
+        editor.apply();
     }
 
     private UserHandle getPrivateUser() {
@@ -798,6 +942,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
 
     private void onFavoriteChange() {
         forwarderManager.onFavoriteChange();
+        updateAppDrawerIndex();
     }
 
     public void displayKissBar(boolean display) {
@@ -806,68 +951,37 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
 
     protected void displayKissBar(boolean display, boolean clearSearchText) {
         dismissPopup();
-        // get the center for the clipping circle
-        ViewGroup launcherButtonWrapper = (ViewGroup) launcherButton.getParent();
-        int cx = (launcherButtonWrapper.getLeft() + launcherButtonWrapper.getRight()) / 2;
-        int cy = (launcherButtonWrapper.getTop() + launcherButtonWrapper.getBottom()) / 2;
-
-        // get the final radius for the clipping circle
-        int finalRadius = Math.max(kissBar.getWidth(), kissBar.getHeight());
-
         if (display) {
-            // Display the app list
             if (!TextUtils.isEmpty(searchEditText.getText())) {
                 clearSearchText();
             }
             cancelSearch();
-
-            // Needs to be done after setting the text content to empty
             isDisplayingKissBar = true;
-
-            updateSearchRecords(false, searchEditText.getText().toString());
-
-            // Reveal the bar
-            int animationDuration = getResources().getInteger(android.R.integer.config_shortAnimTime);
-
-            Animator anim = ViewAnimationUtils.createCircularReveal(kissBar, cx, cy, 0, finalRadius);
-            anim.setDuration(animationDuration);
-            anim.start();
             kissBar.setVisibility(View.VISIBLE);
-
-            // Display the alphabet on the scrollbar (#926)
-            list.setFastScrollEnabled(true);
+            updateSearchRecords(false, searchEditText.getText().toString());
+            list.setFastScrollEnabled(false);
+            appDrawerIndex.clear();
+            updateAppDrawerIndex();
         } else {
             isDisplayingKissBar = false;
-            // Hide the bar
-            int animationDuration = getResources().getInteger(android.R.integer.config_shortAnimTime);
-
-            try {
-                Animator anim = ViewAnimationUtils.createCircularReveal(kissBar, cx, cy, finalRadius, 0);
-                anim.addListener(new AnimatorListenerAdapter() {
-                    @Override
-                    public void onAnimationEnd(Animator animation) {
-                        kissBar.setVisibility(View.GONE);
-                        super.onAnimationEnd(animation);
-                    }
-                });
-                anim.setDuration(animationDuration);
-                anim.start();
-            } catch (IllegalStateException e) {
-                // If the view hasn't been laid out yet, we can't animate it
-                kissBar.setVisibility(View.GONE);
-            }
-
+            kissBar.setVisibility(View.GONE);
+            pendingAlphabetSection = null;
+            boolean hadText = !TextUtils.isEmpty(searchEditText.getText());
             if (clearSearchText) {
                 clearSearchText();
             }
-
-            // Do not display the alphabetical scrollbar (#926)
-            // They only make sense when displaying apps alphabetically, not for searching
             list.setFastScrollEnabled(false);
+            appDrawerIndex.clear();
+            updateAppDrawerIndex();
+            // Clearing text already starts the appropriate query from the text listener.
+            // An empty app list needs an explicit history/empty-query refresh instead.
+            if (clearSearchText && !hadText) {
+                updateSearchRecords(false, "");
+            }
         }
-
         forwarderManager.onDisplayKissBar(display);
     }
+
 
     public void updateSearchRecords() {
         updateSearchRecords(true, searchEditText.getText().toString());
@@ -977,7 +1091,6 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
         mPopup = popup;
         popup.setVisibilityHelper(systemUiVisibilityHelper);
         popup.setOnDismissListener(() -> MainActivity.this.mPopup = null);
-        hider.fixScroll();
     }
 
     @Override
@@ -1067,7 +1180,6 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
         return insets == null || insets.isVisible(WindowInsetsCompat.Type.ime());
     }
 
-    @Override
     public void hideKeyboard() {
         showKeyboardOnFocus = null;
         searchEditText.removeCallbacks(retryShowKeyboard);
@@ -1088,10 +1200,115 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
         }
     }
 
-    @Override
     public void applyScrollSystemUi() {
         systemUiVisibilityHelper.applyScrollSystemUi();
     }
+
+    /**
+     * Refresh the alphabet only for the alphabetically sorted all-apps search.
+     * Query results and history keep the same list without a drawer-only rail.
+     */
+    public void updateAppDrawerIndex() {
+        if (appDrawerIndex == null || list == null) {
+            return;
+        }
+        Searcher.Type lastType = SearchHandler.getInstance().getLastSearchType();
+        boolean showDrawer = isViewingAllApps()
+                && lastType == Searcher.Type.APPLICATION
+                && adapter != null
+                && !adapter.isEmpty();
+        appDrawerIndex.setVisibility(showDrawer ? View.VISIBLE : View.GONE);
+        int indexWidth = showDrawer ? getResources().getDimensionPixelSize(R.dimen.alphabet_index_width) : 0;
+        list.setPaddingRelative(listPaddingStart, list.getPaddingTop(), listPaddingEnd + indexWidth, list.getPaddingBottom());
+        if (showDrawer) {
+            appDrawerIndex.refresh();
+        }
+
+        boolean showHome = homeAlphabetIndex != null
+                && !isViewingAllApps()
+                && TextUtils.isEmpty(searchEditText.getText());
+        if (showHome) {
+            homeAlphabetIndex.setHomeSections(getAvailableAppSections(), this::onHomeSectionSelected);
+        } else if (homeAlphabetIndex != null) {
+            homeAlphabetIndex.setVisibility(View.GONE);
+        }
+    }
+
+    private List<String> getAvailableAppSections() {
+        Set<String> available = new HashSet<>();
+        DataHandler dataHandler = KissApplication.getApplication(this).getDataHandler();
+        List<AppPojo> applications = dataHandler.getApplicationsWithoutExcluded();
+        // The home rail is independent of the drawer's optional favorite-exclusion
+        // preference: favorites already have their own bar and are not alphabet targets.
+        Set<String> favoriteIds = new HashSet<>(dataHandler.getFavoriteIds());
+        if (applications != null) {
+            for (AppPojo app : applications) {
+                if (app == null || favoriteIds.contains(app.getFavoriteId())) {
+                    continue;
+                }
+                String section = app.getSection();
+                if (section != null) {
+                    String normalized = AlphabetIndexView.normalizeSection(section);
+                    if (normalized != null) {
+                        available.add(normalized);
+                    }
+                }
+            }
+        }
+        List<String> sections = new ArrayList<>();
+        for (char letter = 'A'; letter <= 'Z'; letter++) {
+            if (available.contains(String.valueOf(letter))) {
+                sections.add(String.valueOf(letter));
+            }
+        }
+        if (available.contains("#")) {
+            sections.add("#");
+        }
+        return sections;
+    }
+
+    private void onHomeSectionSelected(@NonNull String section) {
+        pendingAlphabetSection = section;
+        displayKissBar(true);
+    }
+
+    /** Jump after ApplicationsSearcher has built sections for the actual adapter order. */
+    public void jumpToPendingAlphabetSection() {
+        if (pendingAlphabetSection == null) {
+            return;
+        }
+        if (!isViewingAllApps() || adapter == null) {
+            pendingAlphabetSection = null;
+            return;
+        }
+        // The home rail can be touched while the app provider is still reloading.
+        // Keep the request until a non-empty app result set can be positioned.
+        if (adapter.isEmpty()) {
+            return;
+        }
+        Set<String> favoriteIds = new HashSet<>(KissApplication.getApplication(this).getDataHandler().getFavoriteIds());
+        for (int position = 0; position < adapter.getCount(); position++) {
+            Result<?> result = adapter.getItem(position);
+            if (!(result.getPojo() instanceof AppPojo)) {
+                continue;
+            }
+            AppPojo app = (AppPojo) result.getPojo();
+            if (favoriteIds.contains(app.getFavoriteId())) {
+                continue;
+            }
+            String section = AlphabetIndexView.normalizeSection(result.getSection());
+            if (pendingAlphabetSection.equals(section)) {
+                // Use the actual row position, not a stale section index. If favorites
+                // remain in the drawer, this still targets the first eligible app.
+                list.setSelectionFromTop(position, 0);
+                pendingAlphabetSection = null;
+                return;
+            }
+        }
+        // The selected section may have disappeared while the app list was loading.
+        pendingAlphabetSection = null;
+    }
+
 
     /**
      * Check if history / search or app list is visible
@@ -1107,11 +1324,11 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
     }
 
     public void beforeListChange() {
-        list.prepareChangeAnim();
+        // Kept for QueryInterface compatibility; result updates are immediate.
     }
 
     public void afterListChange() {
-        list.animateChange();
+        // Kept for QueryInterface compatibility; result updates are immediate.
     }
 
     public void dismissPopup() {
@@ -1130,6 +1347,17 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
 
     public void showHistory() {
         search(Searcher.Type.HISTORY, null, false);
+    }
+
+    /**
+     * Leave the all-apps drawer and restore the appropriate empty-query view.
+     * This is used by gestures which return to search without clearing a typed query.
+     */
+    public void showSearch() {
+        if (isViewingAllApps()) {
+            displayKissBar(false, false);
+        }
+        updateSearchRecords(false, searchEditText.getText().toString());
     }
 
     public boolean isKissDefaultLauncher() {
@@ -1176,12 +1404,6 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
             if (keyboardIsVisible) {
                 if (adapter == null || adapter.isEmpty()) {
                     showHistory();
-                }
-            } else {
-                // we never want this triggered because the keyboard scroller did it
-                if (adapter != null && !adapter.isEmpty() && !hider.isScrolled()) {
-                    // reset edittext (hide history)
-                    clearSearchText();
                 }
             }
         }

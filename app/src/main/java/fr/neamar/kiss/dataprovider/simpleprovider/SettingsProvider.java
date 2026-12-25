@@ -15,25 +15,18 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
 
-import fr.neamar.kiss.KissApplication;
 import fr.neamar.kiss.R;
 import fr.neamar.kiss.dataprovider.ReloadFilter;
-import fr.neamar.kiss.normalizer.StringNormalizer;
 import fr.neamar.kiss.pojo.SettingPojo;
 import fr.neamar.kiss.searcher.Searcher;
-import fr.neamar.kiss.utils.fuzzy.FuzzyScore;
-import fr.neamar.kiss.utils.fuzzy.MatchInfo;
 
 public class SettingsProvider extends SimpleProvider<SettingPojo> {
     private final static String SCHEME = "setting://";
-    private final String settingsPrefix;
     private final List<SettingPojo> pojos = new ArrayList<>();
     private final WeakReference<Context> contextReference;
 
     public SettingsProvider(Context context) {
-        this.settingsPrefix = context.getString(R.string.settings_prefix).toLowerCase(Locale.ROOT);
         this.contextReference = new WeakReference<>(context);
 
         reload();
@@ -130,38 +123,7 @@ public class SettingsProvider extends SimpleProvider<SettingPojo> {
 
     @Override
     public void requestResults(String query, Searcher searcher) {
-        StringNormalizer.Result queryNormalized = StringNormalizer.normalizeWithResult(query, false);
-        if (queryNormalized.codePoints.length == 0) {
-            return;
-        }
-
-        Context context = contextReference.get();
-        if (context == null) {
-            return;
-        }
-
-        FuzzyScore fuzzyScore = new FuzzyScore(queryNormalized.codePoints, false);
-        Set<String> excludedFavoriteIds = KissApplication.getApplication(context).getDataHandler().getExcludedFavorites();
-
-        for (SettingPojo pojo : getPojos()) {
-            // exclude favorites from results
-            if (excludedFavoriteIds.contains(pojo.getFavoriteId())) {
-                continue;
-            }
-
-            MatchInfo matchInfo = fuzzyScore.match(pojo.normalizedName.codePoints);
-            boolean match = pojo.updateMatchingRelevance(matchInfo, false);
-
-            if (!match) {
-                // Match localized setting name
-                matchInfo = fuzzyScore.match(settingsPrefix);
-                match = pojo.updateMatchingRelevance(matchInfo, match);
-            }
-
-            if (match && !searcher.addResult(pojo)) {
-                return;
-            }
-        }
+        // Settings are resolved by ID for history and favorites only, never text search.
     }
 
 

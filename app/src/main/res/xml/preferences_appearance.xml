@@ -112,7 +112,7 @@
                 android:value="launcher" />
         </SwitchPreference>
         <SwitchPreference
-            app:defaultValue="true"
+            app:defaultValue="false"
             app:key="pref-rounded-bars"
             app:title="@string/rounded_bars">
             <extra

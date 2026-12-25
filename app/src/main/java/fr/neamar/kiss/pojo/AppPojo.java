@@ -4,6 +4,8 @@ import android.content.ComponentName;
 
 import androidx.annotation.NonNull;
 
+import java.util.Locale;
+
 import fr.neamar.kiss.utils.UserHandle;
 
 public final class AppPojo extends PojoWithTags implements PojoWithPackageName {
@@ -89,5 +91,14 @@ public final class AppPojo extends PojoWithTags implements PojoWithPackageName {
     @Override
     public String getPackageName() {
         return this.packageName;
+    }
+
+    /** First normalized name character, using the same section rules as result rows. */
+    public String getSection() {
+        if (normalizedName == null || normalizedName.codePoints.length == 0) {
+            return "-";
+        }
+        String first = new String(Character.toChars(normalizedName.codePoints[0]));
+        return first.toUpperCase(Locale.ROOT);
     }
 }

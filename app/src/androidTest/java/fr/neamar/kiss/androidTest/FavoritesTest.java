@@ -56,6 +56,16 @@ public class FavoritesTest extends AbstractMainActivityTest {
         waitForSearch();
     }
 
+    /** Show a phone record through history, which remains a supported explicit flow. */
+    private void showPhoneInHistory() {
+        Context context = ApplicationProvider.getApplicationContext();
+        DBHelper.insertHistory(context, "", "phone://0123456789");
+        scenario.onActivity(activity -> activity.prefs.edit()
+                .putBoolean("exclude-favorites-history", false).commit());
+        scenario.recreate();
+        waitForSearch();
+    }
+
     @Test
     public void testClickLaunchesFavoriteAndAddsItToHistory() {
         useBatterySettingAsOnlyFavorite();
@@ -89,14 +99,13 @@ public class FavoritesTest extends AbstractMainActivityTest {
     }
 
     @Test
-    public void testAddAndRemoveFavoriteFromSearch() {
+    public void testAddAndRemoveFavoriteFromHistory() {
         useBatterySettingAsOnlyFavorite();
-        search("0123456789");
+        showPhoneInHistory();
         onView(withId(R.id.item_phone_text)).perform(longClick());
         toggleFavorite(R.string.menu_favorites_add);
-        // The bar is hidden while searching
         onView(withId(R.id.item_phone_text)).check(matches(isDisplayed()));
-        onView(withId(R.id.searchEditText)).check(matches(withText("0123456789")));
+        onView(withId(R.id.searchEditText)).check(matches(withText("")));
         checkFavoritesCount(R.id.externalFavoriteBar, 2);
 
         onView(withId(R.id.item_phone_text)).perform(longClick());
@@ -215,7 +224,8 @@ public class FavoritesTest extends AbstractMainActivityTest {
     @Test
     public void testInternalBarExternalBarHiddenAfterLaunchingResult() {
         enableInternalBar();
-        search("0123456789");
+        useBatterySettingAsOnlyFavorite();
+        showPhoneInHistory();
         onView(withId(R.id.item_phone_text)).perform(click());
         waitForLaunchOccurred();
         onView(withId(R.id.externalFavoriteBar)).check(matches(not(isDisplayed())));
@@ -271,8 +281,9 @@ public class FavoritesTest extends AbstractMainActivityTest {
 
     @Test
     public void testMinimalisticFavoritesHiddenAfterLaunchingResult() {
+        DBHelper.insertHistory(ApplicationProvider.getApplicationContext(), "", "phone://0123456789");
         enableMinimalisticFavorites();
-        search("0123456789");
+        touchEmptyArea();
         onView(withId(R.id.item_phone_text)).perform(click());
         waitForLaunchOccurred();
         onView(withId(R.id.externalFavoriteBar)).check(matches(not(isDisplayed())));

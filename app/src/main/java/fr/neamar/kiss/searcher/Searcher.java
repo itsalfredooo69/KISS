@@ -159,10 +159,18 @@ public abstract class Searcher extends AsyncTask<Void, Result<?>, Void> {
             displayResults = () -> activity.adapter.updateWithPojos(activity, pojos, isRefresh, getHighlightQuery());
         }
         if (isRefresh) {
-            // Refreshes happen in the background, e.g. when an app is updated: don't disturb a result being pressed
-            activity.list.runWhenNotTouched(displayResults);
+            // Refreshes happen in the background. Post the adapter update to the UI
+            // thread without the deleted animated list's touch-blocking machinery.
+            activity.list.post(() -> {
+                if (isCancelled()) {
+                    return;
+                }
+                displayResults.run();
+                if (!isCancelled()) {
+                    afterResultsDisplayed(activity);
+                }
+            });
         } else {
-            activity.list.cancelRunWhenNotTouched();
             displayResults.run();
             afterResultsDisplayed(activity);
         }

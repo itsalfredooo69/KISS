@@ -27,11 +27,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <TextView
+            <TextView android:fontFamily="@font/source_code_pro_bold"
                 style="@style/EmptyStateTitle"
                 android:text="@string/ui_empty_search" />
 
-            <TextView
+            <TextView android:fontFamily="@font/source_code_pro_bold"
                 style="@style/EmptyStateSubtitle"
                 android:text="@string/ui_empty_search_sub" />
         </LinearLayout>
@@ -50,11 +50,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <TextView
+            <TextView android:fontFamily="@font/source_code_pro_bold"
                 style="@style/EmptyStateTitle"
                 android:text="@string/ui_empty_privacy" />
 
-            <TextView
+            <TextView android:fontFamily="@font/source_code_pro_bold"
                 style="@style/EmptyStateSubtitle"
                 android:text="@string/ui_empty_privacy_sub" />
         </LinearLayout>
@@ -73,11 +73,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <TextView
+            <TextView android:fontFamily="@font/source_code_pro_bold"
                 style="@style/EmptyStateTitle"
                 android:text="@string/ui_empty_learn" />
 
-            <TextView
+            <TextView android:fontFamily="@font/source_code_pro_bold"
                 style="@style/EmptyStateSubtitle"
                 android:text="@string/ui_empty_learn_sub" />
         </LinearLayout>

@@ -9,16 +9,11 @@ import static androidx.test.espresso.action.ViewActions.pressImeActionButton;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.intent.Intents.intended;
-import static androidx.test.espresso.intent.matcher.IntentMatchers.hasAction;
-import static androidx.test.espresso.intent.matcher.IntentMatchers.hasData;
 import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
-import static androidx.test.espresso.matcher.ViewMatchers.hasSibling;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withHint;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static androidx.test.espresso.matcher.ViewMatchers.hasSibling;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.anything;
 import static org.hamcrest.Matchers.not;
@@ -41,6 +36,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import org.junit.Test;
 
 import java.util.Collections;
+import java.util.Locale;
 import java.util.concurrent.atomic.AtomicReference;
 
 import fr.neamar.kiss.CustomIconDialog;
@@ -91,17 +87,15 @@ public class MainActivityTest extends AbstractMainActivityTest {
     }
 
     @Test
-    public void testSearchResultAppears() {
+    public void testSearchWithoutMatchShowsEmptyState() {
         search("blahblah");
-        onView(withId(R.id.item_search_icon)).check(matches(isDisplayed()));
-        String expected = ApplicationProvider.getApplicationContext().getString(R.string.ui_item_search, "Google", "blahblah");
-        onView(withId(R.id.item_search_text)).check(matches(withText(expected)));
+        onView(withId(android.R.id.empty)).check(matches(isDisplayed()));
     }
 
     @Test
-    public void testCalculatorAppears() {
+    public void testCalculatorIsNotASearchResult() {
         search("1 + 1");
-        onView(allOf(withId(R.id.item_search_text), withText("1+1 = 2"))).check(matches(isDisplayed()));
+        onView(withText("1+1 = 2")).check(doesNotExist());
     }
 
     @Test
@@ -173,18 +167,21 @@ public class MainActivityTest extends AbstractMainActivityTest {
     }
 
     @Test
-    public void testBatterySettingAppears() {
+    public void testSettingsAreNotTextSearchResults() {
         search("batter");
-        // "Battery saver" matches too, pick the Battery row
-        onView(allOf(withId(R.id.item_setting_icon), hasSibling(withText("Battery")))).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.item_setting_name), withText("Battery"))).check(matches(isDisplayed()));
+        onView(withId(R.id.item_setting_name)).check(doesNotExist());
     }
 
     @Test
     public void testEnterLaunchesFirstResult() {
-        search("0123456789");
+        Context context = ApplicationProvider.getApplicationContext();
+        String settingId = "setting://" + Intent.ACTION_POWER_USAGE_SUMMARY.toLowerCase(Locale.ENGLISH);
+        DBHelper.insertHistory(context, "", settingId);
+        scenario.recreate();
+        waitForSearch();
         onView(withId(R.id.searchEditText)).perform(pressImeActionButton());
-        intended(allOf(hasAction(Intent.ACTION_CALL), hasData("tel:0123456789")));
+        waitForLaunchOccurred();
+        onView(withId(R.id.searchEditText)).check(matches(withText("")));
     }
 
     @Test
@@ -233,9 +230,15 @@ public class MainActivityTest extends AbstractMainActivityTest {
 
     @Test
     public void testResultLongClickDisplaysContextMenu() {
-        search("blahblah");
-        onView(withId(R.id.item_search_text)).perform(longClick());
-        onView(withText(R.string.share)).inRoot(isPlatformPopup()).check(matches(isDisplayed()));
+        Context context = ApplicationProvider.getApplicationContext();
+        DBHelper.insertHistory(context, "", "phone://0123456789");
+        scenario.onActivity(activity -> activity.prefs.edit()
+                .putString("favorite-apps-list", "")
+                .putBoolean("first-run-favorites", false).commit());
+        scenario.recreate();
+        waitForSearch();
+        onView(withId(R.id.item_phone_text)).perform(longClick());
+        onView(withText(R.string.menu_favorites_add)).inRoot(isPlatformPopup()).check(matches(isDisplayed()));
     }
 
     @Test

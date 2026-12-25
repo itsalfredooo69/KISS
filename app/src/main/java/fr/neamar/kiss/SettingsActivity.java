@@ -2,7 +2,6 @@ package fr.neamar.kiss;
 
 import static fr.neamar.kiss.dataprovider.ProviderName.APPS;
 import static fr.neamar.kiss.dataprovider.ProviderName.CONTACTS;
-import static fr.neamar.kiss.dataprovider.ProviderName.SEARCH;
 import static fr.neamar.kiss.dataprovider.ProviderName.SETTINGS;
 import static fr.neamar.kiss.dataprovider.ProviderName.TAGS;
 
@@ -38,7 +37,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-import fr.neamar.kiss.broadcast.IncomingCallHandler;
 import fr.neamar.kiss.dataprovider.simpleprovider.TagsProvider;
 import fr.neamar.kiss.forwarder.ExperienceTweaks;
 import fr.neamar.kiss.forwarder.InterfaceTweaks;
@@ -223,11 +221,6 @@ public class SettingsActivity extends AppCompatActivity implements SharedPrefere
         }
 
         switch (key) {
-            case "available-search-providers":
-            case "selected-search-provider-names":
-            case "default-search-provider":
-                getDataHandler().reload(SEARCH);
-                break;
             case "primary-color":
                 UIColors.clearColorCache();
                 TagDummyResult.resetShape();
@@ -253,10 +246,6 @@ public class SettingsActivity extends AppCompatActivity implements SharedPrefere
                 break;
             case "enable-settings":
                 getDataHandler().reload(SETTINGS);
-                break;
-            case "enable-phone-history":
-                // The permission is requested from the history screen
-                IncomingCallHandler.setEnabled(this, sharedPreferences.getBoolean(key, false));
                 break;
             case "theme":
             case "night-mode":

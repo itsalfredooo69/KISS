@@ -2,14 +2,6 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     app:title="@string/settings_applications">
-    <SwitchPreference
-        app:key="enable-notifications"
-        app:persistent="false"
-        app:title="@string/notification_support">
-        <extra
-            android:name="minSdk"
-            android:value="22" />
-    </SwitchPreference>
     <Preference
         app:fragment="fr.neamar.kiss.settings.ExcludeAppSettingsFragment"
         app:key="edit-excluded-apps"

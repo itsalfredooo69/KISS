@@ -54,7 +54,7 @@ public class OrientationTest extends AbstractMainActivityTest {
         search("blahblah");
         rotate();
         onView(withId(R.id.searchEditText)).check(matches(withText("blahblah")));
-        onView(withId(R.id.item_search_text)).check(matches(isDisplayed()));
+        onView(withId(android.R.id.empty)).check(matches(isDisplayed()));
     }
 
     @Test

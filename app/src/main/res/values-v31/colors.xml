@@ -4,7 +4,6 @@
     <color name="kiss_icon_background_neutral">@color/material_dynamic_neutral_variant95</color>
     <color name="kiss_icon_foreground">@color/material_dynamic_neutral_variant40</color>
     <color name="kiss_notification_bar_color">@color/material_dynamic_neutral90</color>
-    <color name="kiss_notification_dot_color">@color/material_dynamic_tertiary60</color>
 
     <color name="list_separator">@color/material_dynamic_neutral80</color>
     <color name="list_separator_light">@color/material_dynamic_neutral_variant80</color>

@@ -3,35 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     app:title="@string/title_providers">
     <PreferenceCategory app:title="@string/search_sources">
+        <fr.neamar.kiss.preference.TipPreference
+            app:summary="@string/search_sources_allowed_summary" />
         <SwitchPreference
             app:defaultValue="true"
             app:key="enable-contacts"
             app:title="@string/contacts_name" />
-        <SwitchPreference
-            app:defaultValue="true"
-            app:key="enable-search"
-            app:summary="@string/search_provider_summary"
-            app:title="@string/search_provider_toggle" />
-        <SwitchPreference
-            app:defaultValue="true"
-            app:key="enable-settings"
-            app:summary="@string/settings_summary"
-            app:title="@string/settings_name" />
-        <SwitchPreference
-            app:defaultValue="true"
-            app:key="enable-timer"
-            app:summary="@string/timer_description"
-            app:title="@string/timer_name" />
-        <SwitchPreference
-            app:defaultValue="true"
-            app:key="enable-calculator"
-            app:summary="@string/calculator_description"
-            app:title="@string/calculator_name" />
-        <SwitchPreference
-            app:defaultValue="true"
-            app:key="enable-phone"
-            app:summary="@string/phone_description"
-            app:title="@string/phone_name" />
     </PreferenceCategory>
     <PreferenceCategory app:title="@string/search_results_options">
         <fr.neamar.kiss.preference.RangeEditTextPreference
@@ -88,11 +65,6 @@
             app:fragment="fr.neamar.kiss.settings.ContactsSettingsFragment"
             app:key="search-contacts"
             app:title="@string/contacts_name" />
-        <Preference
-            app:dependency="enable-search"
-            app:fragment="fr.neamar.kiss.settings.WebSearchSettingsFragment"
-            app:key="search-web"
-            app:title="@string/search_name" />
     </PreferenceCategory>
     <PreferenceCategory app:title="@string/search_launch">
         <SwitchPreference

@@ -9,6 +9,7 @@ import java.lang.ref.SoftReference;
 import java.util.HashMap;
 
 import fr.neamar.kiss.KissApplication;
+import fr.neamar.kiss.icons.DotIconPack;
 import fr.neamar.kiss.icons.IconPack;
 import fr.neamar.kiss.icons.IconPackXML;
 
@@ -19,7 +20,9 @@ public class IconPackCache {
     public IconPack getIconPack(Context context, String packageName) {
         IconPack pack = mCache.get(packageName);
         if (pack == null) {
-            pack = new IconPackXML(context, packageName);
+            pack = DotIconPack.PACKAGE_NAME.equals(packageName)
+                    ? new DotIconPack(context)
+                    : new IconPackXML(context, packageName);
             mCache.put(packageName, pack);
         }
         return pack;

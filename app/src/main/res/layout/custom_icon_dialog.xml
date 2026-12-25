@@ -32,7 +32,7 @@
         android:layout_height="wrap_content"
         android:gravity="center">
 
-        <EditText
+        <EditText android:fontFamily="@font/source_code_pro_bold"
             android:id="@+id/search"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -53,7 +53,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <TextView
+        <TextView android:fontFamily="@font/source_code_pro_bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
@@ -71,7 +71,7 @@
             android:contentDescription="@null"
             tools:src="@drawable/ic_launcher_white" />
 
-        <TextView
+        <TextView android:fontFamily="@font/source_code_pro_bold"
             android:id="@android:id/text1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

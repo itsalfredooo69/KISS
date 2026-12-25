@@ -16,7 +16,7 @@
         android:layout_marginEnd="8dip"
         android:contentDescription="@null" />
 
-    <TextView
+    <TextView android:fontFamily="@font/source_code_pro_bold"
         android:id="@android:id/text1"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

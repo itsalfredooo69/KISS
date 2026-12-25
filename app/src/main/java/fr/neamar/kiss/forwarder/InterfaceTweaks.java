@@ -23,19 +23,20 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.StyleableRes;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsAnimationCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.preference.PreferenceManager;
 
 import java.util.List;
 
+
 import fr.neamar.kiss.MainActivity;
 import fr.neamar.kiss.R;
+import fr.neamar.kiss.utils.ViewGroupUtils;
 import fr.neamar.kiss.UIColors;
 import fr.neamar.kiss.result.TagDummyResult;
-import fr.neamar.kiss.utils.ViewGroupUtils;
 
 // Deals with any settings in the "User Interface" setting sub-screen
 public class InterfaceTweaks extends Forwarder {
@@ -144,65 +145,17 @@ public class InterfaceTweaks extends Forwarder {
     }
 
     /**
-     * Pad {@code view} for the system bars, giving the top inset to {@code topView}.
-     * The status bar can't be colored anymore on edge-to-edge, so settings extend their toolbar behind it instead.
+     * Pad for system bars and the keyboard immediately, without an inset animation callback.
      */
     public static void applySystemBarInsets(View view, View topView) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-            InsetsPadding insetsPadding = new InsetsPadding(view, topView);
-            ViewCompat.setOnApplyWindowInsetsListener(view, insetsPadding);
-            ViewCompat.setWindowInsetsAnimationCallback(view, insetsPadding);
-        }
-    }
-
-    /**
-     * Applies the system bars and keyboard insets as padding, following the keyboard while it slides in or out
-     * instead of jumping to its final position when the animation starts.
-     */
-    private static class InsetsPadding extends WindowInsetsAnimationCompat.Callback implements androidx.core.view.OnApplyWindowInsetsListener {
-        private static final int TYPES = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime();
-        private final View view;
-        private final View topView;
-        private boolean keyboardAnimating = false;
-
-        InsetsPadding(View view, View topView) {
-            super(DISPATCH_MODE_STOP);
-            this.view = view;
-            this.topView = topView;
-        }
-
-        @NonNull
-        @Override
-        public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-            Insets systemBars = insets.getInsets(TYPES);
-            // While the keyboard animates, the bottom padding is driven by onProgress() instead of the end state
-            v.setPadding(systemBars.left, 0, systemBars.right, keyboardAnimating ? v.getPaddingBottom() : systemBars.bottom);
-            topView.setPadding(topView.getPaddingLeft(), systemBars.top, topView.getPaddingRight(), topView.getPaddingBottom());
-            return WindowInsetsCompat.CONSUMED;
-        }
-
-        @Override
-        public void onPrepare(@NonNull WindowInsetsAnimationCompat animation) {
-            if ((animation.getTypeMask() & WindowInsetsCompat.Type.ime()) != 0) {
-                keyboardAnimating = true;
-            }
-        }
-
-        @NonNull
-        @Override
-        public WindowInsetsCompat onProgress(@NonNull WindowInsetsCompat insets, @NonNull List<WindowInsetsAnimationCompat> runningAnimations) {
-            if (keyboardAnimating) {
-                view.setPadding(view.getPaddingLeft(), view.getPaddingTop(), view.getPaddingRight(), insets.getInsets(TYPES).bottom);
-            }
-            return insets;
-        }
-
-        @Override
-        public void onEnd(@NonNull WindowInsetsAnimationCompat animation) {
-            if ((animation.getTypeMask() & WindowInsetsCompat.Type.ime()) != 0) {
-                keyboardAnimating = false;
-                ViewCompat.requestApplyInsets(view);
-            }
+            ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
+                v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
+                topView.setPadding(topView.getPaddingLeft(), systemBars.top,
+                        topView.getPaddingRight(), topView.getPaddingBottom());
+                return WindowInsetsCompat.CONSUMED;
+            });
         }
     }
 
@@ -231,6 +184,8 @@ public class InterfaceTweaks extends Forwarder {
             mainActivity.menuButton.setImageTintList(ColorStateList.valueOf(primaryColor));
             mainActivity.clearButton.setImageTintList(ColorStateList.valueOf(primaryColor));
         }
+
+        applySearchBarIcon();
 
         if (prefs.getBoolean("pref-hide-search-bar-hint", false)) {
             mainActivity.searchEditText.setHint("");
@@ -277,12 +232,21 @@ public class InterfaceTweaks extends Forwarder {
         mainActivity.findViewById(R.id.embeddedFavoritesBar).getLayoutParams().height = searchHeight;
     }
 
-    private void applyRoundedCorners(MainActivity mainActivity) {
-        if (prefs.getBoolean("pref-rounded-bars", true)) {
-            mainActivity.kissBar.setBackgroundResource(R.drawable.rounded_kiss_bar);
-            mainActivity.findViewById(R.id.externalFavoriteBar).setBackgroundResource(R.drawable.rounded_search_bar);
-            mainActivity.findViewById(R.id.searchEditLayout).setBackgroundResource(R.drawable.rounded_search_bar);
+    private void applySearchBarIcon() {
+        Drawable icon = ContextCompat.getDrawable(mainActivity, R.drawable.ic_search);
+        if (icon != null) {
+            icon = icon.mutate();
+            icon.setTint(UIColors.getResultColor(mainActivity));
+            mainActivity.searchEditText.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null);
         }
+    }
+
+    private void applyRoundedCorners(MainActivity mainActivity) {
+        boolean roundedBars = prefs.getBoolean("pref-rounded-bars", false);
+        mainActivity.kissBar.setBackgroundResource(roundedBars ? R.drawable.rounded_kiss_bar : R.drawable.pixel_kiss_bar);
+        int searchBackground = roundedBars ? R.drawable.rounded_search_bar : R.drawable.pixel_search_bar;
+        mainActivity.findViewById(R.id.externalFavoriteBar).setBackgroundResource(searchBackground);
+        mainActivity.findViewById(R.id.searchEditLayout).setBackgroundResource(searchBackground);
 
         if (prefs.getBoolean("pref-rounded-list", false)) {
             mainActivity.findViewById(R.id.resultLayout).setBackgroundResource(R.drawable.rounded_result_layout);
@@ -341,6 +305,7 @@ public class InterfaceTweaks extends Forwarder {
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         UIColors.clearColorCache();
         UIColors.updateThemePrimaryColor(mainActivity);
+        applySearchBarIcon();
         TagDummyResult.resetShape();
     }
 }

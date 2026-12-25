@@ -12,8 +12,6 @@
     <string name="title_providers">Åtkomstinställningar</string>
     <string name="menu_settings">Enhetsinställningar</string>
     <string name="contacts_name">Kontakter</string>
-    <string name="search_name">Webbsök</string>
-    <string name="settings_name">Enhetsinställningar</string>
     <string name="main_menu">Meny</string>
     <string name="main_clear">Rensa sökfält</string>
     <string name="main_kiss">Visa favoriter and applista</string>
@@ -32,11 +30,7 @@
     <string name="portrait_title">Tvinga porträttläge</string>
     <string name="icons_hide_main">Dölj applikationsikoner</string>
     <string name="icons_hide_desc">Användbart på långsamma enheter</string>
-    <string name="search_providers_title">Välj webbsöksleverantör</string>
     <string name="history_mode_name">Historikläge</string>
-    <string name="root_mode_desc">Kan om möjligt användas för att sätta appar i viloläge</string>
-    <string name="root_mode_name">Rootläge</string>
-    <string name="root_mode_error">Kan ej få rootprivilegier.</string>
     <string name="freeze_history_name">Frys historiken</string>
     <string name="freeze_history_warn">Är du säker på att du vill frysa historiken och förhindra alla framtida uppdateringar? Detta kommer förhindra att din historik ändras.</string>
     <string name="icons_pack_name">Temaikoner (ADW.Launcher-teman)</string>
@@ -76,15 +70,11 @@
     <string name="menu_exclude">Exkludera app från KISS</string>
     <string name="menu_app_details">Appinfo</string>
     <string name="menu_app_uninstall">Avinstallera</string>
-    <string name="menu_app_hibernate">Viloläge</string>
     <string name="menu_shortcut_remove">Radera genväg</string>
-    <string name="toast_hibernate_completed">%s sattes i viloläge, starta om appen för att väcka den.</string>
-    <string name="toast_hibernate_error">%s kunde inte sättas i viloläge.</string>
     <string name="menu_contact_copy_phone">Kopiera telefonnummer</string>
     <string name="theme_name">Gränssnittstema</string>
     <string name="menu_phone_create">Skapa kontakt</string>
     <string name="toast_favorites_added">%s lades till bland favoriter</string>
-    <string name="enable_phone">Visa inkommande samtal i historiken</string>
     <string name="enable_app">Visa nyligen installerade appar i historiken</string>
     <string name="enable_favorites_bar">Visa favoriter ovanför sökfältet</string>
     <string name="exclude_favorites_history">Exkludera favoriter från historiken</string>

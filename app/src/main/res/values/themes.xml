@@ -2,6 +2,8 @@
 <resources>
 
     <style name="BaseTheme" parent="@style/Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/source_code_pro_bold</item>
+        <item name="android:windowAnimationStyle">@style/NoAnimation</item>
         <item name="colorSurface">@color/theme_solid_list_background_color</item>
         <item name="colorSurfaceBright">@color/theme_solid_list_background_color</item>
         <item name="colorSurfaceContainerLowest">@color/theme_solid_list_background_color</item>
@@ -20,7 +22,6 @@
         <item name="textShadowRadius">0</item>
         <item name="kiss_icon_background">@color/kiss_icon_background</item>
         <item name="kiss_icon_foreground">@color/kiss_icon_foreground</item>
-        <item name="kiss_notification_dot_color">@color/kiss_notification_dot_color</item>
         <item name="popupMenuStyle">@style/AppTheme.PopupMenu</item>
         <item name="android:popupMenuStyle">@style/AppTheme.PopupMenu</item>
         <item name="popupMenuBackground">?attr/colorSurfaceContainerHigh</item>
@@ -154,8 +155,8 @@
     <style name="OverlayResultSizeLargest">
         <item name="resultHeight">@dimen/result_height_largest</item>
         <item name="resultIconSize">@dimen/result_icon_size_largest</item>
+        <item name="resultIconPlaceholderSize">@dimen/result_icon_placeholder_size_largest</item>
         <item name="resultSubIconSize">@dimen/result_subicon_size_largest</item>
-        <item name="resultNotificationDotSize">@dimen/result_notification_dot_size_largest</item>
         <item name="resultTitleSize">@dimen/result_title_size_largest</item>
         <item name="resultSubtitleSize">@dimen/result_subtitle_size_largest</item>
         <item name="resultButtonHeight">@dimen/result_icon_size_largest</item>
@@ -164,8 +165,8 @@
     <style name="OverlayResultSizeLarge">
         <item name="resultHeight">@dimen/result_height_large</item>
         <item name="resultIconSize">@dimen/result_icon_size_large</item>
+        <item name="resultIconPlaceholderSize">@dimen/result_icon_placeholder_size_large</item>
         <item name="resultSubIconSize">@dimen/result_subicon_size_large</item>
-        <item name="resultNotificationDotSize">@dimen/result_notification_dot_size_large</item>
         <item name="resultTitleSize">@dimen/result_title_size_large</item>
         <item name="resultSubtitleSize">@dimen/result_subtitle_size_large</item>
         <item name="resultButtonHeight">@dimen/result_icon_size_large</item>
@@ -174,8 +175,8 @@
     <style name="OverlayResultSizeStandard">
         <item name="resultHeight">@dimen/result_height</item>
         <item name="resultIconSize">@dimen/result_icon_size</item>
+        <item name="resultIconPlaceholderSize">@dimen/result_icon_placeholder_size</item>
         <item name="resultSubIconSize">@dimen/result_subicon_size</item>
-        <item name="resultNotificationDotSize">@dimen/result_notification_dot_size</item>
         <item name="resultTitleSize">@dimen/result_title_size</item>
         <item name="resultSubtitleSize">@dimen/result_subtitle_size</item>
         <item name="resultButtonHeight">@dimen/result_icon_size</item>
@@ -184,8 +185,8 @@
     <style name="OverlayResultSizeMedium">
         <item name="resultHeight">@dimen/result_height_medium</item>
         <item name="resultIconSize">@dimen/result_icon_size_medium</item>
+        <item name="resultIconPlaceholderSize">@dimen/result_icon_placeholder_size_medium</item>
         <item name="resultSubIconSize">@dimen/result_subicon_size_medium</item>
-        <item name="resultNotificationDotSize">@dimen/result_notification_dot_size_medium</item>
         <item name="resultTitleSize">@dimen/result_title_size_medium</item>
         <item name="resultSubtitleSize">@dimen/result_subtitle_size_medium</item>
         <item name="resultButtonHeight">@dimen/result_icon_size_medium</item>
@@ -194,8 +195,8 @@
     <style name="OverlayResultSizeSmall">
         <item name="resultHeight">@dimen/result_height_small</item>
         <item name="resultIconSize">@dimen/result_icon_size_small</item>
+        <item name="resultIconPlaceholderSize">@dimen/result_icon_placeholder_size_small</item>
         <item name="resultSubIconSize">@dimen/result_subicon_size_small</item>
-        <item name="resultNotificationDotSize">@dimen/result_notification_dot_size_small</item>
         <item name="resultTitleSize">@dimen/result_title_size_small</item>
         <item name="resultSubtitleSize">@dimen/result_subtitle_size_small</item>
         <item name="resultButtonHeight">@dimen/result_icon_size_small</item>
@@ -204,15 +205,15 @@
     <style name="OverlayResultSizeSmallest">
         <item name="resultHeight">@dimen/result_height_smallest</item>
         <item name="resultIconSize">@dimen/result_icon_size_smallest</item>
+        <item name="resultIconPlaceholderSize">@dimen/result_icon_placeholder_size_smallest</item>
         <item name="resultSubIconSize">@dimen/result_subicon_size_smallest</item>
-        <item name="resultNotificationDotSize">@dimen/result_notification_dot_size_smallest</item>
         <item name="resultTitleSize">@dimen/result_title_size_smallest</item>
         <item name="resultSubtitleSize">@dimen/result_subtitle_size_smallest</item>
         <item name="resultButtonHeight">@dimen/result_icon_size_smallest</item>
     </style>
 
     <style name="OverlayResultSizeNoIcons">
-        <item name="resultIconSize">?attr/resultNotificationDotSize</item>
+        <item name="resultIconSize">?attr/resultIconPlaceholderSize</item>
     </style>
 
     <style name="OverlayBarColorLight">
@@ -237,6 +238,7 @@
 
     <!-- colorPrimaryDark is always same color as colorPrimary in HSV color space where value was reduced by 15 -->
     <!-- kiss_icon_foreground is always same color as colorPrimary in HSV color space where saturation was reduced by 10 -->
+
     <style name="OverlayAccentDefault">
         <item name="colorPrimary">@color/kiss_green</item>
         <item name="colorPrimaryDark">@color/kiss_green_dark</item>

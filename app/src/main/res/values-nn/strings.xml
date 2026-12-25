@@ -11,9 +11,6 @@
     <string name="menu_settings">Einingsinnstillingar …</string>
     <string name="contacts_call_on_click">Trykk for å ringe kontaktar</string>
     <string name="search_results_options">Søkjesvar</string>
-    <string name="search_name">Søkjemotorar</string>
-    <string name="search_provider_toggle">Lenkjer til søkjemotorar</string>
-    <string name="settings_name">Einingsinnstillingar</string>
     <string name="main_menu">Meny</string>
     <string name="main_clear">Tøm søkjeområde</string>
     <string name="main_kiss">Vis appliste</string>
@@ -30,19 +27,8 @@
     <string name="history_onclick_name">Vis historikk ved trykk</string>
     <string name="history_onkeyboard_name">Vis historikk med tastatur</string>
     <string name="portrait_title">Tving ståande modus</string>
-    <string name="lwp_touch">Send trykkhendingar til bakgrunnsbilete</string>
-    <string name="lwp_drag">Etterlikn draghending for bakgrunnsbilete</string>
-    <string name="lwp_drag_desc">Send fleire trykkhendingar</string>
-    <string name="wp_drag_animate">Skyv bakgrunnsbilete</string>
-    <string name="wp_drag_animate_desc">Drag ← → for å skyva på bakgrunnsbiletet</string>
-    <string name="wp_animate_center_desc">Bakgrunnsbiletet går attende til midten etter skyving</string>
-    <string name="wp_animate_sides">Fest bakgrunn til sida</string>
     <string name="icons_hide_main">Skjul ikon</string>
     <string name="icons_hide_desc">Nyttig på treige einingar</string>
-    <string name="search_providers_title">Vel søkjemotorar</string>
-    <string name="search_providers_delete">Slett søkjemotorar</string>
-    <string name="custom_search_provider">Legg til søkjemotorar</string>
-    <string name="search_provider_reset">Set attende lista over søkjemotorar</string>
     <string name="app_name">KISS-heimskjerm</string>
     <string name="activity_setting">KISS-innstillingar</string>
     <string name="ui_item_contact_hint_message">Melding</string>
@@ -52,6 +38,4 @@
     <string name="ui_excluded_apps">Vis eller brigd appar utestengde ifrå KISS</string>
     <string name="keyboard_suggestions">Slå på søkjeframlegg</string>
     <string name="history_onkeyboard_desc">Vis historikk når programvaretastatur er synleg</string>
-    <string name="wp_animate_center">Set bakgrunnsbiletet i midten</string>
-    <string name="wp_animate_sides_desc">Bakgrunnsbiletet vil festa seg til venstre eller høgre etter skyving</string>
 </resources>

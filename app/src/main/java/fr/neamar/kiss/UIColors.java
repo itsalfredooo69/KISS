@@ -267,19 +267,7 @@ public class UIColors {
         }
     }
 
-    /**
-     * Get color for notification dots.
-     *
-     * @param context
-     * @return color from preferences
-     */
-    @ColorInt
-    public static int getNotificationDotColor(Context context, boolean isFavorite) {
-        if (isFavorite && !PreferenceManager.getDefaultSharedPreferences(context).getBoolean("enable-favorites-bar", true)) {
-            return Color.WHITE;
-        }
-        return getThemedColor(context, "primary-color", R.attr.kiss_notification_dot_color);
-    }
+
 
     /**
      * Get color from preferences.
