@@ -72,13 +72,40 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const path = 'app/build/android-test-output.log';
-            if (!fs.existsSync(path)) {
-              core.error('The instrumented test output log was not created.');
-            } else {
-              const lines = fs.readFileSync(path, 'utf8').split(/\r?\n/).slice(-500);
-              const relevant = lines.filter(line => /error|fail|exception|could not|unable|compile|gradle|NoMatchingView|AssertionError/i.test(line));
-              core.error((relevant.length ? relevant : lines.slice(-150)).join('\n'));
+            const files = [];
+            const collect = directory => {
+              if (!fs.existsSync(directory)) return;
+              for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+                const path = `${directory}/${entry.name}`;
+                if (entry.isDirectory()) collect(path);
+                else if (entry.name.endsWith('.xml')) files.push(path);
+              }
+            };
+            collect('app/build/outputs/androidTest-results/connected/debug');
+            collect('app/build/reports/androidTests/connected/debug');
+            let failures = 0;
+            for (const file of files) {
+              const xml = fs.readFileSync(file, 'utf8');
+              for (const test of xml.matchAll(/<testcase\b([^>]*?)(?<!/)>([\s\S]*?)<\/testcase>/g)) {
+                if (!/<(failure|error)\b/.test(test[2])) continue;
+                failures++;
+                const className = (test[1].match(/\bclassname="([^"]*)"/) || [])[1] || '';
+                const name = (test[1].match(/\bname="([^"]*)"/) || [])[1] || '';
+                const failure = test[2].match(/<(?:failure|error)\b([^>]*?)(?<!/)>([\s\S]*?)<\/(?:failure|error)>/) || test[2].match(/<(?:failure|error)\b([^>]*)\/>/);
+                const message = failure ? (failure[1].match(/\bmessage="([^"]*)"/) || [])[1] || '' : '';
+                const detail = failure && failure[2] ? failure[2].replace(/<[^>]+>/g, '').split(/\r?\n/).filter(Boolean).slice(0, 12).join('\n') : '';
+                core.error(`${className}.${name}: ${message}\n${detail}`);
+              }
+            }
+            if (failures === 0) {
+              const path = 'app/build/android-test-output.log';
+              if (!fs.existsSync(path)) {
+                core.error('The instrumented test output and testcase XML reports were not created.');
+              } else {
+                const lines = fs.readFileSync(path, 'utf8').split(/\r?\n/).slice(-500);
+                const relevant = lines.filter(line => /error|fail|exception|could not|unable|compile|gradle|NoMatchingView|AssertionError/i.test(line));
+                core.error((relevant.length ? relevant : lines.slice(-150)).join('\n'));
+              }
             }
       - name: Upload test report
         if: ${{ failure() }}
@@ -88,6 +115,8 @@ jobs:
           name: instrumented-tests-report-${{ github.run_attempt }}
           path: |
             app/build/reports/androidTests/connected/debug/
+            app/build/outputs/androidTest-results/connected/debug/
+            app/build/android-test-output.log
             app/build/logcat.txt
   apk:
     name: Generate APK
