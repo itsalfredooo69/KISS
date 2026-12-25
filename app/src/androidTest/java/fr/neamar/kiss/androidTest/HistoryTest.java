@@ -46,13 +46,13 @@ public class HistoryTest extends AbstractMainActivityTest {
         scenario.recreate();
         waitForSearch();
         onView(withId(R.id.favorite)).perform(click());
-        intended(hasAction(Intent.ACTION_POWER_USAGE_SUMMARY));
         waitForLaunchOccurred();
     }
 
     @Test
     public void testClickedResultIsLaunchedAndAddedToHistory() {
         launchBatterySettingFavorite();
+        intended(hasAction(Intent.ACTION_POWER_USAGE_SUMMARY));
         onView(withId(R.id.searchEditText)).check(matches(withText("")));
         assertThat(DBHelper.getHistoryLength(ApplicationProvider.getApplicationContext()), is(1));
     }
