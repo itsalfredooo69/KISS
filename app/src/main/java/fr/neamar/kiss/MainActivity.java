@@ -375,7 +375,9 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, V
         forwarderManager.onCreate();
 
         if (savedInstanceState != null && savedInstanceState.getBoolean(STATE_DISPLAYING_KISS_BAR)) {
-            displayKissBar(true);
+            // onResume() hides an app list before posted callbacks run. Restore the
+            // drawer afterwards so rotation does not discard the saved UI state.
+            kissBar.post(() -> displayKissBar(true));
         }
     }
 

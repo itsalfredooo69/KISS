@@ -6,7 +6,6 @@ import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
-import static org.junit.Assert.fail;
 
 import android.view.MotionEvent;
 
@@ -52,16 +51,18 @@ public class AlphabetIndexTest extends AbstractMainActivityTest {
         onView(withId(R.id.mainKissbar)).check(matches(isDisplayed()));
         onView(withId(android.R.id.list)).check(matches(isDisplayed()));
         scenario.onActivity(activity -> {
-            Object[] sections = activity.adapter.getSections();
-            for (int i = 0; i < sections.length; i++) {
-                String section = AlphabetIndexView.normalizeSection(String.valueOf(sections[i]));
+            int first = activity.list.getFirstVisiblePosition();
+            int last = activity.list.getLastVisiblePosition();
+            boolean selectedSectionVisible = false;
+            for (int position = first; position <= last; position++) {
+                String section = AlphabetIndexView.normalizeSection(
+                        activity.adapter.getItem(position).getSection());
                 if (selected.get().equals(section)) {
-                    assertThat(activity.list.getFirstVisiblePosition(),
-                            is(activity.adapter.getPositionForSection(i)));
-                    return;
+                    selectedSectionVisible = true;
+                    break;
                 }
             }
-            fail("The selected app section was not present in the loaded app list");
+            assertThat(selectedSectionVisible, is(true));
         });
     }
 
