@@ -78,7 +78,25 @@ jobs:
       - name: set up Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build APKs
-        run: bash ./gradlew assembleDebug assembleRelease assembleDebugAndroidTest --stacktrace
+        run: |
+          set -o pipefail
+          bash ./gradlew assembleDebug assembleRelease assembleDebugAndroidTest --stacktrace 2>&1 | tee build-output.log
+      - name: Report build errors
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const text = fs.readFileSync('build-output.log', 'utf8');
+            const lines = text.split(/\r?\n/).slice(-300).join('\n');
+            if (context.payload.pull_request) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                body: 'Build failed. Last 300 log lines:\n```text\n' + lines + '\n```'
+              });
+            }
       - name: Upload debug APK
         # Pull requests also need an installable artifact for testing the branch.
         uses: actions/upload-artifact@v7
