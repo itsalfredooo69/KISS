@@ -35,8 +35,12 @@ public class HistoryTest extends AbstractMainActivityTest {
     private AppPojo launchFirstApp() {
         Context context = ApplicationProvider.getApplicationContext();
         DataHandler dataHandler = KissApplication.getApplication(context).getDataHandler();
+        if (dataHandler.getApplications() == null) {
+            throw new AssertionError("Applications are not loaded");
+        }
         AppPojo app = dataHandler.getApplications().stream()
                 .filter(candidate -> !candidate.isExcluded()
+                        && !candidate.isExcludedFromAppList()
                         && !candidate.isExcludedFromHistory()
                         && !context.getPackageName().equals(candidate.packageName)
                         && !dataHandler.getFavoriteIds().contains(candidate.getFavoriteId()))
@@ -58,13 +62,19 @@ public class HistoryTest extends AbstractMainActivityTest {
     @Test
     public void testFreezeHistory() {
         scenario.onActivity(activity -> activity.prefs.edit().putBoolean("freeze-history", true).commit());
-        AppPojo app = launchFirstApp();
-        // The list is hidden, not emptied, when there is no history.
-        onView(allOf(withId(R.id.item_app_name), withText(app.getName()))).check(matches(not(isDisplayed())));
+        launchFirstApp();
+        // A frozen launch must not add a new history entry.
+        scenario.onActivity(activity -> assertThat(activity.adapter.isEmpty(), is(true)));
 
         scenario.onActivity(activity -> activity.prefs.edit().putBoolean("freeze-history", false).commit());
-        launchFirstApp();
-        onView(allOf(withId(R.id.item_app_name), withText(app.getName()))).check(matches(isDisplayed()));
+        AppPojo app = launchFirstApp();
+        scenario.onActivity(activity -> {
+            boolean found = false;
+            for (int i = 0; i < activity.adapter.getCount(); i++) {
+                found |= app.id.equals(activity.adapter.getItem(i).getPojo().id);
+            }
+            assertThat(found, is(true));
+        });
     }
 
     @Test

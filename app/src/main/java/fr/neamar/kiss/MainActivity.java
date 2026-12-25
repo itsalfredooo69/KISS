@@ -760,15 +760,15 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
 
             boolean widgetEditing = forwarderManager.isWidgetEditInProgress();
             boolean textInput = isTextInput(event);
-            boolean emptyQuery = TextUtils.isEmpty(searchEditText.getText());
-            boolean homeGestures = emptyQuery && !widgetEditing;
+            boolean homeGestures = !widgetEditing;
             launcherGestureFromLeft = isEdge(event, true);
             launcherGestureFromRight = isEdge(event, false);
             launcherGestureSideAllowed = !textInput && !widgetEditing
                     && (launcherGestureFromLeft || launcherGestureFromRight);
-            launcherGestureUpAllowed = homeGestures && !isViewingAllApps()
+            launcherGestureUpAllowed = homeGestures && !textInput && !isViewingAllApps()
                     && !startsInScrollableView(event, 1);
-            launcherGestureDownAllowed = homeGestures && !startsInScrollableView(event, -1);
+            launcherGestureDownAllowed = homeGestures && !textInput
+                    && !startsInScrollableView(event, -1);
             launcherGestureHorizontalAllowed = homeGestures && !isViewingAllApps() && !textInput;
             return false;
         }
@@ -841,7 +841,8 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
                 break;
             case "side-close":
                 if (isViewingAllApps()) {
-                    displayKissBar(false);
+                    hideKeyboard();
+                    showSearch();
                 }
                 break;
             default:
@@ -1373,6 +1374,17 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
 
     public void showHistory() {
         search(Searcher.Type.HISTORY, null, false);
+    }
+
+    /**
+     * Leave the all-apps drawer and restore the appropriate empty-query view.
+     * This is used by gestures which return to search without clearing a typed query.
+     */
+    public void showSearch() {
+        if (isViewingAllApps()) {
+            displayKissBar(false, false);
+        }
+        updateSearchRecords(false, searchEditText.getText().toString());
     }
 
     public boolean isKissDefaultLauncher() {

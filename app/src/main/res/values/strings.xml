@@ -27,7 +27,7 @@
     <string name="search_result_types">Search result types</string>
     <string name="search_launch">Launching</string>
     <string name="auto_launch_single_result">Launch single result automatically</string>
-    <string name="auto_launch_single_result_desc">When only one result matches, not counting web searches and phone numbers</string>
+    <string name="auto_launch_single_result_desc">Launch automatically when only one app, contact, or shortcut matches</string>
     <string name="search_name">Web search</string>
     <string name="search_provider_toggle">Web search</string>
     <string name="search_provider_summary">Google and other search engines</string>

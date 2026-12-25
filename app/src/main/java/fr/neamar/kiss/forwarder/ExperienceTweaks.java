@@ -180,9 +180,7 @@ public class ExperienceTweaks extends Forwarder {
                 break;
             case "display-search":
                 // A downward swipe always returns to search, including from the alphabet drawer.
-                if (mainActivity.isViewingAllApps()) {
-                    mainActivity.displayKissBar(false, false);
-                }
+                mainActivity.showSearch();
                 mainActivity.showKeyboard();
                 break;
             case "hide-keyboard":

@@ -175,8 +175,14 @@ public class MainActivityTest extends AbstractMainActivityTest {
     @Test
     public void testEnterLaunchesFirstResult() {
         Context context = ApplicationProvider.getApplicationContext();
+        if (KissApplication.getApplication(context).getDataHandler().getApplications() == null) {
+            throw new AssertionError("Applications are not loaded");
+        }
         AppPojo app = KissApplication.getApplication(context).getDataHandler().getApplications().stream()
-                .filter(candidate -> !candidate.isExcluded() && !context.getPackageName().equals(candidate.packageName))
+                .filter(candidate -> !candidate.isExcluded()
+                        && !candidate.isExcludedFromAppList()
+                        && !context.getPackageName().equals(candidate.packageName)
+                        && !KissApplication.getApplication(context).getDataHandler().getFavoriteIds().contains(candidate.getFavoriteId()))
                 .findFirst()
                 .orElseThrow(AssertionError::new);
         search(app.getName());
@@ -232,8 +238,13 @@ public class MainActivityTest extends AbstractMainActivityTest {
     @Test
     public void testResultLongClickDisplaysContextMenu() {
         Context context = ApplicationProvider.getApplicationContext();
+        if (KissApplication.getApplication(context).getDataHandler().getApplications() == null) {
+            throw new AssertionError("Applications are not loaded");
+        }
         AppPojo app = KissApplication.getApplication(context).getDataHandler().getApplications().stream()
-                .filter(candidate -> !candidate.isExcluded())
+                .filter(candidate -> !candidate.isExcluded()
+                        && !candidate.isExcludedFromAppList()
+                        && !context.getPackageName().equals(candidate.packageName))
                 .findFirst()
                 .orElseThrow(AssertionError::new);
         search(app.getName());

@@ -25,7 +25,19 @@ jobs:
       - name: set up Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Lint code
-        run: bash ./gradlew lint --stacktrace
+        run: |
+          set -o pipefail
+          bash ./gradlew lint --stacktrace 2>&1 | tee lint-output.log
+      - name: Report lint errors
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const core = require('@actions/core');
+            const lines = fs.readFileSync('lint-output.log', 'utf8').split(/\r?\n/).slice(-500);
+            const relevant = lines.filter(line => /error|fail|exception|could not|unable|compile|lint|download|gradle/i.test(line));
+            core.error((relevant.length ? relevant : lines.slice(-150)).join('\n'));
       - name: Unit tests
         run: bash ./gradlew testDebugUnitTest --stacktrace
   instrumented:
@@ -81,7 +93,19 @@ jobs:
       - name: set up Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build APKs
-        run: bash ./gradlew assembleDebug assembleRelease assembleDebugAndroidTest --stacktrace
+        run: |
+          set -o pipefail
+          bash ./gradlew assembleDebug assembleRelease assembleDebugAndroidTest --stacktrace 2>&1 | tee build-output.log
+      - name: Report build errors
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const core = require('@actions/core');
+            const lines = fs.readFileSync('build-output.log', 'utf8').split(/\r?\n/).slice(-500);
+            const relevant = lines.filter(line => /error|fail|exception|could not|unable|compile|lint|download|gradle/i.test(line));
+            core.error((relevant.length ? relevant : lines.slice(-150)).join('\n'));
       - name: Upload debug APK
         # Pull requests also need an installable artifact for testing the branch.
         uses: actions/upload-artifact@v7
