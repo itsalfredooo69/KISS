@@ -88,10 +88,9 @@ jobs:
           script: |
             const fs = require('fs');
             const text = fs.readFileSync('build-output.log', 'utf8');
-            const lines = text.split(/\r?\n/).slice(-300);
-            for (const line of lines) {
-              if (line.trim()) core.error(line);
-            }
+            const lines = text.split(/\r?\n/).slice(-500);
+            const relevant = lines.filter(line => /error|fail|exception|could not|unable|compile|lint|download|gradle/i.test(line));
+            core.error((relevant.length ? relevant : lines.slice(-150)).join('\n'));
       - name: Upload debug APK
         # Pull requests also need an installable artifact for testing the branch.
         uses: actions/upload-artifact@v7
