@@ -280,7 +280,7 @@ public class Favorites extends Forwarder {
         int rows = 1;
         RecyclerView favoritesBar = mainActivity.favoritesBar;
         if (isExternalFavoriteBarEnabled()) {
-            int perRow = Integer.parseInt(prefs.getString("favorites-per-row", "10"));
+            int perRow = getFavoritesPerRow();
             rows = Math.max((favSize + perRow - 1) / perRow, 1);
             int rowHeight = mainActivity.getResources().getDimensionPixelSize(getRowHeightDimen());
             favoritesBar.getLayoutParams().height = rowHeight * rows;
@@ -307,6 +307,21 @@ public class Favorites extends Forwarder {
             touchHelper.startDrag(mainActivity.favoritesBar.getChildViewHolder(v));
         }
         return true;
+    }
+
+    private int getFavoritesPerRow() {
+        Object value = prefs.getAll().get("favorites-per-row");
+        int perRow = 10;
+        if (value instanceof Number) {
+            perRow = ((Number) value).intValue();
+        } else if (value != null) {
+            try {
+                perRow = Integer.parseInt(value.toString());
+            } catch (NumberFormatException ignored) {
+                // Keep the default for malformed imported preferences.
+            }
+        }
+        return Math.max(1, Math.min(100, perRow));
     }
 
     private int getRowHeightDimen() {

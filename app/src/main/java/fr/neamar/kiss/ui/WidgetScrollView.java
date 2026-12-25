@@ -47,6 +47,11 @@ public class WidgetScrollView extends ScrollView {
         emptyAreaTouchListener = listener;
     }
 
+    private boolean isWidgetEditing() {
+        return getChildCount() > 0 && getChildAt(0) instanceof WidgetGridLayout
+                && ((WidgetGridLayout) getChildAt(0)).isEditing();
+    }
+
     /**
      * Whether the widgets overflow the viewport
      */
@@ -56,6 +61,10 @@ public class WidgetScrollView extends ScrollView {
 
     @Override
     public boolean onInterceptTouchEvent(MotionEvent ev) {
+        // A widget edit owns the complete gesture, including additional fingers.
+        if (isWidgetEditing()) {
+            return false;
+        }
         if (!canScroll()) {
             // never intercept: widgets (including internal lists) keep full gestures
             return false;
@@ -83,6 +92,9 @@ public class WidgetScrollView extends ScrollView {
     @SuppressLint("ClickableViewAccessibility")
     @Override
     public boolean onTouchEvent(MotionEvent ev) {
+        if (isWidgetEditing()) {
+            return false;
+        }
         int action = ev.getActionMasked();
         if (twoFingerScrolling) {
             if (action == MotionEvent.ACTION_POINTER_UP) {

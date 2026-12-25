@@ -34,6 +34,8 @@ public class WidgetHost extends AppWidgetHost {
             Log.w(TAG, "Start listening failed", e);
             // Widgets app was just updated?
             // See https://github.com/Neamar/KISS/issues/959
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Start listening failed unexpectedly", e);
         }
     }
 
@@ -46,10 +48,17 @@ public class WidgetHost extends AppWidgetHost {
             super.stopListening();
             Log.d(TAG, "Stop listening");
         } catch (NullPointerException e) {
-            // Ignore, happens on some shitty widget down the stack trace.
+            // Ignore, happens on some broken widgets down the stack trace.
             Log.w(TAG, "Stop listening failed", e);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Stop listening failed unexpectedly", e);
         }
-        clearViews();
+        try {
+            clearViews();
+        } catch (RuntimeException e) {
+            // A provider can already have detached its remote views.
+            Log.w(TAG, "Unable to clear widget views", e);
+        }
     }
 
     @Override

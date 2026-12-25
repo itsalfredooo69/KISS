@@ -18,13 +18,12 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.UserHandle;
-import android.text.TextUtils;
 import android.view.ContextMenu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
-import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
@@ -43,11 +42,12 @@ import fr.neamar.kiss.MainActivity;
 import fr.neamar.kiss.PickAppWidgetActivity;
 import fr.neamar.kiss.R;
 import fr.neamar.kiss.ui.ListPopup;
-import fr.neamar.kiss.ui.WidgetHost;
+import fr.neamar.kiss.ui.WidgetGridLayout;
 import fr.neamar.kiss.ui.WidgetScrollView;
 import fr.neamar.kiss.utils.DrawableUtils;
 import fr.neamar.kiss.utils.Log;
 import fr.neamar.kiss.utils.WidgetUtils;
+import fr.neamar.kiss.utils.WidgetUtils.WidgetState;
 
 class Widgets extends Forwarder {
     private static final String TAG = Widgets.class.getSimpleName();
@@ -57,85 +57,108 @@ class Widgets extends Forwarder {
     private static final int APPWIDGET_HOST_ID = 442;
 
     private static final String WIDGET_PREF_KEY = "widgets-conf";
+    private static final String PREF_WIDGET_SPACING = "widget-spacing";
+    private static final String PREF_WIDGET_COLUMNS = "widget-grid-columns";
+    private static final String PREF_WIDGET_CELL_HEIGHT = "widget-cell-height";
 
     private static final int INITIAL_WIDGET_LINE_SIZE = 2;
 
-    /**
-     * Preference key: vertical spacing between widgets, in dp
-     */
-    private static final String PREF_WIDGET_SPACING = "widget-spacing";
-
-    /**
-     * Widgets fields
-     */
     private AppWidgetManager mAppWidgetManager;
     private AppWidgetHost mAppWidgetHost;
 
-    /**
-     * View widgets are added to
-     */
-    private ViewGroup widgetArea;
-    /**
-     * Scrollable container around {@link #widgetArea}
-     */
+    /** Collision-aware grid containing the widget host views. */
+    private WidgetGridLayout widgetArea;
+    /** Scrollable container around {@link #widgetArea}. */
     private WidgetScrollView widgetScroll;
-    /**
-     * Id of the widget currently being added, to delete it if the user cancels:
-     * a cancelled bind request or configuration may not return the id.
-     */
+
+    /** Id of the widget currently being added, to delete it if configuration is cancelled. */
     private int pendingAppWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID;
-    /**
-     * All MainActivity instances share the same host id, and a finished one is destroyed
-     * after its replacement started listening: only the latest one may stop listening.
-     */
+    /** All MainActivity instances share a host id; only the latest may stop listening. */
     private static WeakReference<Widgets> listeningInstance = new WeakReference<>(null);
     private ActivityResultLauncher<Intent> requestAppWidgetPicked;
     private ActivityResultLauncher<Intent> requestAppWidgetBound;
+    private boolean restoring;
+    private boolean restoreSafeToSerialize;
 
     Widgets(MainActivity mainActivity) {
         super(mainActivity);
     }
 
     void onCreate() {
-        // Initialize widget manager and host, restore widgets
         mAppWidgetManager = AppWidgetManager.getInstance(mainActivity);
         mAppWidgetHost = new WidgetHost(mainActivity, APPWIDGET_HOST_ID, this::onAppWidgetRemoved);
         widgetArea = mainActivity.findViewById(R.id.widgetLayout);
         widgetScroll = mainActivity.findViewById(R.id.widgetScroll);
+        widgetArea.setOnLayoutChangedListener(this::serializeState);
 
         requestAppWidgetPicked = mainActivity.registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), this::appWidgetPicked);
         requestAppWidgetBound = mainActivity.registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), this::appWidgetBound);
 
+        configureWidgetGrid();
         restoreWidgets();
     }
 
-    /**
-     * Forward gestures performed on empty areas of the widget scroll area to
-     * the given listener, so they behave exactly as on a non-widget area.
-     */
+    /** Forward gestures performed on empty areas of the widget scroll area. */
     void setEmptyAreaTouchListener(View.OnTouchListener listener) {
         widgetScroll.setEmptyAreaTouchListener(listener);
     }
 
-    /**
-     * Effective spacing between widgets in pixels.
-     */
-    private int getWidgetSpacingPx() {
-        try {
-            return DrawableUtils.dpToPx(mainActivity, Integer.parseInt(prefs.getString(PREF_WIDGET_SPACING, "0")));
-        } catch (NumberFormatException e) {
-            return 0;
+    private int getIntPreference(@NonNull String key, int defaultValue, int minValue, int maxValue) {
+        Object value = prefs.getAll().get(key);
+        int result = defaultValue;
+        if (value instanceof Number) {
+            result = ((Number) value).intValue();
+        } else if (value != null) {
+            try {
+                result = Integer.parseInt(value.toString());
+            } catch (NumberFormatException ignored) {
+                // Use the default for malformed imported values.
+            }
         }
+        return Math.max(minValue, Math.min(maxValue, result));
+    }
+
+    private int getWidgetColumns() {
+        return WidgetUtils.clampColumns(getIntPreference(
+                PREF_WIDGET_COLUMNS, WidgetUtils.DEFAULT_WIDGET_COLUMNS,
+                WidgetUtils.MIN_WIDGET_COLUMNS, WidgetUtils.MAX_WIDGET_COLUMNS));
+    }
+
+    private int getWidgetCellHeightPx() {
+        return DrawableUtils.dpToPx(mainActivity, getIntPreference(PREF_WIDGET_CELL_HEIGHT, 50, 30, 120));
+    }
+
+    /** Effective spacing between widget cells in pixels. */
+    private int getWidgetSpacingPx() {
+        return DrawableUtils.dpToPx(mainActivity, getIntPreference(PREF_WIDGET_SPACING, 0, 0, 300));
+    }
+
+    private boolean configureWidgetGrid() {
+        if (widgetArea == null) {
+            return false;
+        }
+        return widgetArea.setGridConfiguration(getWidgetColumns(), getWidgetCellHeightPx(), getWidgetSpacingPx());
     }
 
     private void onAppWidgetRemoved() {
+        if (restoring || !prefs.getBoolean("history-hide", false)) {
+            // In non-minimal mode the widget area is intentionally empty;
+            // never overwrite the saved layout with that empty state.
+            return;
+        }
         restoreWidgets();
-        serializeState();
+        if (restoreSafeToSerialize) {
+            serializeState();
+        }
     }
 
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        if (requestCode == REQUEST_APPWIDGET_CONFIGURED && resultCode == Activity.RESULT_CANCELED) {
-            removePendingWidget();
+        if (requestCode == REQUEST_APPWIDGET_CONFIGURED) {
+            if (resultCode == Activity.RESULT_CANCELED) {
+                removePendingWidget();
+            } else {
+                pendingAppWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID;
+            }
         }
     }
 
@@ -146,270 +169,311 @@ class Widgets extends Forwarder {
         }
         ComponentName provider = data.getParcelableExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER);
         UserHandle profile = data.getParcelableExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER_PROFILE);
-        // allocate the id only once a widget is picked:
-        // an id without provider breaks accessibility services on Android 10
-        pendingAppWidgetId = mAppWidgetHost.allocateAppWidgetId();
-        data.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, pendingAppWidgetId);
-        if (mAppWidgetManager.bindAppWidgetIdIfAllowed(pendingAppWidgetId, profile, provider, null)) {
-            addAppWidget(data);
-        } else {
-            Log.w(TAG, "Widget bind not allowed");
-            requestBindWidget(data);
+        try {
+            // Allocate the id only once a widget is picked: an id without a
+            // provider breaks accessibility services on Android 10.
+            pendingAppWidgetId = mAppWidgetHost.allocateAppWidgetId();
+            data.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, pendingAppWidgetId);
+            if (mAppWidgetManager.bindAppWidgetIdIfAllowed(pendingAppWidgetId, profile, provider, null)) {
+                addAppWidget(data);
+            } else {
+                Log.w(TAG, "Widget bind not allowed");
+                requestBindWidget(data);
+            }
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to pick widget", e);
+            removePendingWidget();
         }
     }
 
     private void appWidgetBound(ActivityResult result) {
         Intent data = result.getData();
         if (result.getResultCode() == Activity.RESULT_OK && data != null) {
-            addAppWidget(data);
+            try {
+                addAppWidget(data);
+            } catch (RuntimeException e) {
+                Log.w(TAG, "Unable to bind widget", e);
+                removePendingWidget();
+            }
         } else {
-            // if bind was not allowed, delete the widget
             removePendingWidget();
         }
     }
 
-    /**
-     * Delete the widget currently being added, and its view if it was already displayed
-     */
+    /** Delete the widget currently being added, and its view if it was displayed. */
     private void removePendingWidget() {
-        for (int i = 0; i < widgetArea.getChildCount(); i++) {
-            if (((AppWidgetHostView) widgetArea.getChildAt(i)).getAppWidgetId() == pendingAppWidgetId) {
-                widgetArea.removeViewAt(i);
-                break;
+        if (pendingAppWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID) {
+            return;
+        }
+        if (widgetArea != null) {
+            for (int i = widgetArea.getChildCount() - 1; i >= 0; i--) {
+                View child = widgetArea.getChildAt(i);
+                if (child instanceof AppWidgetHostView
+                        && ((AppWidgetHostView) child).getAppWidgetId() == pendingAppWidgetId) {
+                    widgetArea.removeViewAt(i);
+                    break;
+                }
             }
         }
-        mAppWidgetHost.deleteAppWidgetId(pendingAppWidgetId);
+        try {
+            mAppWidgetHost.deleteAppWidgetId(pendingAppWidgetId);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to delete pending widget", e);
+        }
+        pendingAppWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID;
         serializeState();
     }
 
     boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == R.id.add_widget) {
-            // request widget picker, a selection will lead to a call of appWidgetPicked
             requestAppWidgetPicked.launch(new Intent(mainActivity, PickAppWidgetActivity.class));
             return true;
         }
-
         return false;
     }
 
     void onCreateContextMenu(ContextMenu menu) {
-        if (!prefs.getBoolean("history-hide", false)) {
-            menu.findItem(R.id.add_widget).setVisible(false);
+        MenuItem addWidget = menu.findItem(R.id.add_widget);
+        if (addWidget != null && !prefs.getBoolean("history-hide", false)) {
+            addWidget.setVisible(false);
         }
     }
 
     void onDataSetChanged() {
-        if (widgetArea.getChildCount() > 0 && mainActivity.adapter.isEmpty()) {
-            // when a widget is displayed the empty list would prevent touches on the widget
+        if (widgetArea != null && widgetArea.getChildCount() > 0 && mainActivity.adapter.isEmpty()) {
+            // A widget must remain touchable when the result list is empty.
             mainActivity.emptyListView.setVisibility(View.GONE);
         }
     }
 
+    /** Persist grid coordinates rather than pixel heights. */
     private void serializeState() {
-        List<String> builder = new ArrayList<>(widgetArea.getChildCount());
-        for (int i = 0; i < widgetArea.getChildCount(); i++) {
-            AppWidgetHostView view = (AppWidgetHostView) widgetArea.getChildAt(i);
-            int appWidgetId = view.getAppWidgetId();
-            AppWidgetProviderInfo appWidgetInfo = mAppWidgetManager.getAppWidgetInfo(appWidgetId);
-            if (appWidgetInfo != null) {
-                int lineSize = getLineSize(view.getLayoutParams().height);
-                builder.add(appWidgetId + "-" + lineSize);
-            } else {
-                Log.w(TAG, "Unable to retrieve widget by id " + appWidgetId);
-            }
-        }
-
-        String pref = TextUtils.join(";", builder);
-        prefs.edit().putString(WIDGET_PREF_KEY, pref).apply();
-    }
-
-    /**
-     * Display all widgets based on state
-     */
-    private void restoreWidgets() {
-        // only add widgets if in minimal mode
-        if (!prefs.getBoolean("history-hide", false)) {
+        if (widgetArea == null || restoring) {
             return;
         }
-
-        mAppWidgetHost.stopListening();
-
-        // remove empty list view when using widgets, this would block touches on the widget
-        mainActivity.emptyListView.setVisibility(View.GONE);
-        widgetArea.removeAllViews();
-        String widgetsConfString = prefs.getString(WIDGET_PREF_KEY, "");
-        String[] widgetsConf = widgetsConfString.split(";");
-        Set<Integer> idsUsed = new HashSet<>();
-        for (String widgetConf : widgetsConf) {
-            if (widgetConf.isEmpty()) {
-                continue;
+        List<WidgetState> states = new ArrayList<>(widgetArea.getChildCount());
+        for (int i = 0; i < widgetArea.getChildCount(); i++) {
+            View child = widgetArea.getChildAt(i);
+            if (child instanceof AppWidgetHostView && child.getLayoutParams() instanceof WidgetGridLayout.LayoutParams) {
+                AppWidgetHostView view = (AppWidgetHostView) child;
+                states.add(widgetArea.getWidgetState(view, view.getAppWidgetId()));
             }
-            String[] conf = widgetConf.split("-");
-            int id = Integer.parseInt(conf[0]);
-            int lineSize = Integer.parseInt(conf[1]);
-            idsUsed.add(id);
-            addWidget(id, lineSize);
         }
+        prefs.edit().putString(WIDGET_PREF_KEY, WidgetUtils.serializeWidgetStates(states)).apply();
+    }
 
-        // kill zombie widgets
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-            int[] hostWidgetIds = mAppWidgetHost.getAppWidgetIds();
-            for (int hostWidgetId : hostWidgetIds) {
-                if (!idsUsed.contains(hostWidgetId)) {
-                    mAppWidgetHost.deleteAppWidgetId(hostWidgetId);
+    /** Display all widgets based on saved state, migrating the legacy format when needed. */
+    private void restoreWidgets() {
+        if (widgetArea == null || mAppWidgetHost == null) {
+            restoreSafeToSerialize = false;
+            return;
+        }
+        restoring = true;
+        restoreSafeToSerialize = false;
+        boolean migrate = false;
+        boolean restoreCompleted = false;
+        boolean allWidgetsRestored = true;
+        try {
+            mAppWidgetHost.stopListening();
+            widgetArea.cancelEdit();
+            widgetArea.removeAllViews();
+
+            if (!prefs.getBoolean("history-hide", false)) {
+                return;
+            }
+
+            // Remove the empty list view when using widgets; it would block touches.
+            mainActivity.emptyListView.setVisibility(View.GONE);
+            Object configured = prefs.getAll().get(WIDGET_PREF_KEY);
+            String widgetsConfString = configured == null ? "" : configured.toString();
+            migrate = !widgetsConfString.trim().startsWith("v2;") && !widgetsConfString.trim().isEmpty();
+            List<WidgetState> states = WidgetUtils.parseWidgetStates(widgetsConfString, getWidgetColumns());
+            Set<Integer> idsUsed = new HashSet<>();
+            for (WidgetState state : states) {
+                // Keep the id even if its provider is temporarily unavailable;
+                // this avoids deleting a valid host id during a package reload.
+                idsUsed.add(state.id);
+                try {
+                    if (addWidget(state) == null) {
+                        allWidgetsRestored = false;
+                    }
+                } catch (RuntimeException e) {
+                    // Isolate provider failures so one widget cannot prevent
+                    // the remaining widgets from being restored.
+                    allWidgetsRestored = false;
+                    Log.w(TAG, "Unable to restore widget " + state.id, e);
                 }
             }
-        }
 
-        // Start listening for widget update
-        mAppWidgetHost.startListening();
-        listeningInstance = new WeakReference<>(this);
+            // Kill zombie widgets left by removed providers or old layouts.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                int[] hostWidgetIds = mAppWidgetHost.getAppWidgetIds();
+                for (int hostWidgetId : hostWidgetIds) {
+                    if (!idsUsed.contains(hostWidgetId)) {
+                        try {
+                            mAppWidgetHost.deleteAppWidgetId(hostWidgetId);
+                        } catch (RuntimeException e) {
+                            Log.w(TAG, "Unable to delete stale widget " + hostWidgetId, e);
+                        }
+                    }
+                }
+            }
+
+            mAppWidgetHost.startListening();
+            listeningInstance = new WeakReference<>(this);
+            restoreCompleted = true;
+            restoreSafeToSerialize = allWidgetsRestored;
+        } catch (RuntimeException e) {
+            // A broken third-party widget must not prevent the launcher opening.
+            Log.w(TAG, "Unable to restore widgets", e);
+        } finally {
+            restoring = false;
+        }
+        if (migrate && restoreCompleted && allWidgetsRestored && prefs.getBoolean("history-hide", false)) {
+            serializeState();
+        }
     }
 
-    /**
-     * Retrieve a view for specified widget,
-     * add context menu to it
-     *
-     * @param appWidgetId id of widget to add
-     * @param lineSize    height of widget given in lines
-     */
-    private void addWidget(int appWidgetId, int lineSize) {
-        AppWidgetProviderInfo appWidgetInfo = mAppWidgetManager.getAppWidgetInfo(appWidgetId);
+    /** Retrieve a view for a saved widget state and attach its context menu. */
+    @Nullable
+    private AppWidgetHostView addWidget(@NonNull WidgetState state) {
+        AppWidgetProviderInfo appWidgetInfo;
+        try {
+            appWidgetInfo = mAppWidgetManager.getAppWidgetInfo(state.id);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to inspect widget " + state.id, e);
+            return null;
+        }
         if (appWidgetInfo == null) {
-            Log.w(TAG, "Unable to retrieve widget by id " + appWidgetId);
+            Log.w(TAG, "Unable to retrieve widget by id " + state.id);
+            return null;
+        }
+
+        try {
+            AppWidgetHostView hostView = mAppWidgetHost.createView(mainActivity.getApplicationContext(), state.id, appWidgetInfo);
+            hostView.setMinimumWidth(getMinWidth(appWidgetInfo));
+            hostView.setMinimumHeight(getMinHeightForResize(appWidgetInfo));
+            hostView.setLongClickable(true);
+            hostView.setOnLongClickListener(v -> {
+                showWidgetPopup((AppWidgetHostView) v);
+                return true;
+            });
+            widgetArea.addWidget(hostView, state);
+            return hostView;
+        } catch (RuntimeException e) {
+            // Some providers throw while being updated or uninstalled.
+            Log.w(TAG, "Unable to create widget " + state.id, e);
+            return null;
+        }
+    }
+
+    private void showWidgetPopup(@NonNull AppWidgetHostView widget) {
+        AppWidgetProviderInfo info;
+        try {
+            info = mAppWidgetManager.getAppWidgetInfo(widget.getAppWidgetId());
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to inspect widget menu", e);
             return;
         }
-
-        AppWidgetHostView hostView = mAppWidgetHost.createView(mainActivity.getApplicationContext(), appWidgetId, appWidgetInfo);
-
-        hostView.setMinimumWidth(Math.min(appWidgetInfo.minWidth, appWidgetInfo.minResizeWidth));
-        setWidgetSize(hostView, lineSize);
-
-        hostView.setLongClickable(true);
-        hostView.setOnLongClickListener(v -> {
-            final AppWidgetHostView widgetWithMenuCurrentlyDisplayed = (AppWidgetHostView) v;
-            final AppWidgetProviderInfo currentAppWidgetInfo = mAppWidgetManager.getAppWidgetInfo(widgetWithMenuCurrentlyDisplayed.getAppWidgetId());
-
-            ArrayAdapter<ListPopup.Item> popupMenuAdapter = new ArrayAdapter<>(mainActivity, R.layout.popup_list_item);
-            buildPopupMenu(mainActivity, popupMenuAdapter, currentAppWidgetInfo, widgetWithMenuCurrentlyDisplayed);
-            ListPopup popupMenu = new ListPopup(mainActivity);
-            popupMenu.setAdapter(popupMenuAdapter);
-            popupMenu.setOnItemClickListener((adapter, view, position) -> {
-                @StringRes int stringId = ((ListPopup.Item) adapter.getItem(position)).stringId;
-                popupMenuClickHandler(stringId, widgetWithMenuCurrentlyDisplayed);
-            });
-            mainActivity.registerPopup(popupMenu);
-            popupMenu.show(hostView);
-            return true;
+        if (info == null || widget.getParent() == null) {
+            return;
+        }
+        ArrayAdapter<ListPopup.Item> popupMenuAdapter = new ArrayAdapter<>(mainActivity, R.layout.popup_list_item);
+        buildPopupMenu(mainActivity, popupMenuAdapter, info, widget);
+        ListPopup popupMenu = new ListPopup(mainActivity);
+        popupMenu.setAdapter(popupMenuAdapter);
+        popupMenu.setOnItemClickListener((adapter, view, position) -> {
+            @StringRes int stringId = ((ListPopup.Item) adapter.getItem(position)).stringId;
+            popupMenuClickHandler(stringId, widget);
         });
-
-        widgetArea.addView(hostView);
+        mainActivity.registerPopup(popupMenu);
+        popupMenu.show(widget);
     }
 
-    private void buildPopupMenu(Context context, ArrayAdapter<ListPopup.Item> adapter, AppWidgetProviderInfo currentAppWidgetInfo, AppWidgetHostView widgetWithMenuCurrentlyDisplayed) {
-        final ViewGroup parent = (ViewGroup) widgetWithMenuCurrentlyDisplayed.getParent();
-
-        if (isReconfigurable(currentAppWidgetInfo)) {
+    private void buildPopupMenu(Context context, ArrayAdapter<ListPopup.Item> adapter,
+                                AppWidgetProviderInfo info, AppWidgetHostView widget) {
+        if (!(widget.getLayoutParams() instanceof WidgetGridLayout.LayoutParams)) {
+            return;
+        }
+        WidgetGridLayout.LayoutParams params = (WidgetGridLayout.LayoutParams) widget.getLayoutParams();
+        if (isReconfigurable(info)) {
             adapter.add(new ListPopup.Item(context, R.string.menu_widget_settings));
         }
-        int lineSize = getLineSize(widgetWithMenuCurrentlyDisplayed.getLayoutParams().height);
-        if (canGrowTo(lineSize + 1, currentAppWidgetInfo)) {
+        adapter.add(new ListPopup.Item(context, R.string.menu_widget_move));
+        adapter.add(new ListPopup.Item(context, R.string.menu_widget_resize));
+
+        int rowSpan = params.rowSpan;
+        if (canGrowTo(rowSpan + 1, info)) {
             adapter.add(new ListPopup.Item(context, R.string.menu_size_up));
         }
-        if (canShrinkTo(lineSize - 1, currentAppWidgetInfo)) {
+        if (canShrinkTo(rowSpan - 1, info)) {
             adapter.add(new ListPopup.Item(context, R.string.menu_size_down));
         }
-        if (parent.indexOfChild(widgetWithMenuCurrentlyDisplayed) != 0) {
+        if (params.row > 0) {
             adapter.add(new ListPopup.Item(context, R.string.menu_widget_move_up));
         }
-        if (parent.indexOfChild(widgetWithMenuCurrentlyDisplayed) != parent.getChildCount() - 1) {
+        if (params.row + params.rowSpan < WidgetUtils.MAX_WIDGET_ROWS) {
             adapter.add(new ListPopup.Item(context, R.string.menu_widget_move_down));
         }
         adapter.add(new ListPopup.Item(context, R.string.menu_widget_remove));
     }
 
-    private void popupMenuClickHandler(@StringRes int stringId, AppWidgetHostView widgetWithMenuCurrentlyDisplayed) {
-        final ViewGroup parent = (ViewGroup) widgetWithMenuCurrentlyDisplayed.getParent();
-        if (parent == null) {
-            // widget was detached between long-press and menu-item click
+    private void popupMenuClickHandler(@StringRes int stringId, AppWidgetHostView widget) {
+        ViewGroup parent = (ViewGroup) widget.getParent();
+        if (parent == null || !(widget.getLayoutParams() instanceof WidgetGridLayout.LayoutParams)) {
+            // The widget was detached between long-press and menu-item click.
             return;
         }
+        WidgetGridLayout.LayoutParams params = (WidgetGridLayout.LayoutParams) widget.getLayoutParams();
         if (stringId == R.string.menu_widget_settings) {
-            reConfigureAppWidget(widgetWithMenuCurrentlyDisplayed.getAppWidgetId());
+            reConfigureAppWidget(widget.getAppWidgetId());
+        } else if (stringId == R.string.menu_widget_move) {
+            if (widgetArea.startMove(widget)) {
+                Toast.makeText(mainActivity, R.string.widget_move_hint, Toast.LENGTH_SHORT).show();
+            }
+        } else if (stringId == R.string.menu_widget_resize) {
+            if (widgetArea.startResize(widget)) {
+                Toast.makeText(mainActivity, R.string.widget_resize_hint, Toast.LENGTH_SHORT).show();
+            }
         } else if (stringId == R.string.menu_widget_remove) {
-            parent.removeView(widgetWithMenuCurrentlyDisplayed);
-            mAppWidgetHost.deleteAppWidgetId(widgetWithMenuCurrentlyDisplayed.getAppWidgetId());
+            int id = widget.getAppWidgetId();
+            widgetArea.removeView(widget);
+            try {
+                mAppWidgetHost.deleteAppWidgetId(id);
+            } catch (RuntimeException e) {
+                Log.w(TAG, "Unable to delete widget " + id, e);
+            }
             serializeState();
         } else if (stringId == R.string.menu_size_up || stringId == R.string.menu_size_down) {
-            int lineSize = getLineSize(widgetWithMenuCurrentlyDisplayed.getLayoutParams().height);
-            setWidgetSize(widgetWithMenuCurrentlyDisplayed, stringId == R.string.menu_size_up ? lineSize + 1 : lineSize - 1);
-            serializeState();
-        } else if (stringId == R.string.menu_widget_move_up) {
-            int currentIndex = parent.indexOfChild(widgetWithMenuCurrentlyDisplayed);
-            if (currentIndex >= 1) {
-                parent.removeViewAt(currentIndex);
-                parent.addView(widgetWithMenuCurrentlyDisplayed, currentIndex - 1);
+            int newRowSpan = params.rowSpan + (stringId == R.string.menu_size_up ? 1 : -1);
+            if (widgetArea.resizeWidget(widget, params.columnSpan, newRowSpan)) {
                 serializeState();
             }
-        } else if (stringId == R.string.menu_widget_move_down) {
-            int currentIndex = parent.indexOfChild(widgetWithMenuCurrentlyDisplayed);
-            if (currentIndex < parent.getChildCount() - 1) {
-                parent.removeViewAt(currentIndex);
-                parent.addView(widgetWithMenuCurrentlyDisplayed, currentIndex + 1);
+        } else if (stringId == R.string.menu_widget_move_up || stringId == R.string.menu_widget_move_down) {
+            int newRow = params.row + (stringId == R.string.menu_widget_move_up ? -1 : 1);
+            if (widgetArea.moveWidget(widget, params.column, newRow)) {
                 serializeState();
             }
         }
     }
 
-    /**
-     * Set new height to host view of widget.
-     *
-     * @param hostView host view for widget
-     * @param lineSize height of widget given in lines
-     */
-    private void setWidgetSize(AppWidgetHostView hostView, int lineSize) {
-        int height = (int) (lineSize * getLineHeight());
-        hostView.setMinimumHeight(height);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height);
-        params.bottomMargin = getWidgetSpacingPx();
-        hostView.setLayoutParams(params);
-    }
-
-    /**
-     * @return true, if widget can be shrunk to given number of lines
-     */
-    private boolean canShrinkTo(int lineSize, AppWidgetProviderInfo appWidgetInfo) {
-        return lineSize > 0 && appWidgetInfo != null && (int) (lineSize * getLineHeight()) >= Math.min(getMinHeight(appWidgetInfo), appWidgetInfo.minResizeHeight);
-    }
-
-    /**
-     * @return true, if widget can be grown to given number of lines
-     */
-    private boolean canGrowTo(int lineSize, AppWidgetProviderInfo appWidgetInfo) {
-        if (appWidgetInfo == null) {
-            return false;
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            return appWidgetInfo.maxResizeHeight < appWidgetInfo.minHeight || lineSize <= getLineSize(appWidgetInfo.maxResizeHeight);
-        }
-        return true;
-    }
-
-    /**
-     * Scroll the given widget into view, centered vertically.
-     *
-     * Uses a one-shot layout listener instead of {@link View#post(Runnable)} to
-     * guarantee the child has been measured and positioned before computing the
-     * scroll target ({@code view.getBottom()} is stale before layout).
-     */
+    /** Scroll the given widget into view, centered vertically. */
     private void scrollIntoView(View view) {
+        if (view == null || widgetScroll == null) {
+            return;
+        }
+        if (view.getHeight() > 0 && view.isAttachedToWindow()) {
+            widgetScroll.smoothScrollTo(0, view.getBottom() - (widgetScroll.getHeight() - view.getHeight()) / 2);
+            return;
+        }
+        // A layout listener guarantees that the child has been measured before
+        // computing the scroll target; getBottom() is stale before layout.
         view.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
             @Override
             public void onLayoutChange(View v, int left, int top, int right, int bottom,
-                    int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                                       int oldLeft, int oldTop, int oldRight, int oldBottom) {
                 v.removeOnLayoutChangeListener(this);
-                widgetScroll.smoothScrollTo(0,
-                        v.getBottom() - (widgetScroll.getHeight() - v.getHeight()) / 2);
+                widgetScroll.smoothScrollTo(0, v.getBottom() - (widgetScroll.getHeight() - v.getHeight()) / 2);
             }
         });
     }
@@ -418,10 +482,17 @@ class Widgets extends Forwarder {
         final int appWidgetId = data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
         final ComponentName provider = data.getParcelableExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER);
         final UserHandle profile = data.getParcelableExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER_PROFILE);
+        if (appWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID || provider == null) {
+            removePendingWidget();
+            return;
+        }
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            if (mainActivity.isFinishing() || mainActivity.isDestroyed()) {
+                removePendingWidget();
+                return;
+            }
             Log.d(TAG, "asking for permission");
-
             Intent intent = new Intent(AppWidgetManager.ACTION_APPWIDGET_BIND);
             intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
             intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER, provider);
@@ -430,88 +501,103 @@ class Widgets extends Forwarder {
         }, 500);
     }
 
-    /**
-     * Adds widget to Activity and persists it in prefs to be able to restore it,
-     * then display its configuration view if necessary
-     *
-     * @param data Intent holding widget id to add
-     */
+    /** Add a newly picked widget and persist it before showing its configuration. */
     private void addAppWidget(Intent data) {
         int appWidgetId = data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
         AppWidgetProviderInfo appWidgetInfo = mAppWidgetManager.getAppWidgetInfo(appWidgetId);
         if (appWidgetInfo == null) {
             Log.w(TAG, "Add widget not possible");
+            removePendingWidget();
             return;
         }
 
-        addWidget(appWidgetId, Math.max(INITIAL_WIDGET_LINE_SIZE, getLineSize(getMinHeight(appWidgetInfo))));
+        int rowSpan = Math.max(INITIAL_WIDGET_LINE_SIZE, getLineSize(getMinHeight(appWidgetInfo)));
+        int columnSpan = getInitialColumnSpan(appWidgetInfo);
+        AppWidgetHostView view = addWidget(new WidgetState(appWidgetId, 0, 0, columnSpan, rowSpan));
+        if (view == null) {
+            removePendingWidget();
+            return;
+        }
         serializeState();
-
-        // Scroll the new widget into view.  When content fits the viewport
-        // this is a no-op; when it overflows the scroll view shows the widget.
-        scrollIntoView(widgetArea.getChildAt(widgetArea.getChildCount() - 1));
+        scrollIntoView(view);
 
         if (!isConfigurationOptional(appWidgetInfo)) {
             configureAppWidget(appWidgetId, appWidgetInfo, REQUEST_APPWIDGET_CONFIGURED);
+        } else {
+            pendingAppWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID;
         }
     }
 
+    private int getInitialColumnSpan(AppWidgetProviderInfo info) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && info.targetCellWidth > 0) {
+            return Math.max(1, Math.min(getWidgetColumns(), info.targetCellWidth));
+        }
+        if (info.minWidth <= 0) {
+            return getWidgetColumns();
+        }
+        int availableWidth = widgetArea.getWidth();
+        if (availableWidth <= 0) {
+            availableWidth = mainActivity.getResources().getDisplayMetrics().widthPixels - DrawableUtils.dpToPx(mainActivity, 20);
+        }
+        availableWidth -= widgetArea.getPaddingLeft() + widgetArea.getPaddingRight();
+        int cellWidth = Math.max(1, (availableWidth - getWidgetSpacingPx() * (getWidgetColumns() - 1)) / getWidgetColumns());
+        return Math.max(1, Math.min(getWidgetColumns(), (int) Math.ceil(info.minWidth / (float) cellWidth)));
+    }
+
     private void reConfigureAppWidget(int appWidgetId) {
-        AppWidgetProviderInfo appWidgetInfo = mAppWidgetManager.getAppWidgetInfo(appWidgetId);
-        configureAppWidget(appWidgetId, appWidgetInfo, REQUEST_APPWIDGET_RECONFIGURED);
+        try {
+            AppWidgetProviderInfo appWidgetInfo = mAppWidgetManager.getAppWidgetInfo(appWidgetId);
+            if (appWidgetInfo != null) {
+                configureAppWidget(appWidgetId, appWidgetInfo, REQUEST_APPWIDGET_RECONFIGURED);
+            }
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to reconfigure widget " + appWidgetId, e);
+        }
     }
 
     private void configureAppWidget(int appWidgetId, AppWidgetProviderInfo appWidgetInfo, int requestCode) {
-        if (appWidgetInfo != null && appWidgetInfo.configure != null) {
+        if (appWidgetInfo.configure == null) {
+            if (requestCode == REQUEST_APPWIDGET_CONFIGURED) {
+                pendingAppWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID;
+            }
+            return;
+        }
+        try {
             Bundle options = null;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                // the configure activity is started through a system PendingIntent, which needs our permission to start activities
+                // The configure activity is started through a system PendingIntent.
                 options = ActivityOptions.makeBasic()
                         .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
                         .toBundle();
             }
             mAppWidgetHost.startAppWidgetConfigureActivityForResult(mainActivity, appWidgetId, 0, requestCode, options);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to configure widget " + appWidgetId, e);
+            if (requestCode == REQUEST_APPWIDGET_CONFIGURED) {
+                removePendingWidget();
+            }
         }
     }
 
-    /**
-     * A widget's configuration is optional only if it's configuration is marked as optional AND
-     * it can be reconfigured later.
-     *
-     * @param appWidgetInfo
-     * @return true, if configuration is optional
-     */
+    /** A widget's configuration is optional only when it can be reconfigured later. */
     private boolean isConfigurationOptional(@NonNull AppWidgetProviderInfo appWidgetInfo) {
         return isReconfigurable(appWidgetInfo) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                 && (appWidgetInfo.widgetFeatures & WIDGET_FEATURE_CONFIGURATION_OPTIONAL) != 0;
     }
 
-    /**
-     * @param appWidgetInfo
-     * @return true, if widget can be reconfigured
-     */
     private boolean isReconfigurable(@NonNull AppWidgetProviderInfo appWidgetInfo) {
         if (appWidgetInfo.configure != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            int featureFlags = appWidgetInfo.widgetFeatures;
-            return (featureFlags & WIDGET_FEATURE_RECONFIGURABLE) != 0;
-        } else {
-            return false;
+            return (appWidgetInfo.widgetFeatures & WIDGET_FEATURE_RECONFIGURABLE) != 0;
         }
+        return false;
     }
 
-    /**
-     * @param height
-     * @return calculated line size of given height
-     */
     private int getLineSize(int height) {
         return WidgetUtils.getLineSize(height, getLineHeight());
     }
 
-    /**
-     * @return line height in pixel
-     */
     private float getLineHeight() {
-        return DrawableUtils.dpToPx(mainActivity, 50);
+        return widgetArea == null ? DrawableUtils.dpToPx(mainActivity, 50) : widgetArea.getCellHeightPx();
     }
 
     private int getMinHeight(AppWidgetProviderInfo appWidgetInfo) {
@@ -522,16 +608,73 @@ class Widgets extends Forwarder {
         return WidgetUtils.getMinHeight(appWidgetInfo.minHeight, targetCellHeight, getLineHeight());
     }
 
+    private int getMinWidth(AppWidgetProviderInfo appWidgetInfo) {
+        if (appWidgetInfo.minResizeWidth > 0) {
+            return appWidgetInfo.minWidth > 0
+                    ? Math.min(appWidgetInfo.minWidth, appWidgetInfo.minResizeWidth)
+                    : appWidgetInfo.minResizeWidth;
+        }
+        return appWidgetInfo.minWidth;
+    }
+
+    private int getMinHeightForResize(AppWidgetProviderInfo appWidgetInfo) {
+        int minHeight = getMinHeight(appWidgetInfo);
+        if (appWidgetInfo.minResizeHeight > 0) {
+            return minHeight > 0 ? Math.min(minHeight, appWidgetInfo.minResizeHeight) : appWidgetInfo.minResizeHeight;
+        }
+        return minHeight;
+    }
+
+    private boolean canShrinkTo(int rowSpan, AppWidgetProviderInfo appWidgetInfo) {
+        return rowSpan > 0 && appWidgetInfo != null
+                && rowSpan * getLineHeight() >= getMinHeightForResize(appWidgetInfo);
+    }
+
+    private boolean canGrowTo(int rowSpan, AppWidgetProviderInfo appWidgetInfo) {
+        if (appWidgetInfo == null) {
+            return false;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            return appWidgetInfo.maxResizeHeight < appWidgetInfo.minHeight
+                    || rowSpan <= getLineSize(appWidgetInfo.maxResizeHeight);
+        }
+        return true;
+    }
+
+    void onResume() {
+        // Apply grid preference changes without recreating widget host views.
+        if (configureWidgetGrid() && widgetArea.getChildCount() > 0) {
+            serializeState();
+        }
+    }
+
+    void onPause() {
+        if (widgetArea != null) {
+            widgetArea.cancelEdit();
+        }
+    }
+
+    boolean onBackPressed() {
+        if (widgetArea != null && widgetArea.isEditing()) {
+            widgetArea.cancelEdit();
+            return true;
+        }
+        return false;
+    }
+
     public void onDestroy() {
-        if (listeningInstance.get() == this) {
+        if (widgetArea != null) {
+            widgetArea.cancelEdit();
+        }
+        if (mAppWidgetHost != null && listeningInstance.get() == this) {
             listeningInstance.clear();
             mAppWidgetHost.stopListening();
         }
     }
 
     public void onConfigurationChanged(Configuration newConfig) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            restoreWidgets();
-        }
+        // Re-flow on every API level, not only Android Q: cell width depends on
+        // the new window size and saved grid coordinates must be normalized.
+        restoreWidgets();
     }
 }

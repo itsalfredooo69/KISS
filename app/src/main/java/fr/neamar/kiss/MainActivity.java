@@ -42,11 +42,13 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.preference.PreferenceManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import fr.neamar.kiss.adapter.AppDrawerAdapter;
 import fr.neamar.kiss.adapter.RecordAdapter;
 import fr.neamar.kiss.broadcast.IncomingCallHandler;
 import fr.neamar.kiss.dataprovider.simpleprovider.SearchProvider;
@@ -66,6 +68,7 @@ import fr.neamar.kiss.utils.PackageManagerUtils;
 import fr.neamar.kiss.utils.Permission;
 import fr.neamar.kiss.utils.SystemUiVisibilityHelper;
 import fr.neamar.kiss.utils.TrimmingTextChangedListener;
+import fr.neamar.kiss.utils.WidgetUtils;
 
 public class MainActivity extends AppCompatActivity implements QueryInterface, KeyboardScrollHider.KeyboardHandler, View.OnTouchListener {
     private static final Handler GC_HANDLER = new Handler(Looper.getMainLooper());
@@ -97,6 +100,9 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
      */
     public AnimatedListView list;
     public View listContainer;
+    /** Optional grid representation of the all-apps view. */
+    public RecyclerView appDrawer;
+    private AppDrawerAdapter appDrawerAdapter;
     /**
      * View to display when list is empty
      */
@@ -180,6 +186,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
     private boolean isDisplayingKissBar = false;
 
     private PopupWindow mPopup;
+    private Animator kissBarAnimator;
 
     private ForwarderManager forwarderManager;
     private Permission permissionManager;
@@ -270,6 +277,22 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
             adapter.onLongClick(pos, v);
             return true;
         });
+
+        // The grid is an optional view of the same application results. Keeping
+        // the list alive also preserves search and accessibility behavior.
+        this.appDrawer = this.findViewById(R.id.appDrawer);
+        this.appDrawerAdapter = new AppDrawerAdapter(this, this.adapter);
+        this.appDrawer.setLayoutManager(new GridLayoutManager(this, getAppDrawerColumns()));
+        this.appDrawer.setAdapter(this.appDrawerAdapter);
+        this.appDrawer.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                if (dy > 0 && isKeyboardVisible()) {
+                    hideKeyboard();
+                }
+            }
+        });
+        updateAppDrawerMode(false);
 
         // Clear text content when touching the cross button
         clearButton.setOnClickListener(v -> clearSearchText());
@@ -478,6 +501,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
 
     @Override
     protected void onDestroy() {
+        cancelKissBarAnimation();
         super.onDestroy();
         if (forwarderManager == null) {
             // onCreate() bailed out early, nothing to clean up
@@ -558,6 +582,9 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
     }
 
     private void handleOnBackPressed() {
+        if (forwarderManager.onBackPressed()) {
+            return;
+        }
         if (mPopup != null) {
             mPopup.dismiss();
         } else if (isViewingAllApps()) {
@@ -673,7 +700,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
      */
     private void onLauncherButtonClicked(View launcherButton) {
         // Display or hide the kiss bar, according to current view tag (showMenu / hideMenu).
-        displayKissBar(launcherButton.getTag().equals("showMenu"));
+        displayKissBar("showMenu".equals(launcherButton.getTag()));
     }
 
     @Override
@@ -800,12 +827,22 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
         forwarderManager.onFavoriteChange();
     }
 
+    private void cancelKissBarAnimation() {
+        Animator previous = kissBarAnimator;
+        kissBarAnimator = null;
+        if (previous != null) {
+            previous.cancel();
+        }
+    }
+
     public void displayKissBar(boolean display) {
         this.displayKissBar(display, true);
     }
 
     protected void displayKissBar(boolean display, boolean clearSearchText) {
         dismissPopup();
+        cancelKissBarAnimation();
+        updateAppDrawerMode(display);
         // get the center for the clipping circle
         ViewGroup launcherButtonWrapper = (ViewGroup) launcherButton.getParent();
         int cx = (launcherButtonWrapper.getLeft() + launcherButtonWrapper.getRight()) / 2;
@@ -829,13 +866,31 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
             // Reveal the bar
             int animationDuration = getResources().getInteger(android.R.integer.config_shortAnimTime);
 
-            Animator anim = ViewAnimationUtils.createCircularReveal(kissBar, cx, cy, 0, finalRadius);
-            anim.setDuration(animationDuration);
-            anim.start();
             kissBar.setVisibility(View.VISIBLE);
+            try {
+                Animator anim = ViewAnimationUtils.createCircularReveal(kissBar, cx, cy, 0, finalRadius);
+                anim.setDuration(animationDuration);
+                anim.setInterpolator(new android.view.animation.DecelerateInterpolator());
+                anim.addListener(new AnimatorListenerAdapter() {
+                    @Override
+                    public void onAnimationEnd(Animator animation) {
+                        if (kissBarAnimator == animation) {
+                            kissBarAnimator = null;
+                        }
+                    }
+                });
+                kissBarAnimator = anim;
+                anim.start();
+            } catch (IllegalStateException e) {
+                // The view may not have been laid out yet; the visible fallback
+                // is preferable to leaving the drawer in an unknown state.
+                kissBarAnimator = null;
+                kissBar.setAlpha(1f);
+            }
 
-            // Display the alphabet on the scrollbar (#926)
-            list.setFastScrollEnabled(true);
+            // Display the alphabet on the list scrollbar (#926). RecyclerView
+            // grid mode uses its own smooth vertical scrolling instead.
+            list.setFastScrollEnabled(!prefs.getBoolean("app-drawer-grid", false));
         } else {
             isDisplayingKissBar = false;
             // Hide the bar
@@ -846,14 +901,19 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
                 anim.addListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationEnd(Animator animation) {
-                        kissBar.setVisibility(View.GONE);
-                        super.onAnimationEnd(animation);
+                        if (kissBarAnimator == animation) {
+                            kissBarAnimator = null;
+                            kissBar.setVisibility(View.GONE);
+                        }
                     }
                 });
                 anim.setDuration(animationDuration);
+                anim.setInterpolator(new android.view.animation.AccelerateInterpolator());
+                kissBarAnimator = anim;
                 anim.start();
             } catch (IllegalStateException e) {
                 // If the view hasn't been laid out yet, we can't animate it
+                kissBarAnimator = null;
                 kissBar.setVisibility(View.GONE);
             }
 
@@ -1093,6 +1153,41 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
         systemUiVisibilityHelper.applyScrollSystemUi();
     }
 
+    private int getAppDrawerColumns() {
+        Object value = prefs.getAll().get("app-drawer-columns");
+        int columns = WidgetUtils.DEFAULT_WIDGET_COLUMNS;
+        if (value instanceof Number) {
+            columns = ((Number) value).intValue();
+        } else if (value != null) {
+            try {
+                columns = Integer.parseInt(value.toString());
+            } catch (NumberFormatException ignored) {
+                // Keep the safe default for malformed imported preferences.
+            }
+        }
+        return Math.max(2, Math.min(8, columns));
+    }
+
+    /** Switch between the original list and the optional all-apps grid. */
+    private void updateAppDrawerMode(boolean allApps) {
+        if (appDrawer == null || list == null) {
+            return;
+        }
+        boolean grid = allApps && prefs.getBoolean("app-drawer-grid", false);
+        list.setVisibility(grid ? View.GONE : View.VISIBLE);
+        appDrawer.setVisibility(grid ? View.VISIBLE : View.GONE);
+        View edgeEffect = findViewById(R.id.listEdgeEffect);
+        if (edgeEffect != null) {
+            edgeEffect.setVisibility(grid ? View.GONE : View.VISIBLE);
+        }
+        if (grid && appDrawer.getLayoutManager() instanceof GridLayoutManager) {
+            ((GridLayoutManager) appDrawer.getLayoutManager()).setSpanCount(getAppDrawerColumns());
+        }
+        if (grid && appDrawerAdapter != null) {
+            appDrawerAdapter.refresh();
+        }
+    }
+
     /**
      * Check if history / search or app list is visible
      *
@@ -1107,11 +1202,15 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, K
     }
 
     public void beforeListChange() {
-        list.prepareChangeAnim();
+        if (appDrawer == null || appDrawer.getVisibility() != View.VISIBLE) {
+            list.prepareChangeAnim();
+        }
     }
 
     public void afterListChange() {
-        list.animateChange();
+        if (appDrawer == null || appDrawer.getVisibility() != View.VISIBLE) {
+            list.animateChange();
+        }
     }
 
     public void dismissPopup() {

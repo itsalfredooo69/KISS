@@ -80,7 +80,7 @@ jobs:
       - name: Build APKs
         run: bash ./gradlew assembleDebug assembleRelease assembleDebugAndroidTest --stacktrace
       - name: Upload debug APK
-        if: ${{ github.event_name != 'pull_request' }}
+        # Pull requests also need an installable artifact for testing the branch.
         uses: actions/upload-artifact@v7
         with:
           name: debug

@@ -14,9 +14,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 import fr.neamar.kiss.normalizer.StringNormalizer;
 import fr.neamar.kiss.pojo.Pojo;
@@ -72,11 +69,16 @@ public class RecordAdapter extends BaseAdapter implements SectionIndexer {
         return results.get(position);
     }
 
+    /** Current query highlighting, shared by the list and optional app grid. */
+    public FuzzyScore getFuzzyScore() {
+        return fuzzyScore;
+    }
+
     @Override
     public long getItemId(int position) {
         // In some situation, Android tries to display an item that does not exist (e.g. item 24 in a list containing 22 items)
         // See https://github.com/Neamar/KISS/issues/890
-        return position < results.size() ? getItem(position).getUniqueId() : -1;
+        return position >= 0 && position < results.size() ? getItem(position).getUniqueId() : -1;
     }
 
     @Override
@@ -86,6 +88,9 @@ public class RecordAdapter extends BaseAdapter implements SectionIndexer {
     }
 
     public void onLongClick(final int pos, View v) {
+        if (pos < 0 || pos >= results.size()) {
+            return;
+        }
         ListPopup menu = getItem(pos).getPopupMenu(v.getContext(), this, v);
 
         // check if menu contains elements and if yes show it
@@ -114,12 +119,24 @@ public class RecordAdapter extends BaseAdapter implements SectionIndexer {
     }
 
     public void updateWithPojos(@NonNull Context context, @NonNull List<Pojo> pojos, boolean isRefresh, String query) {
-        Map<Pojo, Result<?>> existingResults = this.results.stream()
-                .collect(Collectors.toMap(Result::getPojo, Function.identity()));
-        List<Result<?>> updatedResults = pojos.stream()
-                .filter(Objects::nonNull)
-                .map(pojo -> existingResults.getOrDefault(pojo, Result.fromPojo(parent, pojo)))
-                .collect(Collectors.toList());
+        // A provider can return the same POJO more than once (notably after a
+        // package/profile reload). toMap() without a merge function crashes on
+        // that valid input; keep the existing visible result instead.
+        Map<Pojo, Result<?>> existingResults = new HashMap<>();
+        for (Result<?> result : results) {
+            if (result != null && result.getPojo() != null) {
+                if (!existingResults.containsKey(result.getPojo())) {
+                    existingResults.put(result.getPojo(), result);
+                }
+            }
+        }
+        List<Result<?>> updatedResults = new ArrayList<>(pojos.size());
+        for (Pojo pojo : pojos) {
+            if (pojo != null) {
+                Result<?> existing = existingResults.get(pojo);
+                updatedResults.add(existing != null ? existing : Result.fromPojo(parent, pojo));
+            }
+        }
 
         updateResults(context, updatedResults, isRefresh, query);
     }
@@ -207,7 +224,8 @@ public class RecordAdapter extends BaseAdapter implements SectionIndexer {
     @Override
     public int getSectionForPosition(int position) {
         for (int i = 0; i < sections.length; i++) {
-            if (alphaIndexer.get(sections[i]) > position) {
+            Integer sectionPosition = alphaIndexer.get(sections[i]);
+            if (sectionPosition != null && sectionPosition > position) {
                 return i - 1;
             }
         }

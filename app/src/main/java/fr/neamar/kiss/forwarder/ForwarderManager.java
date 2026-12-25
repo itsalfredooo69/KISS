@@ -60,6 +60,7 @@ public class ForwarderManager extends Forwarder {
     }
 
     public void onResume() {
+        widgetsForwarder.onResume();
         interfaceTweaks.onResume();
         experienceTweaks.onResume();
         notificationForwarder.onResume();
@@ -67,6 +68,7 @@ public class ForwarderManager extends Forwarder {
     }
 
     public void onPause() {
+        widgetsForwarder.onPause();
         experienceTweaks.onPause();
         notificationForwarder.onPause();
     }
@@ -76,6 +78,11 @@ public class ForwarderManager extends Forwarder {
 
     public void onDestroy() {
         widgetsForwarder.onDestroy();
+    }
+
+    /** Let an active widget edit consume Back before closing the launcher. */
+    public boolean onBackPressed() {
+        return widgetsForwarder.onBackPressed();
     }
 
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {

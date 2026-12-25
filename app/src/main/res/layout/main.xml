@@ -20,13 +20,11 @@
         android:layout_marginBottom="10dp"
         android:fillViewport="true">
 
-        <!-- Vertically scrolling widget area: hosts an unlimited number of widgets in minimalistic mode -->
-        <LinearLayout
+        <!-- Collision-aware widget grid. Widgets can be moved and resized from their long-press menu. -->
+        <fr.neamar.kiss.ui.WidgetGridLayout
             android:id="@+id/widgetLayout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical" />
+            android:layout_height="wrap_content" />
     </fr.neamar.kiss.ui.WidgetScrollView>
 
     <FrameLayout
@@ -57,6 +55,21 @@
             android:stackFromBottom="true"
             android:transcriptMode="alwaysScroll"
             tools:listitem="@layout/item_app" />
+
+        <!-- Optional grid representation of the all-apps search. Search results keep using the list above. -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/appDrawer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="8dp"
+            android:scrollbars="vertical"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:spanCount="4"
+            tools:listitem="@layout/item_app_grid"
+            tools:spanCount="4"
+            tools:visibility="visible" />
 
         <fr.neamar.kiss.ui.BottomPullEffectView
             android:id="@+id/listEdgeEffect"
