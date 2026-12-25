@@ -67,6 +67,9 @@ jobs:
   apk:
     name: Generate APK
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v7
       - name: set up Java
