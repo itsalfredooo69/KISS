@@ -86,11 +86,6 @@ jobs:
           name: debug
           path: app/build/outputs/apk/debug/app-debug.apk
           archive: false
-      - name: Publish debug APK release asset
-        if: success() && github.head_ref == 'arena/934de928-kiss'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release upload arena-934de928-kiss-debug app/build/outputs/apk/debug/app-debug.apk --clobber
       - name: Upload release APK
         if: ${{ github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v7
@@ -98,3 +93,37 @@ jobs:
           name: release
           path: app/build/outputs/apk/release/app-release-unsigned.apk
           archive: false
+  publish-debug:
+    name: Publish debug APK
+    needs: apk
+    if: github.head_ref == 'arena/934de928-kiss'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download debug APK
+        uses: actions/download-artifact@v7
+        with:
+          name: app-debug.apk
+          path: release-assets
+      - name: Upload release asset
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            try {
+              const release = await github.rest.repos.getReleaseByTag({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                tag: 'arena-934de928-kiss-debug'
+              });
+              await github.rest.repos.uploadReleaseAsset({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                release_id: release.data.id,
+                name: 'app-debug.apk',
+                data: fs.readFileSync('release-assets/app-debug.apk'),
+                headers: { 'content-type': 'application/vnd.android.package-archive' }
+              });
+            } catch (error) {
+              core.error('Release upload failed: ' + error.message);
+              throw error;
+            }
