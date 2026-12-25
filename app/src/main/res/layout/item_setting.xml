@@ -14,7 +14,7 @@
         tools:layout_width="@dimen/result_icon_size"
         tools:src="@android:drawable/ic_menu_manage" />
 
-    <TextView
+    <TextView android:fontFamily="@font/source_code_pro_bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="4dp"
@@ -29,7 +29,7 @@
         tools:textSize="@dimen/result_subtitle_size"
         tools:ignore="UnusedAttribute" />
 
-    <TextView
+    <TextView android:fontFamily="@font/source_code_pro_bold"
         android:id="@+id/item_setting_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

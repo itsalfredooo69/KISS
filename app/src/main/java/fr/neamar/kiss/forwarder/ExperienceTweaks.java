@@ -1,13 +1,10 @@
 package fr.neamar.kiss.forwarder;
 
-import android.accessibilityservice.AccessibilityServiceInfo;
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
-import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.provider.Settings;
 import android.text.InputType;
@@ -16,17 +13,12 @@ import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
-import android.view.accessibility.AccessibilityManager;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
-import androidx.core.content.ContextCompat;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import java.util.List;
 import java.util.Locale;
 
 import fr.neamar.kiss.KissApplication;
@@ -36,7 +28,6 @@ import fr.neamar.kiss.pojo.Pojo;
 import fr.neamar.kiss.result.Result;
 import fr.neamar.kiss.searcher.Searcher;
 import fr.neamar.kiss.ui.KeyboardManager;
-import fr.neamar.kiss.utils.LockAccessibilityService;
 import fr.neamar.kiss.utils.Log;
 
 // Deals with any settings in the "User Experience" setting sub-screen
@@ -75,29 +66,12 @@ public class ExperienceTweaks extends Forwarder {
         gd = new GestureDetector(mainActivity, new GestureDetector.SimpleOnGestureListener() {
             @Override
             public boolean onSingleTapUp(@NonNull MotionEvent e) {
-                // Double tap disabled: display history directly
-                if (!prefs.getBoolean("double-tap", false)) {
-                    if (prefs.getBoolean("history-onclick", false)) {
-                        doAction("single-tap", "display-history");
-                    } else if (isMinimalisticModeEnabledForFavorites()) {
-                        doAction("single-tap", "display-favorites");
-                    }
+                if (prefs.getBoolean("history-onclick", false)) {
+                    doAction("single-tap", "display-history");
+                } else if (isMinimalisticModeEnabledForFavorites()) {
+                    doAction("single-tap", "display-favorites");
                 }
                 return super.onSingleTapUp(e);
-            }
-
-            @Override
-            public boolean onSingleTapConfirmed(@NonNull MotionEvent e) {
-                // Double tap enabled: wait to confirm this is indeed a single tap, not a double tap
-                if (prefs.getBoolean("double-tap", false)) {
-                    if (prefs.getBoolean("history-onclick", false)) {
-                        doAction("single-tap", "display-history");
-                    } else if (isMinimalisticModeEnabledForFavorites()) {
-                        doAction("single-tap", "display-favorites");
-                    }
-                }
-
-                return super.onSingleTapConfirmed(e);
             }
 
             @Override
@@ -107,55 +81,6 @@ public class ExperienceTweaks extends Forwarder {
                 super.onLongPress(e);
             }
 
-            @Override
-            public boolean onDoubleTap(@NonNull MotionEvent e) {
-                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
-                    return super.onDoubleTap(e);
-                }
-                if (!prefs.getBoolean("double-tap", false)) {
-                    return super.onDoubleTap(e);
-                }
-
-                if (isAccessibilityServiceEnabled(mainActivity)) {
-                    Intent intent = new Intent(LockAccessibilityService.ACTION_LOCK, null, mainActivity, LockAccessibilityService.class);
-                    mainActivity.startService(intent);
-                } else {
-                    MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(mainActivity);
-                    builder.setMessage(R.string.enable_double_tap_to_lock);
-
-                    builder.setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                        Intent intent = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
-                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        mainActivity.startActivity(intent);
-                    });
-
-                    builder.setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.dismiss());
-
-                    AlertDialog alert = builder.create();
-                    alert.show();
-                }
-                return super.onDoubleTap(e);
-            }
-
-            /**
-             * Are we allowed to run our AccessibilityService?
-             */
-            private boolean isAccessibilityServiceEnabled(Context context) {
-                AccessibilityManager am = ContextCompat.getSystemService(context, AccessibilityManager.class);
-                if (am == null) {
-                    return false;
-                }
-
-                List<AccessibilityServiceInfo> enabledServices = am.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK);
-
-                for (AccessibilityServiceInfo enabledService : enabledServices) {
-                    ServiceInfo enabledServiceInfo = enabledService.getResolveInfo().serviceInfo;
-                    if (enabledServiceInfo.packageName.equals(context.getPackageName()) && enabledServiceInfo.name.equals(LockAccessibilityService.class.getName()))
-                        return true;
-                }
-
-                return false;
-            }
         });
 
         keyboardManager = new KeyboardManager();

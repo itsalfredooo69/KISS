@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     app:title="@string/title_appearance">
     <ListPreference
-        app:defaultValue="transparent"
+        app:defaultValue="amoled-dark"
         app:entries="@array/themesEntries"
         app:entryValues="@array/themesValues"
         app:key="theme"
@@ -14,7 +14,7 @@
             android:value="settings" />
     </ListPreference>
     <ListPreference
-        app:defaultValue="follow-system"
+        app:defaultValue="yes"
         app:entries="@array/nightModeEntries"
         app:entryValues="@array/nightModeValues"
         app:key="night-mode"
@@ -26,6 +26,7 @@
     </ListPreference>
     <PreferenceCategory app:title="@string/colors">
         <fr.neamar.kiss.preference.ColorPreference
+            app:defaultValue="#FFFFFFFF"
             app:dialogTitle="@string/color_picker_default_title"
             app:key="primary-color"
             app:title="@string/main_color">
@@ -34,7 +35,7 @@
                 android:value="settings" />
         </fr.neamar.kiss.preference.ColorPreference>
         <ListPreference
-            app:defaultValue="default"
+            app:defaultValue="black"
             app:entries="@array/barColorEntries"
             app:entryValues="@array/barColorValues"
             app:key="theme-bar-color"
@@ -45,6 +46,7 @@
                 android:value="launcher" />
         </ListPreference>
         <fr.neamar.kiss.preference.ColorPreference
+            app:defaultValue="#FF000000"
             app:dialogTitle="@string/color_picker_default_title"
             app:key="notification-bar-color"
             app:title="@string/notification_bar_color">
@@ -80,7 +82,7 @@
                 android:value="launcher" />
         </ListPreference>
         <ListPreference
-            app:defaultValue="default"
+            app:defaultValue="disabled"
             app:entries="@array/shadowEntries"
             app:entryValues="@array/shadowValues"
             app:key="theme-shadow"
@@ -91,7 +93,7 @@
                 android:value="launcher" />
         </ListPreference>
         <ListPreference
-            app:defaultValue="default"
+            app:defaultValue="disabled"
             app:entries="@array/wallpaperEntries"
             app:entryValues="@array/wallpaperValues"
             app:key="theme-wallpaper"

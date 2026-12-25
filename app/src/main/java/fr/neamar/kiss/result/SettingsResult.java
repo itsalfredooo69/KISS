@@ -79,7 +79,6 @@ public class SettingsResult extends Result<SettingPojo> {
         if (!pojo.packageName.isEmpty()) {
             intent.setClassName(pojo.packageName, pojo.settingName);
         }
-        setSourceBounds(intent, v);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
         try {

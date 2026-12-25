@@ -29,36 +29,6 @@
             app:key="favorites-hide"
             app:title="@string/favorites_hide" />
     </PreferenceCategory>
-    <PreferenceCategory app:title="@string/widget_grid_category">
-        <fr.neamar.kiss.preference.RangeEditTextPreference
-            app:defaultValue="4"
-            app:dependency="history-hide"
-            app:key="widget-grid-columns"
-            app:maxValue="8"
-            app:minValue="2"
-            app:summary="@string/widget_grid_columns_desc"
-            app:title="@string/widget_grid_columns" />
-        <fr.neamar.kiss.preference.RangeEditTextPreference
-            app:defaultValue="50"
-            app:dependency="history-hide"
-            app:key="widget-cell-height"
-            app:maxValue="120"
-            app:minValue="30"
-            app:summary="@string/widget_cell_height_desc"
-            app:title="@string/widget_cell_height" />
-        <fr.neamar.kiss.preference.RangeEditTextPreference
-            app:defaultValue="0"
-            app:dependency="history-hide"
-            app:key="widget-spacing"
-            app:minValue="0"
-            app:maxValue="300"
-            app:summary="@string/widget_spacing_desc"
-            app:title="@string/widget_spacing_name">
-            <extra
-                android:name="restart"
-                android:value="launcher" />
-        </fr.neamar.kiss.preference.RangeEditTextPreference>
-    </PreferenceCategory>
     <PreferenceCategory app:title="@string/system_bars">
         <SwitchPreference
             app:defaultValue="false"
@@ -78,9 +48,5 @@
                 android:name="restart"
                 android:value="settings" />
         </SwitchPreference>
-        <Preference
-            app:fragment="fr.neamar.kiss.settings.WallpaperSettingsFragment"
-            app:key="wallpaper-holder"
-            app:title="@string/title_wallpaper" />
     </PreferenceCategory>
 </PreferenceScreen>

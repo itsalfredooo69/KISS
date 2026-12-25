@@ -5,11 +5,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
-import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.os.Handler;
-import android.os.Looper;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.style.ForegroundColorSpan;
@@ -562,25 +559,11 @@ public abstract class Result<T extends Pojo> {
         return prefs.getBoolean("tags-visible", true);
     }
 
-    protected void setSourceBounds(@NonNull Intent intent, @Nullable View view) {
-        intent.setSourceBounds(getViewBounds(view));
-    }
-
-    @Nullable
-    protected Rect getViewBounds(@Nullable View view) {
-        if (view != null) {
-            return view.getClipBounds();
-        }
-        return null;
-    }
-
     protected void setTranscriptModeAlwaysScroll(RecordAdapter adapter) {
-        // We'll need to reset the list view to its previous transcript mode,
-        // but it has to happen *after* the keyboard is hidden, otherwise scroll will be reset
-        // Let's wait for half a second, that's ugly but we don't have any other option :(
-        final Handler handler = new Handler(Looper.getMainLooper());
-        handler.postDelayed(() -> adapter.updateTranscriptMode(AbsListView.TRANSCRIPT_MODE_ALWAYS_SCROLL), 500);
+        adapter.updateTranscriptMode(AbsListView.TRANSCRIPT_MODE_ALWAYS_SCROLL);
     }
+
+
 
     protected void setTranscriptModeDisabled(RecordAdapter adapter) {
         adapter.updateTranscriptMode(AbsListView.TRANSCRIPT_MODE_DISABLED);

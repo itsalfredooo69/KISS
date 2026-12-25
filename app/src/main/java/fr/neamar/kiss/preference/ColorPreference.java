@@ -40,8 +40,9 @@ public class ColorPreference extends DialogPreference {
 
     @Override
     protected void onSetInitialValue(boolean restoreValue, Object defaultValue) {
-        if (restoreValue) {
-            setSelectedColor(Color.parseColor(getPersistedString(UIColors.colorToString(UIColors.COLOR_DEFAULT))));
+        String persisted = getPersistedString(null);
+        if (restoreValue && persisted != null) {
+            setSelectedColor(Color.parseColor(persisted));
         } else {
             setSelectedColor(defaultValue instanceof String ? Color.parseColor((String) defaultValue) : UIColors.COLOR_DEFAULT);
         }

@@ -26,7 +26,7 @@ public class ApplicationsSearcher extends Searcher {
 
     @Override
     PriorityQueue<Pojo> getPojoProcessor(Context context) {
-        if (PreferenceManager.getDefaultSharedPreferences(context).getBoolean("apps-a-on-top", false)) {
+        if (PreferenceManager.getDefaultSharedPreferences(context).getBoolean("apps-a-on-top", true)) {
             return new PriorityQueue<>(DEFAULT_MAX_RESULTS, new NameComparator());
         }
         // Sort from A to Z, so reverse (last item needs to be A, listview starts at the bottom)
@@ -56,16 +56,11 @@ public class ApplicationsSearcher extends Searcher {
     }
 
     @Override
-    protected void onPostExecute(Void param) {
-        super.onPostExecute(param);
-
-        MainActivity activity = activityWeakReference.get();
-        if (activity == null)
-            return;
-
-        // Build sections for the integrated drawer's alphabetical index.
+    protected void afterResultsDisplayed(MainActivity activity) {
+        // Build sections only after the adapter contains this search's actual order.
         activity.adapter.buildSections();
         activity.updateAppDrawerIndex();
+        activity.jumpToPendingAlphabetSection();
     }
 
     /**

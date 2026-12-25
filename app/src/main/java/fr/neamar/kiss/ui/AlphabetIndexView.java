@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.HapticFeedbackConstants;
@@ -13,6 +14,7 @@ import android.widget.AbsListView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.res.ResourcesCompat;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,12 +25,14 @@ import fr.neamar.kiss.UIColors;
 import fr.neamar.kiss.adapter.RecordAdapter;
 
 /**
- * A compact A-Z index for the all-apps list.
- *
- * <p>The adapter already owns section positions, so this view does not sort or cache apps itself.
- * Labels are shown in adapter order and digits/symbols share a single {@code #} entry.</p>
+ * A compact alphabet index. It can scrub an app list or navigate from the home screen.
+ * Sections are supplied by the activity so this view never owns application data.
  */
 public class AlphabetIndexView extends View {
+    public interface OnSectionSelectedListener {
+        void onSectionSelected(@NonNull String section);
+    }
+
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final List<String> labels = new ArrayList<>();
     private final List<Integer> positions = new ArrayList<>();
@@ -37,6 +41,9 @@ public class AlphabetIndexView extends View {
     private AbsListView list;
     @Nullable
     private RecordAdapter adapter;
+    @Nullable
+    private OnSectionSelectedListener navigationListener;
+    private boolean homeMode;
     private int active = -1;
 
     public AlphabetIndexView(Context context) {
@@ -56,15 +63,38 @@ public class AlphabetIndexView extends View {
 
     private void initialize() {
         paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 10, getResources().getDisplayMetrics()));
+        paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 11,
+                getResources().getDisplayMetrics()));
+        Typeface typeface = ResourcesCompat.getFont(getContext(), R.font.source_code_pro_bold);
+        if (typeface != null) {
+            paint.setTypeface(typeface);
+        }
         setContentDescription(getContext().getString(R.string.alphabet_index_description));
         setFocusable(false);
     }
 
+    /** Use this instance as a scrubber for the integrated app list. */
     public void setList(@NonNull AbsListView list, @NonNull RecordAdapter adapter) {
         this.list = list;
         this.adapter = adapter;
+        this.homeMode = false;
+        this.navigationListener = null;
         refresh();
+    }
+
+    /** Use this instance as a home-screen navigation control. */
+    public void setHomeSections(@NonNull List<String> sections,
+                                @NonNull OnSectionSelectedListener listener) {
+        this.homeMode = true;
+        this.navigationListener = listener;
+        this.list = null;
+        this.adapter = null;
+        this.labels.clear();
+        this.labels.addAll(sections);
+        this.positions.clear();
+        this.active = -1;
+        setVisibility(labels.isEmpty() ? GONE : VISIBLE);
+        invalidate();
     }
 
     /** Clear stale sections while a new all-apps query is loading. */
@@ -79,8 +109,13 @@ public class AlphabetIndexView extends View {
         return !labels.isEmpty();
     }
 
-    /** Rebuild the index from the adapter's current, sorted results. */
+    /** Rebuild the scrubber index from the adapter's current sorted results. */
     public void refresh() {
+        if (homeMode) {
+            setVisibility(labels.isEmpty() ? GONE : VISIBLE);
+            invalidate();
+            return;
+        }
         clear();
         if (adapter == null) {
             setVisibility(GONE);
@@ -101,7 +136,7 @@ public class AlphabetIndexView extends View {
     }
 
     @Nullable
-    private static String normalizeSection(@NonNull String section) {
+    public static String normalizeSection(@NonNull String section) {
         if (section.isEmpty()) {
             return null;
         }
@@ -110,12 +145,12 @@ public class AlphabetIndexView extends View {
         if (upper.length() == 1 && upper.charAt(0) >= 'A' && upper.charAt(0) <= 'Z') {
             return upper;
         }
-        // Keep the rail compact and give every non-Latin/digit/symbol section a destination.
         return "#";
     }
 
     private float rowHeight() {
-        float maximum = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 22, getResources().getDisplayMetrics());
+        float maximum = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 22,
+                getResources().getDisplayMetrics());
         return Math.min(maximum, getHeight() / (float) Math.max(1, labels.size()));
     }
 
@@ -131,33 +166,35 @@ public class AlphabetIndexView extends View {
         int activeColor = UIColors.getPrimaryColor(getContext());
         for (int i = 0; i < labels.size(); i++) {
             paint.setColor(i == active ? activeColor : idleColor);
-            paint.setAlpha(i == active ? 255 : 150);
+            paint.setAlpha(i == active ? 255 : 210);
             paint.setFakeBoldText(i == active);
             float baseline = top + step * i + step / 2f - (paint.ascent() + paint.descent()) / 2f;
             canvas.drawText(labels.get(i), getWidth() / 2f, baseline, paint);
         }
     }
 
-    private void select(float y) {
+    private int indexAt(float y) {
         if (labels.isEmpty()) {
-            return;
+            return -1;
         }
         float step = rowHeight();
         float top = (getHeight() - step * labels.size()) / 2f;
-        int index = Math.max(0, Math.min(labels.size() - 1, (int) ((y - top) / step)));
-        if (index == active) {
+        return Math.max(0, Math.min(labels.size() - 1, (int) ((y - top) / step)));
+    }
+
+    private void select(float y) {
+        int index = indexAt(y);
+        if (index < 0 || index == active) {
             return;
         }
         active = index;
         invalidate();
         performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
-        if (list != null && index < positions.size()) {
+        if (!homeMode && list != null && index < positions.size()) {
             try {
-                // Immediate scrolling is intentional: the index should feel like a scrubber,
-                // not a sequence of animated list transitions.
+                // Immediate scrolling is intentional: no animated list transition.
                 list.setSelectionFromTop(positions.get(index), 0);
             } catch (IndexOutOfBoundsException ignored) {
-                // The adapter may have changed between drawing and this touch.
                 refresh();
             }
         }
@@ -182,6 +219,9 @@ public class AlphabetIndexView extends View {
             case MotionEvent.ACTION_UP:
                 select(event.getY());
                 performClick();
+                if (homeMode && active >= 0 && navigationListener != null) {
+                    navigationListener.onSectionSelected(labels.get(active));
+                }
                 active = -1;
                 invalidate();
                 if (getParent() != null) {

@@ -8,6 +8,7 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
@@ -43,6 +44,10 @@ public abstract class BaseSettingsFragment extends PreferenceFragmentCompat impl
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        RecyclerView recyclerView = view.findViewById(androidx.preference.R.id.recycler_view);
+        if (recyclerView != null) {
+            recyclerView.setItemAnimator(null);
+        }
         Bundle args = getArguments();
         String key = args == null ? null : args.getString(ARG_SCROLL_TO_KEY);
         if (key != null) {

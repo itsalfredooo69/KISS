@@ -140,7 +140,7 @@ public class UIColors {
                 break;
         }
 
-        String wallpaperStyle = prefs.getString("theme-wallpaper", "default");
+        String wallpaperStyle = prefs.getString("theme-wallpaper", "disabled");
         switch (wallpaperStyle) {
             case "enabled":
                 activity.getTheme().applyStyle(R.style.OverlayWallpaperEnabled, true);
@@ -174,7 +174,17 @@ public class UIColors {
     }
 
     public static void applyAccentColor(Activity activity) {
-        if (DynamicColors.isDynamicColorAvailable()) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
+        boolean defaultAmoled = "amoled-dark".equals(prefs.getString("theme", "amoled-dark"))
+                && !prefs.contains("primary-color");
+        if (defaultAmoled) {
+            // Dynamic Material colors must not reintroduce gray surfaces into the
+            // default pure-black launcher. An explicit accent choice still wins.
+            activity.getTheme().applyStyle(R.style.OverlayAccentAmoled, true);
+            return;
+        }
+        boolean amoledTheme = "amoled-dark".equals(prefs.getString("theme", "amoled-dark"));
+        if (!amoledTheme && DynamicColors.isDynamicColorAvailable()) {
             // use primary color from theme
             int color = getColorWithoutFallback(activity, "primary-color");
             if (color == COLOR_TRANSPARENT || color == COLOR_LIGHT_TRANSPARENT || color == COLOR_DARK_TRANSPARENT) {
@@ -200,6 +210,19 @@ public class UIColors {
     }
 
     public static void updateThemePrimaryColor(Activity activity) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
+        Window window = activity.getWindow();
+        if ("amoled-dark".equals(prefs.getString("theme", "amoled-dark"))) {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            window.setStatusBarColor(Color.BLACK);
+            window.setNavigationBarColor(Color.BLACK);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                window.setNavigationBarContrastEnforced(false);
+            }
+            return;
+        }
+
         @ColorInt
         int notificationBarColorOverride = getNotificationBarColor(activity);
 
@@ -208,7 +231,6 @@ public class UIColors {
             return;
         }
 
-        Window window = activity.getWindow();
         window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
 
@@ -267,19 +289,7 @@ public class UIColors {
         }
     }
 
-    /**
-     * Get color for notification dots.
-     *
-     * @param context
-     * @return color from preferences
-     */
-    @ColorInt
-    public static int getNotificationDotColor(Context context, boolean isFavorite) {
-        if (isFavorite && !PreferenceManager.getDefaultSharedPreferences(context).getBoolean("enable-favorites-bar", true)) {
-            return Color.WHITE;
-        }
-        return getThemedColor(context, "primary-color", R.attr.kiss_notification_dot_color);
-    }
+
 
     /**
      * Get color from preferences.

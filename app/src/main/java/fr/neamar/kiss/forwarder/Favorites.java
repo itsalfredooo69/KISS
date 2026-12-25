@@ -158,8 +158,6 @@ public class Favorites extends Forwarder {
 
     private class ItemMoveCallback extends ItemTouchHelper.Callback {
 
-        private static final float DRAG_SCALE = 1.2f;
-
         private final FavoriteAdapter mAdapter;
         private boolean moved;
 
@@ -212,7 +210,12 @@ public class Favorites extends Forwarder {
         @Override
         public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
             super.clearView(recyclerView, viewHolder);
-            viewHolder.itemView.animate().scaleX(1f).scaleY(1f);
+        }
+
+        @Override
+        public long getAnimationDuration(RecyclerView recyclerView, int animationType,
+                                         float animateDx, float animateDy) {
+            return 0;
         }
 
         @Override
@@ -222,11 +225,7 @@ public class Favorites extends Forwarder {
         @Override
         public void onSelectedChanged(@Nullable RecyclerView.ViewHolder viewHolder, int actionState) {
             super.onSelectedChanged(viewHolder, actionState);
-            if (actionState == ACTION_STATE_DRAG) {
-                if (viewHolder != null) {
-                    viewHolder.itemView.animate().scaleX(DRAG_SCALE).scaleY(DRAG_SCALE);
-                }
-            } else if (actionState == ACTION_STATE_IDLE) {
+            if (actionState == ACTION_STATE_IDLE) {
                 if (moved) {
                     mAdapter.updateFavoritePositions(mainActivity);
                     moved = false;
@@ -250,6 +249,8 @@ public class Favorites extends Forwarder {
             mainActivity.findViewById(R.id.externalFavoriteBar).setVisibility(View.GONE);
         }
         favoriteAdapter = new FavoriteAdapter();
+        ((RecyclerView) mainActivity.findViewById(R.id.externalFavoriteBar)).setItemAnimator(null);
+        ((RecyclerView) mainActivity.findViewById(R.id.embeddedFavoritesBar)).setItemAnimator(null);
 
         favoriteAdapter.setOnItemClickListener(this::onClick);
         favoriteAdapter.setOnItemLongClickListener(this::onLongClick);

@@ -1,6 +1,5 @@
 package fr.neamar.kiss.forwarder;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.view.ContextMenu;
@@ -13,43 +12,25 @@ import androidx.annotation.Nullable;
 
 import fr.neamar.kiss.MainActivity;
 
+/** Coordinates the retained launcher behaviors. */
 public class ForwarderManager extends Forwarder {
-    private final Widgets widgetsForwarder;
-    private final LiveWallpaper liveWallpaperForwarder;
     private final InterfaceTweaks interfaceTweaks;
     private final ExperienceTweaks experienceTweaks;
     private final Favorites favoritesForwarder;
     private final OreoShortcuts shortcutsForwarder;
     private final TagsMenu tagsMenu;
-    private final Notification notificationForwarder;
 
     public ForwarderManager(MainActivity mainActivity) {
         super(mainActivity);
-
-        this.widgetsForwarder = new Widgets(mainActivity);
         this.interfaceTweaks = new InterfaceTweaks(mainActivity);
-        this.liveWallpaperForwarder = new LiveWallpaper(mainActivity);
         this.experienceTweaks = new ExperienceTweaks(mainActivity);
         this.favoritesForwarder = new Favorites(mainActivity);
         this.shortcutsForwarder = new OreoShortcuts(mainActivity);
-        this.notificationForwarder = new Notification(mainActivity);
         this.tagsMenu = new TagsMenu(mainActivity);
     }
 
     public void onCreate() {
         favoritesForwarder.onCreate();
-        widgetsForwarder.onCreate();
-        // empty areas of the widget scroll area behave as a non-widget area
-        widgetsForwarder.setEmptyAreaTouchListener(new View.OnTouchListener() {
-            // click semantics are owned by the gesture pipeline the events are forwarded to
-            @SuppressLint("ClickableViewAccessibility")
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                experienceTweaks.onTouch(event);
-                liveWallpaperForwarder.onTouch(v, event);
-                return true;
-            }
-        });
         interfaceTweaks.onCreate();
         experienceTweaks.onCreate();
         shortcutsForwarder.onCreate();
@@ -60,33 +41,23 @@ public class ForwarderManager extends Forwarder {
     }
 
     public void onResume() {
-        widgetsForwarder.onResume();
         interfaceTweaks.onResume();
         experienceTweaks.onResume();
-        notificationForwarder.onResume();
         tagsMenu.onResume();
     }
 
     public void onPause() {
-        widgetsForwarder.onPause();
         experienceTweaks.onPause();
-        notificationForwarder.onPause();
     }
 
     public void onStop() {
     }
 
     public void onDestroy() {
-        widgetsForwarder.onDestroy();
     }
 
-    /** Let an active widget edit consume Back before closing the launcher. */
     public boolean onBackPressed() {
-        return widgetsForwarder.onBackPressed();
-    }
-
-    public boolean isWidgetEditInProgress() {
-        return widgetsForwarder.isEditing();
+        return false;
     }
 
     public void performGesture(String source) {
@@ -94,24 +65,21 @@ public class ForwarderManager extends Forwarder {
     }
 
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        widgetsForwarder.onActivityResult(requestCode, resultCode, data);
     }
 
     public boolean onOptionsItemSelected(MenuItem item) {
-        return widgetsForwarder.onOptionsItemSelected(item);
+        return false;
     }
 
     public void onCreateContextMenu(ContextMenu menu) {
-        widgetsForwarder.onCreateContextMenu(menu);
     }
 
     public boolean onTouch(View view, MotionEvent event) {
         experienceTweaks.onTouch(event);
-        return liveWallpaperForwarder.onTouch(view, event);
+        return false;
     }
 
     public void onDataSetChanged() {
-        widgetsForwarder.onDataSetChanged();
     }
 
     public void updateSearchRecords(String query) {
@@ -134,6 +102,5 @@ public class ForwarderManager extends Forwarder {
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         interfaceTweaks.onConfigurationChanged(newConfig);
         favoritesForwarder.onConfigurationChanged(newConfig);
-        widgetsForwarder.onConfigurationChanged(newConfig);
     }
 }

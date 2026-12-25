@@ -38,10 +38,6 @@
     </PreferenceCategory>
     <PreferenceCategory app:title="@string/alternate_history_inputs">
         <SwitchPreference
-            app:defaultValue="false"
-            app:key="enable-phone-history"
-            app:title="@string/enable_phone" />
-        <SwitchPreference
             app:defaultValue="true"
             app:key="enable-settings"
             app:summary="@string/settings_history_summary"
@@ -50,10 +46,6 @@
             app:defaultValue="true"
             app:key="enable-app-history"
             app:title="@string/enable_app" />
-        <SwitchPreference
-            app:defaultValue="false"
-            app:key="enable-notification-history"
-            app:title="@string/enable_notification_history" />
     </PreferenceCategory>
     <PreferenceCategory>
         <fr.neamar.kiss.preference.DialogShowingPreference

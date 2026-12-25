@@ -21,7 +21,7 @@
         android:contentDescription="@null"
         tools:src="@drawable/rounded_result_layout" />
 
-    <TextView
+    <TextView android:fontFamily="@font/source_code_pro_bold"
         android:id="@android:id/text1"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

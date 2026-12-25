@@ -11,13 +11,9 @@ import fr.neamar.kiss.utils.IconPackCache;
 
 public class KissApplication extends Application {
 
-    /**
-     * Number of ms to wait, after a click occurred, to record a launch
-     * Setting this value to 0 removes all animations
-     */
-    public static final int TOUCH_DELAY = 120;
+    /** Launch cleanup is immediate; the launcher no longer waits for animations. */
+    public static final int TOUCH_DELAY = 0;
     private volatile DataHandler dataHandler;
-    private volatile RootHandler rootHandler;
     private volatile IconsHandler iconsPackHandler;
     private final IconPackCache mIconPackCache = new IconPackCache();
     private final MimeTypeCache mimeTypeCache = new MimeTypeCache();
@@ -43,21 +39,6 @@ public class KissApplication extends Application {
             }
         }
         return dataHandler;
-    }
-
-    public RootHandler getRootHandler() {
-        if (rootHandler == null) {
-            synchronized (this) {
-                if (rootHandler == null) {
-                    rootHandler = new RootHandler(this);
-                }
-            }
-        }
-        return rootHandler;
-    }
-
-    public void resetRootHandler(Context ctx) {
-        rootHandler.resetRootHandler(ctx);
     }
 
     public IconsHandler getIconsHandler() {

@@ -1044,9 +1044,6 @@ public class DataHandler implements SharedPreferences.OnSharedPreferenceChangeLi
         if (TextUtils.isEmpty(phoneNumber)) {
             return;
         }
-        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean("enable-phone-history", false)) {
-            return;
-        }
         PhoneProvider phoneProvider = (PhoneProvider) getProvider(PHONE);
         if (phoneProvider != null) {
             List<Pojo> pojos = phoneProvider.findByPhone(phoneNumber);
