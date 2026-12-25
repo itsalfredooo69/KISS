@@ -8,8 +8,6 @@
     <string name="ui_item_contact_hint_call">Обаждане</string>
     <string name="menu_settings">Настройки на устройството…</string>
     <string name="contacts_name">Контакти</string>
-    <string name="search_name">Търсене в мрежата</string>
-    <string name="settings_name">Настройки на устройството</string>
     <string name="main_menu">Меню</string>
     <string name="main_clear">Изчисти лентата за търсене</string>
     <string name="main_kiss">Показване на списъка с приложения</string>
@@ -21,7 +19,6 @@
     <string name="reset_favorites_name">Изчистване на списъка с любими</string>
     <string name="history_hide_name">Минималистичен интерфейс</string>
     <string name="icons_hide_desc">Полезно при бавни/стари устройства</string>
-    <string name="search_providers_title">Изберете доставчици на уеб търсене</string>
     <string name="freeze_history_name">Замразяване на историята</string>
     <string name="freeze_history_warn">Сигурни ли сте, че искате да замразите историята и да спрете бъдещите ѝ актуализации? Историята ви повече няма да се променя.</string>
     <string name="icons_pack_default_name">Системни икони</string>
@@ -55,14 +52,10 @@
     <string name="menu_exclude">Изключване на приложение…</string>
     <string name="menu_app_details">Информация за приложението</string>
     <string name="menu_app_uninstall">Деинсталиране</string>
-    <string name="menu_app_hibernate">Хибернация</string>
     <string name="menu_shortcut_remove">Премахване на закачения пряк път</string>
-    <string name="toast_hibernate_completed">%s е поставено в хибернация. Стартирайте го отново, за да се събуди.</string>
-    <string name="toast_hibernate_error">%s не е спряно.</string>
     <string name="menu_contact_copy_phone">Копиране на телефонния номер</string>
     <string name="menu_phone_create">Създаване на контакт…</string>
     <string name="toast_favorites_added">%s е добавен към любими</string>
-    <string name="enable_phone">Покажи входящи повиквания в историята</string>
     <string name="enable_app">Покажи новоинсталирани приложения в историята</string>
     <string name="enable_favorites_bar">Покажи любими над лентата за търсене</string>
     <string name="exclude_favorites_history">Изключи любими от историята</string>
@@ -79,7 +72,6 @@
     <string name="color_swatch_description_selected">Цвят %1$d — избран</string>
     <string name="ui_item_visit">Посещение на „%1$s“</string>
     <string name="ui_item_search">Търсене с %1$s на „%2$s“</string>
-    <string name="loading">Зареждане…</string>
     <string name="icons_category">Икони</string>
     <string name="contacts_shape_summary">Форма на иконите за контакт</string>
     <string name="contact_pack_mask">Използвайте формата на пакета с икони за контакти</string>
@@ -123,9 +115,6 @@
     <string name="gesture_left_name">Действие при плъзгане наляво</string>
     <string name="gesture_down_name">Действие при плъзгане надолу</string>
     <string name="gesture_up_name">Действие при плъзгане нагоре</string>
-    <string name="lock_service_description">Заключване на екрана от Стартов панел KISS</string>
-    <string name="menu_size_up">Увеличаване</string>
-    <string name="menu_size_down">Намаляване</string>
     <string name="copy_confirmation">Копирано в клипборда</string>
     <string name="cant_pin_shortcut">Не може да се добави пряк път. KISS вашият стартов панел по подразбиране ли е?</string>
     <string name="unable_to_initialize_shortcuts">Не може да се инициализират преки пътища. KISS вашият стартов панел по подразбиране ли е?</string>
@@ -147,7 +136,6 @@
     <string name="enable_favorites_bar_summary_on">Показване на любимите над лентата за търсене</string>
     <string name="enable_favorites_bar_summary_off">Показване на любимите само при натискане на иконата на KISS</string>
     <string name="freeze_history_summary">Историята остава точно такава, каквато е в момента</string>
-    <string name="title_wallpaper">Взаимодействия с живи тапети</string>
     <string name="history_favorites_summary">Лента с любими, етикети, меню с етикети, …</string>
     <string name="title_favorites">Любими</string>
     <string name="providers_summary">Коригиране на резултатите от търсенето, добавяне на персонализирани търсачки, …</string>
@@ -166,7 +154,6 @@
     <string name="color_transparent_dark">Прозрачно тъмно</string>
     <string name="notification_bar_color">Цвят на лентата на състоянието</string>
     <string name="main_color">Основен цвят</string>
-    <string name="share">Споделяне чрез…</string>
     <string name="menu_favorites_remove">Премахване от любимите</string>
     <string name="toast_favorites_removed">%s е премахнато от любимите</string>
     <string name="alternate_history_inputs">Добави и към историята</string>
@@ -194,18 +181,6 @@
     <string name="settings_sound">Звук и сила на звука</string>
     <string name="icons_pack_name">Пакет с икони</string>
     <string name="history_mode_name">Ред на сортиране на историята</string>
-    <string name="search_provider_error_exists">Доставчик с това име вече съществува</string>
-    <string name="search_provider_error_url">Моля, използвайте валиден URL адрес</string>
-    <string name="search_provider_error_char">Моля, не използвайте знака |</string>
-    <string name="search_provider_deleted">Доставчик(и) на търсене са изтрити.</string>
-    <string name="search_provider_added">Доставчикът на уеб търсене беше добавен.</string>
-    <string name="search_provider_name">Име на доставчика</string>
-    <string name="search_provider_reset_done_desc">Доставчиците на уеб търсене са нулирани</string>
-    <string name="search_provider_reset_desc">Искате ли да нулирате списъка с доставчици на уеб търсене?</string>
-    <string name="search_provider_default">Доставчик на уеб търсене по подразбиране</string>
-    <string name="search_provider_reset">Нулиране на доставчици на уеб търсене</string>
-    <string name="custom_search_provider">Добавете доставчик на уеб търсене</string>
-    <string name="search_providers_delete">Изтрийте доставчици на уеб търсене</string>
     <string name="icons_hide_main">Скрий иконите</string>
     <string name="portrait_title">Принудителен портретен режим</string>
     <string name="history_onclick_name">Показване на история при докосване на началния екран</string>
@@ -214,7 +189,6 @@
     <string name="ui_excluded_apps_dialog_title">Изберете приложения, които да изключите</string>
     <string name="ui_excluded_from_history_apps">Приложения, изключени от историята</string>
     <string name="settings_excluded_apps">Изключения</string>
-    <string name="search_provider_toggle">Търсене в мрежата</string>
     <string name="search_results_options">Показване на резултатите</string>
     <string name="contacts_call_on_click">Докоснете, за да се обадите на контакти</string>
     <string name="theme_bar_color">Цвят на лентата с любими и лентата за търсене</string>
@@ -223,9 +197,7 @@
     <string name="export_settings">Изнасяне на настройки и етикети</string>
     <string name="clipboard_warning_dialog">Това ще замени съдържанието на клипборда ви.</string>
     <string name="screen_toggle_tags">Персонализиране на менюто с етикети</string>
-    <string name="search_provider_error_placeholder">Моля, използвайте %s за заместител на заявката</string>
     <string name="gesture_homescreen">Към началния екран</string>
-    <string name="search_provider_error_uri_cannot_be_handle">Няма приложение на устройството ви, което да може да обработи този URI адрес.</string>
     <string name="large_result_list_margins">По-големи полета на списъка</string>
     <string name="adaptive_shape_summary">Форма на иконите на приложения</string>
     <string name="shape_squircle">Заоблен квадрат</string>
@@ -298,10 +270,6 @@
     <string name="search_launch">Стартиране</string>
     <string name="auto_launch_single_result">Стартиране на един резултат автоматично</string>
     <string name="auto_launch_single_result_desc">Когато само един резултат съвпада, без да броим уеб търсенията и телефонните</string>
-    <string name="search_provider_summary">Google и други търсачки</string>
-    <string name="settings_summary">Wi-Fi, батерия, дисплей, …</string>
-    <string name="phone_name">Директни телефонни обаждания</string>
-    <string name="phone_description">Въведете телефонен номер, за да се обадите</string>
     <string name="reset_excluded_list_name">Нулирайте този списък</string>
     <string name="ui_excluded_from_app_list_apps">Приложения, изключени от списъка с приложения</string>
     <string name="ui_excluded_apps_summary">Скрити от списъка с приложения, търсене и история</string>

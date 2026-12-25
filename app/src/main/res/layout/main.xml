@@ -3,8 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@android:color/black">
+    android:layout_height="match_parent">
 
     <FrameLayout
         android:id="@+id/resultLayout"
@@ -158,7 +157,7 @@
     <fr.neamar.kiss.ui.AlphabetIndexView
         android:id="@+id/homeAlphabetIndex"
         android:layout_width="@dimen/alphabet_index_width"
-        android:layout_height="0dp"
+        android:layout_height="match_parent"
         android:layout_above="@id/externalFavoriteBar"
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"

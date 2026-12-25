@@ -345,7 +345,7 @@ public class DataHandler implements SharedPreferences.OnSharedPreferenceChangeLi
     public void requestResults(String query, Searcher searcher) {
         // Text search is deliberately limited to launchable content. PHONE and
         // SETTINGS remain available to explicit history/favorite flows, but must
-        // never contribute calculator, dialer, or settings rows to a text query.
+        // never contribute phone or settings rows to a text query.
         ProviderName[] searchProviders = {APPS, CONTACTS, SHORTCUTS};
         for (ProviderName providerName : searchProviders) {
             if (searcher.isCancelled()) {

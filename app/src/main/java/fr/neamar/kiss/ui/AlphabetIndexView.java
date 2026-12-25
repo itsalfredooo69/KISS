@@ -130,7 +130,7 @@ public class AlphabetIndexView extends View {
 
         Object[] sections = adapter.getSections();
         for (int i = 0; i < sections.length; i++) {
-            String label = normalizeSection(String.valueOf(sections[i]));
+            String label = normalizeSection(sections[i] == null ? null : String.valueOf(sections[i]));
             if (label == null || labels.contains(label)) {
                 continue;
             }
@@ -142,8 +142,8 @@ public class AlphabetIndexView extends View {
     }
 
     @Nullable
-    public static String normalizeSection(@NonNull String section) {
-        if (section.isEmpty()) {
+    public static String normalizeSection(@Nullable String section) {
+        if (section == null || section.isEmpty()) {
             return null;
         }
         int codePoint = section.codePointAt(0);

@@ -98,7 +98,7 @@ public final class AppPojo extends PojoWithTags implements PojoWithPackageName {
         if (normalizedName == null || normalizedName.codePoints.length == 0) {
             return "-";
         }
-        String first = Character.toString((char) normalizedName.codePoints[0]);
-        return first.toUpperCase(Locale.getDefault());
+        String first = new String(Character.toChars(normalizedName.codePoints[0]));
+        return first.toUpperCase(Locale.ROOT);
     }
 }

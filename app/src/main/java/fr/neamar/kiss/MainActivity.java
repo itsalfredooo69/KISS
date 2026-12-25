@@ -51,6 +51,7 @@ import java.util.Set;
 
 import fr.neamar.kiss.adapter.RecordAdapter;
 import fr.neamar.kiss.pojo.AppPojo;
+import fr.neamar.kiss.result.Result;
 import fr.neamar.kiss.forwarder.ForwarderManager;
 import fr.neamar.kiss.searcher.QueryInterface;
 import fr.neamar.kiss.searcher.SearchHandler;
@@ -939,6 +940,7 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, V
 
     private void onFavoriteChange() {
         forwarderManager.onFavoriteChange();
+        updateAppDrawerIndex();
     }
 
     public void displayKissBar(boolean display) {
@@ -1234,10 +1236,12 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, V
         Set<String> available = new HashSet<>();
         DataHandler dataHandler = KissApplication.getApplication(this).getDataHandler();
         List<AppPojo> applications = dataHandler.getApplicationsWithoutExcluded();
-        Set<String> excludedFavorites = dataHandler.getExcludedFavorites();
+        // The home rail is independent of the drawer's optional favorite-exclusion
+        // preference: favorites already have their own bar and are not alphabet targets.
+        Set<String> favoriteIds = new HashSet<>(dataHandler.getFavoriteIds());
         if (applications != null) {
             for (AppPojo app : applications) {
-                if (app == null || excludedFavorites.contains(app.getFavoriteId())) {
+                if (app == null || favoriteIds.contains(app.getFavoriteId())) {
                     continue;
                 }
                 String section = app.getSection();
@@ -1275,11 +1279,25 @@ public class MainActivity extends AppCompatActivity implements QueryInterface, V
             pendingAlphabetSection = null;
             return;
         }
-        Object[] sections = adapter.getSections();
-        for (int i = 0; i < sections.length; i++) {
-            String section = AlphabetIndexView.normalizeSection(String.valueOf(sections[i]));
+        // The home rail can be touched while the app provider is still reloading.
+        // Keep the request until a non-empty app result set can be positioned.
+        if (adapter.isEmpty()) {
+            return;
+        }
+        Set<String> favoriteIds = new HashSet<>(KissApplication.getApplication(this).getDataHandler().getFavoriteIds());
+        for (int position = 0; position < adapter.getCount(); position++) {
+            Result<?> result = adapter.getItem(position);
+            if (!(result.getPojo() instanceof AppPojo)) {
+                continue;
+            }
+            AppPojo app = (AppPojo) result.getPojo();
+            if (favoriteIds.contains(app.getFavoriteId())) {
+                continue;
+            }
+            String section = AlphabetIndexView.normalizeSection(result.getSection());
             if (pendingAlphabetSection.equals(section)) {
-                int position = adapter.getPositionForSection(i);
+                // Use the actual row position, not a stale section index. If favorites
+                // remain in the drawer, this still targets the first eligible app.
                 list.setSelectionFromTop(position, 0);
                 pendingAlphabetSection = null;
                 return;

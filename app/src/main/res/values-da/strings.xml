@@ -11,9 +11,6 @@
     <string name="ui_item_contact_hint_call">Ring op</string>
     <string name="contacts_call_on_click">Klik for at ringe til kontakter</string>
     <string name="search_results_options">Søgeresultater</string>
-    <string name="search_name">Udbydere af netsøgning</string>
-    <string name="search_provider_toggle">Link til udbydere af netsøgning</string>
-    <string name="settings_name">Enhedens indstillinger</string>
     <string name="main_menu">Menu</string>
     <string name="alias_messaging">besked,skriv,SMS,MMS,messaging</string>
     <string name="settings_prefix">"Indstilling: "</string>
@@ -48,22 +45,7 @@
     <string name="history_onclick_name">Vis historik ved berøring</string>
     <string name="icons_hide_main">Skjul ikoner</string>
     <string name="alias_market">marked,store,butik,app center</string>
-    <string name="search_providers_title">Vælg udbydere af netsøgning</string>
-    <string name="search_providers_delete">Slet udbydere af netsøgning</string>
     <string name="icons_hide_desc">Kan være nyttigt på langsomme enheder</string>
-    <string name="custom_search_provider">Tilføj netsøgningsudbyder</string>
-    <string name="search_provider_reset">Nulstil netsøgningsudbydere</string>
-    <string name="search_provider_default">Vælg standard netsøgningsudbyder</string>
-    <string name="search_provider_reset_desc">Ønsker du at nulstille listen over netsøgningsudbydere?</string>
-    <string name="search_provider_reset_done_desc">Listen over netsøgningsudbydere er blevet nulstillet</string>
-    <string name="search_provider_name">Udbyderens navn</string>
-    <string name="search_provider_added">Netsøgningsudbyderen blev tilføjet</string>
-    <string name="search_provider_deleted">Netsøgningsudbyder(erne) blev slettet</string>
-    <string name="search_provider_error_char">Benyt venligst ikke tegnet |</string>
-    <string name="search_provider_error_placeholder">Benyt venligst %s som erstatning for søgeforespørgslen</string>
-    <string name="search_provider_error_url">Benyt venligst en gyldig URL</string>
-    <string name="search_provider_error_uri_cannot_be_handle">Den angivne URL kan ikke håndteres af nogen app på din enhed</string>
-    <string name="search_provider_error_exists">En udbyder med dette navn findes allerede</string>
     <string name="history_mode_name">Historik tilstand</string>
     <string name="alias_contacts">kontakter,mennesker,relationer</string>
     <string name="freeze_history_warn">Ønsker du at fryse historikken og slå yderligere opdateringer af den fra? Din historik vil ikke længere ændres.</string>
@@ -110,15 +92,11 @@
     <string name="menu_exclude">Ekskluder app…</string>
     <string name="menu_exclude_history">fra historikken</string>
     <string name="menu_app_uninstall">Afinstaller</string>
-    <string name="menu_app_hibernate">Læg i dvale</string>
     <string name="menu_shortcut_pin">Fastgør genvej</string>
-    <string name="toast_hibernate_completed">%s er lagt i dvale, start den igen for at vække den.</string>
     <string name="menu_phone_create">Opret kontakt…</string>
-    <string name="toast_hibernate_error">%s ikke lagt i dvale.</string>
     <string name="menu_contact_copy_phone">Kopier telefonnummer</string>
     <string name="theme_name">Tema</string>
     <string name="toast_favorites_added">%s blev tilføjet til foretrukne</string>
-    <string name="enable_phone">Vis indkommende opkald i historikken</string>
     <string name="enable_app">Vis nyligt installerede apps i historikken</string>
     <string name="exclude_favorites_history">Ekskluder foretrukne fra historikken</string>
     <string name="enable_favorites_bar">Vis foretrukne over søgefeltet</string>
@@ -139,7 +117,6 @@
     <string name="alternate_history_inputs">Alternative kilder til historik</string>
     <string name="color_transparent_white">Lys og gennemsigtig</string>
     <string name="menu_favorites_remove">Fjern foretrukken</string>
-    <string name="share">Del med…</string>
     <string name="notification_bar_color">Farve på notifikationslinjen</string>
     <string name="color_transparent_dark">Mørk og gennemsigtig</string>
     <string name="color_transparent">Gennemsigtig</string>
@@ -159,9 +136,7 @@
     <string name="rate_the_app">Bedøm appen</string>
     <string name="history_settings_summary">Nulstil historikken, frys den, …</string>
     <string name="providers_summary">Juster søgeresultater, tilføj brugerderfinerede søgemaskiner, …</string>
-    <string name="title_wallpaper">Interaktioner med bevægelige baggrunde</string>
     <string name="title_favorites">Indstillinger for foretrukne</string>
-    <string name="menu_size_up">Forstør</string>
     <string name="shortcuts_no_host_permission">KISS er ikke din standard appstarter længere, og kan ikke tilgå dine genveje.</string>
     <string name="freeze_history_summary">Beholder historikken som den er, indtil det slås fra igen</string>
     <string name="enable_favorites_bar_summary_off">Vis kun foretrukne, når der trykkes på KISS-knappen</string>
@@ -180,10 +155,8 @@
     <string name="show_untagged">Vis emner uden etiketter</string>
     <string name="pref_toggle_tags_select">Etiketter vises i menuen</string>
     <string name="gesture_right_name">Handling ved svirp mod højre</string>
-    <string name="menu_size_down">Reducer</string>
     <string name="cant_pin_shortcut">Kunne ikke tilføje genvej. Er KISS din standard appstarter?</string>
     <string name="copy_confirmation">Kopieret til udklipsholderen</string>
-    <string name="lock_service_description">Lås skærmen fra KISS-appstarteren</string>
     <string name="custom_icon_hint">Filtrer efter navn</string>
     <string name="gesture_up_name">Handling ved svirp op</string>
     <string name="gesture_down_name">Handling ved svirp ned</string>
@@ -258,7 +231,6 @@
     <string name="results_size">Størrelse på søgeresultater</string>
     <string name="force_adaptive_summary">Reducer ikke-adaptive ikoners størrelse, og placer dem på en hvid baggrund</string>
     <string name="icons_category">Ikoner</string>
-    <string name="loading">Indlæser…</string>
     <string name="export_settings">Eksporter indstillinger og etiketter</string>
     <string name="import_settings_dialog">Dette vil overskrive dine nuværende indstillinger og etiketter med indholdet fra udklipsholderen. Eksisterende etiketter vil blive slettet.
 \n

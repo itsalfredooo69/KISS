@@ -5,7 +5,7 @@
     <fr.neamar.kiss.preference.TipPreference
         app:summary="@string/app_list_hint" />
     <SwitchPreference
-        app:defaultValue="true"
+        app:defaultValue="false"
         app:key="apps-a-on-top"
         app:title="@string/apps_a_on_top" />
 </PreferenceScreen>

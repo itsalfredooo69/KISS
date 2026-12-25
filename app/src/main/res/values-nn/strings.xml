@@ -11,9 +11,6 @@
     <string name="menu_settings">Einingsinnstillingar …</string>
     <string name="contacts_call_on_click">Trykk for å ringe kontaktar</string>
     <string name="search_results_options">Søkjesvar</string>
-    <string name="search_name">Søkjemotorar</string>
-    <string name="search_provider_toggle">Lenkjer til søkjemotorar</string>
-    <string name="settings_name">Einingsinnstillingar</string>
     <string name="main_menu">Meny</string>
     <string name="main_clear">Tøm søkjeområde</string>
     <string name="main_kiss">Vis appliste</string>
@@ -32,10 +29,6 @@
     <string name="portrait_title">Tving ståande modus</string>
     <string name="icons_hide_main">Skjul ikon</string>
     <string name="icons_hide_desc">Nyttig på treige einingar</string>
-    <string name="search_providers_title">Vel søkjemotorar</string>
-    <string name="search_providers_delete">Slett søkjemotorar</string>
-    <string name="custom_search_provider">Legg til søkjemotorar</string>
-    <string name="search_provider_reset">Set attende lista over søkjemotorar</string>
     <string name="app_name">KISS-heimskjerm</string>
     <string name="activity_setting">KISS-innstillingar</string>
     <string name="ui_item_contact_hint_message">Melding</string>

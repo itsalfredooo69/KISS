@@ -69,7 +69,7 @@ public class PhoneProvider extends SimpleProvider<PhonePojo> {
 
     /**
      * @param phoneNumber phone number to use in the result
-     * @param fromSearch  true when we're running a search, in which case we're guaranteed to only have one result. Since we don't want this result to be animated in the adapter, set a constant id.
+     * @param fromSearch whether to use the constant search identifier instead of the history identifier.
      * @return a result that may have a fake id.
      */
     private PhonePojo getResult(String phoneNumber, boolean fromSearch) {
@@ -83,14 +83,7 @@ public class PhoneProvider extends SimpleProvider<PhonePojo> {
         PhonePojo pojo = new PhonePojo(id, historyId, formattedPhone, searchId);
 
         String phoneNumberAfterFirstCharacter = formattedPhone.substring(1);
-        if (!phoneNumberAfterFirstCharacter.contains("*") && !phoneNumberAfterFirstCharacter.contains("+")) {
-            // No * and no + (except maybe as a first character), likely to be a phone number and not a Calculator expression
-            pojo.relevance = 20;
-        } else {
-            // Query may be a phone number or a calculator expression, more likely to be an expression
-            // Calculator expressions have a relevance of 19, so use something lower
-            pojo.relevance = 15;
-        }
+        pojo.relevance = !phoneNumberAfterFirstCharacter.contains("*") && !phoneNumberAfterFirstCharacter.contains("+") ? 20 : 15;
         pojo.setName(formattedPhone, false);
         return pojo;
     }

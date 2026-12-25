@@ -11,8 +11,6 @@
     <string name="title_providers">検索設定</string>
     <string name="menu_settings">デバイスの設定…</string>
     <string name="contacts_name">連絡先</string>
-    <string name="search_name">Web 検索プロバイダー</string>
-    <string name="settings_name">デバイス設定</string>
     <string name="main_menu">メニュー</string>
     <string name="main_clear">検索バーをクリア</string>
     <string name="main_kiss">アプリ一覧を表示</string>
@@ -39,9 +37,6 @@
     <string name="menu_remove">履歴から削除</string>
     <string name="menu_app_details">アプリ情報</string>
     <string name="menu_app_uninstall">アンインストール</string>
-    <string name="menu_app_hibernate">休止状態</string>
-    <string name="toast_hibernate_completed">%s を休止状態にしました。再開するには再起動してください。</string>
-    <string name="toast_hibernate_error">%s は休止状態になりませんでした。</string>
     <string name="menu_contact_copy_phone">電話番号をコピー</string>
     <string name="theme_name">テーマ</string>
     <string name="portrait_title">強制的に縦向き</string>
@@ -52,7 +47,6 @@
     <string name="icons_hide_main">アイコンを非表示</string>
     <string name="icons_hide_desc">遅いデバイスで役に立ちます</string>
     <string name="reset_warn">履歴をリセットしてもよろしいですか?</string>
-    <string name="enable_phone">着信の履歴を表示</string>
     <string name="enable_app">最近インストールしたアプリの履歴を表示</string>
     <string name="reset_excluded_apps_warn">除外されたアプリ一覧をリセットしてもよろしいですか\?</string>
     <string name="excluded_app_list_erased">除外アプリの一覧が消去されました。</string>
@@ -75,7 +69,6 @@
     <string name="freeze_history_warn">履歴を凍結して、すべての更新をオフにしてよろしいですか? 履歴はもう変更されません。</string>
     <string name="ui_excluded_apps">KISSから除外されたアプリの表示または編集</string>
     <string name="ui_excluded_apps_dialog_title">除外するアプリを選択</string>
-    <string name="search_providers_title">Web 検索プロバイダーを選択</string>
     <string name="history_mode_name">履歴モード</string>
     <string name="menu_shortcut_remove">ショートカットを削除</string>
     <string name="enable_favorites_bar">検索バーの上にお気に入りを表示</string>
@@ -95,7 +88,6 @@
     <string name="menu_favorites_remove">お気に入りを削除</string>
     <string name="default_launcher_title">デフォルトのランチャーを変更</string>
     <string name="tags_visible">アプリ タグを表示</string>
-    <string name="share">共有…</string>
     <string name="main_color">プライマリー色</string>
     <string name="notification_bar_color">通知バーの色</string>
     <string name="color_picker_default_title">色の選択</string>
@@ -108,18 +100,6 @@
     <string name="transparent_search_bar">透明な検索バー</string>
     <string name="transparent_favorites_bar">透明なお気に入りバー</string>
     <string name="rate_the_app">アプリを評価</string>
-    <string name="search_providers_delete">Web検索プロバイダーの削除</string>
-    <string name="custom_search_provider">Web検索プロバイダーを追加</string>
-    <string name="search_provider_reset">Web検索プロバイダーをリセット</string>
-    <string name="search_provider_reset_desc">検索プロバイダーの一覧をリセットしますか?</string>
-    <string name="search_provider_reset_done_desc">検索プロバイダーをリセットしました</string>
-    <string name="search_provider_name">プロバイダー名</string>
-    <string name="search_provider_added">検索プロバイダーを追加しました。</string>
-    <string name="search_provider_deleted">検索プロバイダーを削除しました。</string>
-    <string name="search_provider_error_char">文字 | を使用しないでください</string>
-    <string name="search_provider_error_placeholder">クエリのプレースホルダー %s を使用してください</string>
-    <string name="search_provider_error_url">有効な URL を使用してください</string>
-    <string name="search_provider_error_exists">この名前のプロバイダーが既に存在します</string>
     <string name="pref_hide_navbar">ナビゲーションバーを非表示</string>
     <string name="pref_hide_statusbar">ステータスバーを非表示</string>
     <string name="history_settings_summary">履歴をリセット、凍結…</string>
@@ -128,7 +108,6 @@
     <string name="title_favorites">お気に入りの設定</string>
     <string name="history_favorites_summary">お気に入りをリセット、お気に入りバーを削除…</string>
     <string name="freeze_history_summary">チェックを外すまでそのまま履歴を保存します</string>
-    <string name="title_wallpaper">ライブ壁紙インタラクション</string>
     <string name="enable_favorites_bar_summary_off">KISSのアイコンを押したときだけお気に入りを表示します</string>
     <string name="enable_favorites_bar_summary_on">検索バーの上にお気に入りを表示します</string>
     <string name="get_help">ヘルプを参照</string>
@@ -161,9 +140,7 @@
     <string name="keyboard_suggestions">オートコンプリート/提案を有効にする</string>
     <string name="cant_pin_shortcut">ショートカットを追加できませんでした。KISSはデフォルトのランチャーですか\?</string>
     <string name="search_results_options">検索結果</string>
-    <string name="search_provider_toggle">Web検索プロバイダーへのリンク</string>
     <string name="copy_confirmation">クリップボードにコピーしました</string>
-    <string name="search_provider_default">入力時のデフォルトのWeb検索プロバイダー</string>
     <string name="pref_fav_tags_select">fav バーに表示するタグ</string>
     <string name="gesture_apps">アプリ一覧を表示</string>
     <string name="gesture_notifications">通知シェードを表示</string>
@@ -190,9 +167,6 @@
     <string name="gestures">ジェスチャー</string>
     <string name="gesture_down_name">下にスワイプ時の動作</string>
     <string name="gesture_up_name">上にスワイプ時の動作</string>
-    <string name="lock_service_description">KISS ランチャーから画面ロック</string>
-    <string name="menu_size_down">縮小する</string>
-    <string name="menu_size_up">拡大する</string>
     <string name="menu_app_store">ストアで表示</string>
     <string name="hide_search_bar_hint">検索バーからヒントテキストを削除</string>
     <string name="theme_wallpaper">壁紙</string>
@@ -212,7 +186,6 @@
     <string name="import_settings">設定とタグのインポート</string>
     <string name="export_settings">設定とタグのエクスポート</string>
     <string name="clipboard_warning_dialog">これでクリップボードの内容が上書きされます。</string>
-    <string name="loading">読み込み中…</string>
     <string name="icons_category">アイコン</string>
     <string name="contacts_shape_summary">連絡先アイコンの形状</string>
     <string name="contact_pack_mask">連絡先アイコンの形状</string>

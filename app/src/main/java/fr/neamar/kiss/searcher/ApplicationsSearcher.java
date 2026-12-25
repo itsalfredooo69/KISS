@@ -26,7 +26,7 @@ public class ApplicationsSearcher extends Searcher {
 
     @Override
     PriorityQueue<Pojo> getPojoProcessor(Context context) {
-        if (PreferenceManager.getDefaultSharedPreferences(context).getBoolean("apps-a-on-top", true)) {
+        if (PreferenceManager.getDefaultSharedPreferences(context).getBoolean("apps-a-on-top", false)) {
             return new PriorityQueue<>(DEFAULT_MAX_RESULTS, new NameComparator());
         }
         // Sort from A to Z, so reverse (last item needs to be A, listview starts at the bottom)

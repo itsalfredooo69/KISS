@@ -11,8 +11,6 @@
     <string name="title_providers">Zoeken</string>
     <string name="menu_settings">Apparaatinstellingen…</string>
     <string name="contacts_name">Contacten</string>
-    <string name="search_name">Webzoekopdracht</string>
-    <string name="settings_name">Apparaatinstellingen</string>
     <string name="main_menu">Menu</string>
     <string name="main_clear">Zoekbalk legen</string>
     <string name="main_kiss">Apps tonen</string>
@@ -41,9 +39,6 @@
     <string name="menu_app_uninstall">Verwijderen</string>
     <string name="theme_name">Thema</string>
     <string name="menu_contact_copy_phone">Kopieer telefoonnummer</string>
-    <string name="menu_app_hibernate">Pauzeren</string>
-    <string name="toast_hibernate_completed">%s is gepauzeerd; activeer om te herstarten.</string>
-    <string name="toast_hibernate_error">%s kan niet gepauzeerd worden.</string>
     <string name="ui_item_visit">Bezoek “%1$s”</string>
     <string name="reset_excluded_apps_warn">Wil je de lijst met apps uitgesloten van KISS echt wissen?</string>
     <string name="ui_excluded_apps">Apps die zijn uitgesloten van KISS</string>
@@ -57,7 +52,6 @@
     <string name="portrait_title">Portret-modus forceren</string>
     <string name="icons_hide_main">Pictogrammen verbergen</string>
     <string name="icons_hide_desc">Bruikbaar op langzame apparaten</string>
-    <string name="search_providers_title">Aanbieders van zoekmachines selecteren</string>
     <string name="history_mode_name">Sorteervolgorde geschiedenis</string>
     <string name="freeze_history_name">Geschiedenis bevriezen</string>
     <string name="freeze_history_warn">Weet je zeker dat je de geschiedenis wilt bevriezen en verdere updates wilt uitschakelen? Je geschiedenis zal dan niet meer veranderen.</string>
@@ -81,7 +75,6 @@
     <string name="menu_shortcut_remove">Snelkoppeling verwijderen</string>
     <string name="menu_phone_create">Contact aanmaken…</string>
     <string name="toast_favorites_added">%s is toegevoegd aan favorieten</string>
-    <string name="enable_phone">Inkomende gesprekken in geschiedenis tonen</string>
     <string name="enable_app">Laatst geïnstalleerde apps in geschiedenis tonen</string>
     <string name="enable_favorites_bar">Favorieten boven de zoekbalk tonen</string>
     <string name="exclude_favorites_history">Favorieten uitsluiten van de geschiedenis</string>
@@ -95,7 +88,6 @@
     <string name="toast_favorites_removed">%s is verwijderd uit favorieten</string>
     <string name="menu_favorites_remove">Favoriet verwijderen</string>
     <string name="tags_visible">Labels tonen</string>
-    <string name="share">Delen met…</string>
     <string name="main_color">Primaire kleur</string>
     <string name="notification_bar_color">Statusbalkkleur</string>
     <string name="color_picker_default_title">Kies een kleur</string>
@@ -108,18 +100,6 @@
     <string name="transparent_search_bar">Transparante zoekbalk</string>
     <string name="transparent_favorites_bar">Transparante favorietenbalk</string>
     <string name="rate_the_app">App waarderen</string>
-    <string name="search_providers_delete">Zoekmachines verwijderen</string>
-    <string name="custom_search_provider">Zoekmachine toevoegen</string>
-    <string name="search_provider_reset">Zoekmachines herstellen</string>
-    <string name="search_provider_reset_desc">De standaardwaarden instellen voor de lijst met zoekmachines?</string>
-    <string name="search_provider_reset_done_desc">De zoekmachines zijn hersteld naar de standaardwaarden</string>
-    <string name="search_provider_name">Zoekmachinenaam</string>
-    <string name="search_provider_added">De zoekmachine is toegevoegd.</string>
-    <string name="search_provider_deleted">Zoekprovider(s) verwijderd.</string>
-    <string name="search_provider_error_char">Het teken | niet gebruiken</string>
-    <string name="search_provider_error_placeholder">%s als query-plaatsopvuller gebruiken</string>
-    <string name="search_provider_error_url">Een geldige URL gebruiken</string>
-    <string name="search_provider_error_exists">Er bestaat al een zoekmachine met deze naam</string>
     <string name="pref_hide_navbar">Verberg de navigatiebalk</string>
     <string name="pref_hide_statusbar">Statusbalk verbergen</string>
     <string name="history_settings_summary">Geschiedenis wissen, bevriezen, …</string>
@@ -128,7 +108,6 @@
     <string name="title_favorites">Favorieten</string>
     <string name="history_favorites_summary">Favorietenbalk, tags, tagmenu, …</string>
     <string name="freeze_history_summary">De geschiedenis blijft precies zoals ze nu is</string>
-    <string name="title_wallpaper">Live achtergrondinteracties</string>
     <string name="enable_favorites_bar_summary_off">Alleen favorieten tonen tijdens drukken op het KISS-pictogram</string>
     <string name="enable_favorites_bar_summary_on">Favorieten boven de zoekbalk tonen</string>
     <string name="get_help">Hulp krijgen</string>
@@ -148,10 +127,7 @@
     <string name="settings_excluded_apps">Uitzonderingen</string>
     <string name="contacts_call_on_click">Tik om contactpersonen te bellen</string>
     <string name="search_results_options">Resultatenweergave</string>
-    <string name="search_provider_toggle">Webzoekopdracht</string>
-    <string name="search_provider_default">Standaard webzoekprovider</string>
     <string name="ui_excluded_from_history_apps">Apps die uit de geschiedenis zijn uitgesloten</string>
-    <string name="search_provider_error_uri_cannot_be_handle">Er is geen app op je apparaat die deze URI kan verwerken.</string>
     <string name="large_result_list_margins">Grotere lijstmarges</string>
     <string name="custom_icon_preview">Voorbeeld</string>
     <string name="theme_shadow">Tekstomtrek (schaduw)</string>
@@ -219,9 +195,6 @@
     <string name="pref_tags_menu_dismiss">Labelmenu sluiten na selectie</string>
     <string name="show_untagged">Zonder-label tonen</string>
     <string name="pref_show_untagged">Toon de vermelding \'Niet getagd\' in het tagmenu</string>
-    <string name="menu_size_down">Verkleinen</string>
-    <string name="menu_size_up">Vergroten</string>
-    <string name="lock_service_description">Vergrendelscherm van KISS Launcher</string>
     <string name="gesture_down_name">Actie bij omlaag vegen</string>
     <string name="gesture_left_name">Actie bij naar links vegen</string>
     <string name="custom_name_set_default">Standaardnaam</string>
@@ -240,7 +213,6 @@
     <string name="gesture_homescreen">Ga naar het startscherm</string>
     <string name="history_frequency">Vaak gebruikt</string>
     <string name="gesture_long_press_name">Actie bij lang vasthouden</string>
-    <string name="loading">Laden…</string>
     <string name="shape_app">App vorm</string>
     <string name="icons_themed_name">Themapictogrammen</string>
     <string name="app_rename_confirmation">De app heet nu %s</string>
@@ -287,10 +259,6 @@
     <string name="no">Nee</string>
     <string name="settings_search_hint">Zoek instellingen</string>
     <string name="search_result_types">Instellingen per resultaattype</string>
-    <string name="search_provider_summary">Google en andere zoekmachines</string>
-    <string name="settings_summary">Wifi, batterij, scherm, …</string>
-    <string name="phone_name">Directe telefoongesprekken</string>
-    <string name="phone_description">Voer een telefoonnummer in om te bellen</string>
     <string name="reset_excluded_list_name">Deze lijst opnieuw instellen</string>
     <string name="number_of_search_results">Maximaal aantal zoekresultaten</string>
     <string name="number_of_history_results">Maximaal aantal historische resultaten</string>

@@ -229,10 +229,13 @@ public abstract class Result<T extends Pojo> {
         try {
             // get the normalized first letter of the pojo
             // Ensure accented characters are never displayed. (É => E)
-            String ch = Character.toString((char) pojo.normalizedName.codePoints[0]);
+            if (pojo.normalizedName == null || pojo.normalizedName.codePoints.length == 0) {
+                return "-";
+            }
+            String ch = new String(Character.toChars(pojo.normalizedName.codePoints[0]));
             // convert to uppercase otherwise lowercase a -z will be sorted
             // after upper A-Z
-            return ch.toUpperCase(Locale.getDefault());
+            return ch.toUpperCase(Locale.ROOT);
         } catch (ArrayIndexOutOfBoundsException e) {
             // Normalized name is empty.
             return "-";
@@ -371,16 +374,22 @@ public abstract class Result<T extends Pojo> {
             Pojo recordLaunchPojo = getPojoForRecordLaunch(context);
             KissApplication.getApplication(context).getDataHandler().addToHistory(recordLaunchPojo.getHistoryId());
         }
-        // Record the launch after some period,
-        // * to ensure the animation runs smoothly
-        // * to avoid a flickering -- launchOccurred will refresh the list
-        // Thus TOUCH_DELAY * 3
+        long delay = KissApplication.TOUCH_DELAY * 3L;
+        if (delay <= 0) {
+            if (queryInterface != null) {
+                queryInterface.launchOccurred();
+            }
+            return;
+        }
+        // Retain the optional delay for nonzero configurations. With the revamped
+        // launcher's zero delay, cleanup happens synchronously instead of posting a
+        // no-op delayed callback.
         Handler handler = new Handler(Looper.getMainLooper());
         handler.postDelayed(() -> {
             if (queryInterface != null) {
                 queryInterface.launchOccurred();
             }
-        }, KissApplication.TOUCH_DELAY * 3);
+        }, delay);
     }
 
     @NonNull

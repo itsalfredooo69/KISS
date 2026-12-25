@@ -18,7 +18,7 @@
         <item name="colorPrimaryDark">@color/kiss_green_dark</item>
         <item name="colorAccent">@color/kiss_green</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="appSelectableItemBackground">@android:color/transparent</item>
+        <item name="appSelectableItemBackground">?android:attr/selectableItemBackgroundBorderless</item>
         <item name="textShadowRadius">0</item>
         <item name="kiss_icon_background">@color/kiss_icon_background</item>
         <item name="kiss_icon_foreground">@color/kiss_icon_foreground</item>
@@ -46,27 +46,13 @@
     <style name="AppThemeAmoledDark" parent="AppTheme">
         <item name="android:windowShowWallpaper">false</item>
         <item name="android:windowBackground">@android:color/black</item>
-        <item name="android:navigationBarColor">@android:color/black</item>
-        <item name="android:statusBarColor">@android:color/black</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:textColor">@android:color/white</item>
-        <item name="android:textColorPrimary">@android:color/white</item>
-        <item name="android:textColorSecondary">#FFB0B0B0</item>
-        <item name="android:textColorTertiary">#FFB0B0B0</item>
-        <item name="colorPrimary">@android:color/white</item>
-        <item name="colorPrimaryDark">@android:color/black</item>
-        <item name="colorAccent">@android:color/white</item>
-        <item name="kiss_icon_foreground">@android:color/white</item>
-        <item name="kiss_icon_background">#FF181818</item>
         <item name="dividerDrawable">@null</item>
-        <item name="textShadowRadius">0</item>
         <item name="searchColor">@android:color/white</item>
         <item name="resultColor">@android:color/white</item>
-        <item name="resultSecondaryColor">#FFB0B0B0</item>
         <item name="resultShadowColor">@android:color/black</item>
         <item name="listBackgroundColor">@android:color/black</item>
         <item name="searchBackgroundColor">@android:color/black</item>
-        <item name="searchBackgroundOutline">#FF2A2A2A</item>
+        <item name="searchBackgroundOutline">@android:color/white</item>
     </style>
 
     <style name="AppThemeTransparent" parent="AppTheme">
@@ -169,6 +155,7 @@
     <style name="OverlayResultSizeLargest">
         <item name="resultHeight">@dimen/result_height_largest</item>
         <item name="resultIconSize">@dimen/result_icon_size_largest</item>
+        <item name="resultIconPlaceholderSize">@dimen/result_icon_placeholder_size_largest</item>
         <item name="resultSubIconSize">@dimen/result_subicon_size_largest</item>
         <item name="resultTitleSize">@dimen/result_title_size_largest</item>
         <item name="resultSubtitleSize">@dimen/result_subtitle_size_largest</item>
@@ -178,6 +165,7 @@
     <style name="OverlayResultSizeLarge">
         <item name="resultHeight">@dimen/result_height_large</item>
         <item name="resultIconSize">@dimen/result_icon_size_large</item>
+        <item name="resultIconPlaceholderSize">@dimen/result_icon_placeholder_size_large</item>
         <item name="resultSubIconSize">@dimen/result_subicon_size_large</item>
         <item name="resultTitleSize">@dimen/result_title_size_large</item>
         <item name="resultSubtitleSize">@dimen/result_subtitle_size_large</item>
@@ -187,6 +175,7 @@
     <style name="OverlayResultSizeStandard">
         <item name="resultHeight">@dimen/result_height</item>
         <item name="resultIconSize">@dimen/result_icon_size</item>
+        <item name="resultIconPlaceholderSize">@dimen/result_icon_placeholder_size</item>
         <item name="resultSubIconSize">@dimen/result_subicon_size</item>
         <item name="resultTitleSize">@dimen/result_title_size</item>
         <item name="resultSubtitleSize">@dimen/result_subtitle_size</item>
@@ -196,6 +185,7 @@
     <style name="OverlayResultSizeMedium">
         <item name="resultHeight">@dimen/result_height_medium</item>
         <item name="resultIconSize">@dimen/result_icon_size_medium</item>
+        <item name="resultIconPlaceholderSize">@dimen/result_icon_placeholder_size_medium</item>
         <item name="resultSubIconSize">@dimen/result_subicon_size_medium</item>
         <item name="resultTitleSize">@dimen/result_title_size_medium</item>
         <item name="resultSubtitleSize">@dimen/result_subtitle_size_medium</item>
@@ -205,6 +195,7 @@
     <style name="OverlayResultSizeSmall">
         <item name="resultHeight">@dimen/result_height_small</item>
         <item name="resultIconSize">@dimen/result_icon_size_small</item>
+        <item name="resultIconPlaceholderSize">@dimen/result_icon_placeholder_size_small</item>
         <item name="resultSubIconSize">@dimen/result_subicon_size_small</item>
         <item name="resultTitleSize">@dimen/result_title_size_small</item>
         <item name="resultSubtitleSize">@dimen/result_subtitle_size_small</item>
@@ -214,6 +205,7 @@
     <style name="OverlayResultSizeSmallest">
         <item name="resultHeight">@dimen/result_height_smallest</item>
         <item name="resultIconSize">@dimen/result_icon_size_smallest</item>
+        <item name="resultIconPlaceholderSize">@dimen/result_icon_placeholder_size_smallest</item>
         <item name="resultSubIconSize">@dimen/result_subicon_size_smallest</item>
         <item name="resultTitleSize">@dimen/result_title_size_smallest</item>
         <item name="resultSubtitleSize">@dimen/result_subtitle_size_smallest</item>
@@ -221,7 +213,7 @@
     </style>
 
     <style name="OverlayResultSizeNoIcons">
-        <item name="resultIconSize">0dp</item>
+        <item name="resultIconSize">?attr/resultIconPlaceholderSize</item>
     </style>
 
     <style name="OverlayBarColorLight">
@@ -246,13 +238,6 @@
 
     <!-- colorPrimaryDark is always same color as colorPrimary in HSV color space where value was reduced by 15 -->
     <!-- kiss_icon_foreground is always same color as colorPrimary in HSV color space where saturation was reduced by 10 -->
-    <style name="OverlayAccentAmoled">
-        <item name="colorPrimary">@android:color/white</item>
-        <item name="colorPrimaryDark">@android:color/black</item>
-        <item name="colorAccent">@android:color/white</item>
-        <item name="kiss_icon_foreground">@android:color/white</item>
-        <item name="kiss_icon_background">#FF181818</item>
-    </style>
 
     <style name="OverlayAccentDefault">
         <item name="colorPrimary">@color/kiss_green</item>

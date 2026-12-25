@@ -11,8 +11,6 @@
     <string name="title_providers">Arama</string>
     <string name="menu_settings">Aygıt ayarları…</string>
     <string name="contacts_name">Kişiler</string>
-    <string name="search_name">Web\'de ara</string>
-    <string name="settings_name">Aygıt ayarları</string>
     <string name="main_menu">Menü</string>
     <string name="main_clear">Arama çubuğunu temizle</string>
     <string name="main_kiss">Uygulama listesini göster</string>
@@ -41,9 +39,6 @@
     <string name="menu_app_uninstall">Kaldır</string>
     <string name="menu_contact_copy_phone">Telefon numarasını kopyala</string>
     <string name="theme_name">Gövde</string>
-    <string name="menu_app_hibernate">Hazırda beklet</string>
-    <string name="toast_hibernate_completed">%s hazırda bekletildi, uyandırmak için yeniden başlatın.</string>
-    <string name="toast_hibernate_error">%s hazırda bekletilemedi.</string>
     <string name="portrait_title">Dikey kipi zorla</string>
     <string name="menu_phone_create">Kişi oluştur…</string>
     <string name="history_hide_desc">Geçmiş ve giriş ekranını gizle, widget\'ları aç</string>
@@ -56,7 +51,6 @@
     <string name="excluded_app_list_erased">Dışlanan uygulamaların listesi silindi.</string>
     <string name="excluded_app_list_added">Uygulama, KISS\'ten dışlandı. KISS ayarlarından sıfırlayın</string>
     <string name="menu_exclude">Uygulamayı dışla…</string>
-    <string name="enable_phone">Gelen çağrıları geçmişte göster</string>
     <string name="enable_app">Yeni yüklenen uygulamaları geçmişte göster</string>
     <string name="reset_favorites_name">Sık kullanılanlar listesinizi sıfırlayın</string>
     <string name="reset_favorites_warn">Sık kullanılanları gerçekten sıfırlamak istiyor musunuz\?</string>
@@ -76,7 +70,6 @@
     <string name="restart_warn">KISS\'i gerçekten yeniden başlatmak istiyor musunuz? Eğer KISS öntanımlı başlatıcınız değilse sadece kapanacaktır.</string>
     <string name="items_title">%d öge</string>
     <string name="enable_favorites_bar">Sık kullanılanları arama çubuğunun üstünde göster</string>
-    <string name="search_providers_title">Web arama sağlayıcılarını seç</string>
     <string name="history_mode_name">Geçmiş sıralama düzeni</string>
     <string name="settings_storage">Depolama</string>
     <string name="settings_dev">Geliştirici ayarları</string>
@@ -94,7 +87,6 @@
     <string name="default_launcher_title">Öntanımlı başlatıcıyı değiştir</string>
     <string name="toast_favorites_removed">%s sık kullanılanlardan kaldırıldı</string>
     <string name="menu_favorites_remove">Sık kullanılanı kaldır</string>
-    <string name="share">Paylaş…</string>
     <string name="ui_item_visit">Ziyaret et: “%1$s”</string>
     <string name="color_picker_default_title">Renk seç</string>
     <string name="color_swatch_description">Renk %1$d%1$d</string>
@@ -108,18 +100,6 @@
     <string name="transparent_search_bar">Saydam arama çubuğu</string>
     <string name="transparent_favorites_bar">Saydam sık kullanılanlar çubuğu</string>
     <string name="rate_the_app">Uygulamayı değerlendir</string>
-    <string name="search_providers_delete">Arama sağlayıcıları sil</string>
-    <string name="custom_search_provider">Web arama sağlayıcı ekle</string>
-    <string name="search_provider_reset">Web arama sağlayıcıları sıfırla</string>
-    <string name="search_provider_reset_desc">Arama sağlayıcıların listesini sıfırlamak ister misiniz?</string>
-    <string name="search_provider_reset_done_desc">Arama sağlayıcıları sıfırlandı</string>
-    <string name="search_provider_name">Sağlayıcı adı</string>
-    <string name="search_provider_added">Arama sağlayıcı eklendi.</string>
-    <string name="search_provider_deleted">Arama sağlayıcı(ları) silindi.</string>
-    <string name="search_provider_error_char">Lütfen | karakterini kullanmayın</string>
-    <string name="search_provider_error_placeholder">Lütfen sorgu yer tutucusu için %s kullanın</string>
-    <string name="search_provider_error_url">Lütfen geçerli bir URL kullanın</string>
-    <string name="search_provider_error_exists">Bu ada sahip bir sağlayıcı zaten var</string>
     <string name="pref_hide_navbar">Gezinti çubuğunu gizle</string>
     <string name="pref_hide_statusbar">Durum çubuğunu gizle</string>
     <string name="user_interface_summary">Temalar, saydamlık, renkler ve biçimler</string>
@@ -127,7 +107,6 @@
     <string name="history_settings_summary">Geçmişinizi sıfırlayın, dondurun…</string>
     <string name="title_favorites">Sık kullanılanlar</string>
     <string name="history_favorites_summary">Sık kullanılanlar çubuğu, etiketler, etiket menüsü, …</string>
-    <string name="title_wallpaper">Canlı duvar kağıdı etkileşimleri</string>
     <string name="freeze_history_summary">Geçmiş olduğu gibi tutulacak</string>
     <string name="enable_favorites_bar_summary_off">Sık kullanılanları yalnızca KISS simgesine dokununca göster</string>
     <string name="enable_favorites_bar_summary_on">Sık kullanılanları arama çubuğunun üstünde göster</string>
@@ -161,14 +140,9 @@
     <string name="keyboard_suggestions">Otomatik tamamlamayı/öneriyi etkinleştir</string>
     <string name="cant_pin_shortcut">Kısayol eklenemedi. KISS öntanımlı başlatıcınız mı\?</string>
     <string name="search_results_options">Sonuç görünümü</string>
-    <string name="search_provider_toggle">Web\'de ara</string>
     <string name="copy_confirmation">Panoya kopyalandı</string>
-    <string name="search_provider_default">Öntanımlı web arama sağlayıcısı</string>
     <string name="pref_fav_tags_select">Sık kullanılanlar çubuğunda gösterilecek etiketler</string>
     <string name="menu_app_store">Mağazada gör</string>
-    <string name="menu_size_up">Büyült</string>
-    <string name="menu_size_down">Küçült</string>
-    <string name="lock_service_description">KISS Başlatıcı\'dan ekranı kilitle</string>
     <string name="gesture_down_name">Aşağı kaydırmada eylem</string>
     <string name="gesture_up_name">Yukarı kaydırmada eylem</string>
     <string name="gestures">Hareketler</string>
@@ -217,7 +191,6 @@
     <string name="app_rename_title">Özel ad</string>
     <string name="menu_custom_icon">Özel simge</string>
     <string name="menu_app_rename">Yeniden adlandır</string>
-    <string name="loading">Yükleniyor…</string>
     <string name="exclude_favorites_apps">Sık kullanılanları uygulama listesinden dışla</string>
     <string name="import_settings_dialog">Bu, geçerli ayarlarınızı ve etiketlerinizi pano içeriğiyle değiştirecektir. Var olan etiketler KALDIRILACAK. Emin misiniz\?</string>
     <string name="import_settings">Ayarları ve etiketleri içe aktar</string>
@@ -249,7 +222,6 @@
     <string name="icons_themed_name">Temalı simgeler</string>
     <string name="color_system">Sistem rengi</string>
     <string name="menu_shortcut_pin">Kısayolu imle</string>
-    <string name="search_provider_error_uri_cannot_be_handle">Aygıtınızda bu URI\'yi işleyecek uygulama yok.</string>
     <string name="import_settings_done">Ayarlar içe aktarıldı.</string>
     <string name="gesture_menu">Menüyü göster</string>
     <string name="import_settings_error">Ayarlar içe aktarılamadı.</string>
@@ -289,10 +261,6 @@
     <string name="range_preference_invalid">Lütfen geçerli sayı girin</string>
     <string name="settings_search_hint">Arama ayarları</string>
     <string name="search_result_types">Sonuç türüne göre ayarlar</string>
-    <string name="search_provider_summary">Google ve diğer arama motorları</string>
-    <string name="settings_summary">Wi-Fi, pil, ekran, …</string>
-    <string name="phone_name">Doğrudan telefon çağrıları</string>
-    <string name="phone_description">Çaldırılacak telefon numarası gir</string>
     <string name="reset_excluded_list_name">Listeyi sıfırla</string>
     <string name="number_of_search_results">Arama sonuçlarının azami sayısı</string>
     <string name="number_of_history_results">Geçmiş sonuçlarının azami sayısı</string>

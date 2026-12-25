@@ -11,8 +11,6 @@
     <string name="title_providers">Wyszukiwanie</string>
     <string name="menu_settings">Ustawienia urządzenia</string>
     <string name="contacts_name">Kontakty</string>
-    <string name="search_name">Dostawcy wyszukiwania</string>
-    <string name="settings_name">Ustawienia urządzenia</string>
     <string name="main_menu">Menu</string>
     <string name="main_clear">Wyczyść pole wyszukiwania</string>
     <string name="main_kiss">Wyświetl listę aplikacji</string>
@@ -39,9 +37,6 @@
     <string name="menu_remove">Usuń z historii</string>
     <string name="menu_app_details">Informacje o aplikacji</string>
     <string name="menu_app_uninstall">Odinstaluj</string>
-    <string name="menu_app_hibernate">Hibernuj</string>
-    <string name="toast_hibernate_completed">Zahibernowano %s, uruchom ponownie, aby wybudzić.</string>
-    <string name="toast_hibernate_error">%s niezahibernowano.</string>
     <string name="menu_contact_copy_phone">Kopiuj numer telefonu</string>
     <string name="theme_name">Motyw</string>
     <string name="history_hide_desc">Ukryj historię oraz ekran początkowy, włącz widżety</string>
@@ -58,7 +53,6 @@
     <string name="excluded_app_list_erased">Usunięto listę wykluczonych aplikacji.</string>
     <string name="menu_exclude">Wyklucz aplikację…</string>
     <string name="toast_favorites_added">Dodano %s do ulubionych</string>
-    <string name="enable_phone">Wyświetl połączenia w historii</string>
     <string name="enable_app">Wyświetl nowo zainstalowane w historii</string>
     <string name="reset_excluded_apps_warn">Chcesz usunąć listę wykluczonych z wyświetlanych?</string>
     <string name="reset_favorites_warn">Chcesz usunąć ulubione?</string>
@@ -71,19 +65,6 @@
     <string name="ui_excluded_apps">Edytuj wykluczone z wyświetlanych</string>
     <string name="ui_excluded_from_history_apps">Edytuj wykluczone z historii</string>
     <string name="ui_excluded_apps_dialog_title">Wybierz aplikacje do wykluczenia</string>
-    <string name="search_providers_title">Wybierz dostawcę wyszukiwania</string>
-    <string name="search_providers_delete">Usuń dostawcę wyszukiwania</string>
-    <string name="custom_search_provider">Dodaj dostawcę wyszukiwania</string>
-    <string name="search_provider_reset">Usuń listę dostawców wyszukiwania</string>
-    <string name="search_provider_reset_desc">Chcesz usunąć listę dostawców wyszukiwania?</string>
-    <string name="search_provider_reset_done_desc">Usunięto listę dostawców wyszukiwania</string>
-    <string name="search_provider_name">Nazwa dostawcy</string>
-    <string name="search_provider_added">Dodano dostawcę wyszukiwania.</string>
-    <string name="search_provider_deleted">Dostawca/y wyszukiwania został/li usunięty/ci.</string>
-    <string name="search_provider_error_char">Proszę, nie używaj znaku |</string>
-    <string name="search_provider_error_placeholder">Proszę, użyj %s dla symbolu zastępczego zapytania</string>
-    <string name="search_provider_error_url">Proszę, użyj poprawnego linku</string>
-    <string name="search_provider_error_exists">Dostawca o wprowadzonej nazwie już istnieje</string>
     <string name="history_mode_name">Tryb historii</string>
     <string name="freeze_history_name">Zatrzymaj historię</string>
     <string name="freeze_history_warn">Chcesz zatrzymać historię? Lista nie będzie aktualizowana.</string>
@@ -119,7 +100,6 @@
     <string name="alternate_history_inputs">Zawrzyj w historii</string>
     <string name="toast_favorites_removed">%s pozycja/e zostały usunięta/e z ulubionych</string>
     <string name="menu_favorites_remove">Usuń z ulubionych</string>
-    <string name="share">Udostępnij</string>
     <string name="main_color">Kolor główny</string>
     <string name="notification_bar_color">Kolor paska stanu</string>
     <string name="color_transparent_dark">Ciemny prześwitujący</string>
@@ -137,7 +117,6 @@
     <string name="providers_summary">Dopasuj wyniki, dodaj własnych dostawców…</string>
     <string name="title_favorites">Ulubione</string>
     <string name="history_favorites_summary">Zresetuj ulubione, usuń pasek ulubionych…</string>
-    <string name="title_wallpaper">Interakcje z animowanymi tapetami</string>
     <string name="freeze_history_summary">Nie aktualizuj listy wpisów historii</string>
     <string name="enable_favorites_bar_summary_off">Wyświetl ulubione po naciśnięciu koła KISS</string>
     <string name="enable_favorites_bar_summary_on">Wyświetl ulubione nad paskiem wyszukiwania</string>
@@ -159,7 +138,6 @@
     <string name="unable_to_initialize_shortcuts">Nie można załadować skrótów. Czy KISS jest domyślnym programem uruchamiającym?</string>
     <string name="search_results_options">Wyniki wyszukiwania</string>
     <string name="history_frecency">Ostatnio oraz często używane</string>
-    <string name="search_provider_default">Domyślny dostawca wyszukiwania</string>
     <string name="gesture_history">Wyświetl historię</string>
     <string name="gesture_apps">Wyświetl listę</string>
     <string name="gesture_notifications">Przejdź do powiadomień</string>
@@ -184,15 +162,11 @@
     <string name="gestures">Gesty</string>
     <string name="gesture_down_name">Czynność przesunięcia w dół</string>
     <string name="gesture_up_name">Czynność przesunięcia w górę</string>
-    <string name="lock_service_description">Zablokuj ekran z KISS</string>
-    <string name="menu_size_down">Pomniejsz</string>
-    <string name="menu_size_up">Powiększ</string>
     <string name="copy_confirmation">Skopiowano do schowka</string>
     <string name="cant_pin_shortcut">Nie można dodać skrótu. Czy KISS jest domyślnym programem uruchamiającym?</string>
     <string name="pref_fav_tags_select">Znaczniki wyświetlane na pasku ulubionych</string>
     <string name="menu_app_store">Szczegóły aplikacji</string>
     <string name="keyboard_suggestions">Autouzupełnianie/sugestie</string>
-    <string name="search_provider_toggle">Przeglądarka</string>
     <string name="contacts_call_on_click">Naciśnij, aby połączyć się z kontaktami</string>
     <string name="hide_search_bar_hint">Usuń tekst podpowiedzi z paska wyszukiwania</string>
     <string name="exclude_favorites_apps">Wyklucz ulubione z listy aplikacji</string>
@@ -215,7 +189,6 @@
     <string name="export_settings">Eksportuj kopię zapasową ustawień oraz znaczników</string>
     <string name="import_settings">Importuj kopię zapasową ustawień oraz znaczników</string>
     <string name="clipboard_warning_dialog">Czynność nadpisze zawartość schowka.</string>
-    <string name="loading">Ładowanie…</string>
     <string name="icons_category">Ikony</string>
     <string name="force_shape">Dopasuj kształt starszych ikon</string>
     <string name="force_adaptive">Jednolite tło starszych ikon</string>
@@ -248,7 +221,6 @@
     <string name="color_system">Kolor dynamiczny</string>
     <string name="icons_themed_name">Motyw ikon</string>
     <string name="icons_themed_summary">Zabarw ikony systemową paletą kolorów</string>
-    <string name="search_provider_error_uri_cannot_be_handle">Link\'u nie można otworzyć w żadnej zainstalowanej aplikacji.</string>
     <string name="menu_shortcut_pin">Przypnij skrót</string>
     <string name="import_settings_done">Kopia zapasowa została zaimportowana.</string>
     <string name="results_size_default">Domyślny</string>
@@ -287,10 +259,6 @@
     <string name="theme_night_mode_follow_system">Systemowy</string>
     <string name="settings_search_hint">Wyszukaj ustawień</string>
     <string name="search_result_types">Ustawienia według typu wyników</string>
-    <string name="search_provider_summary">Google oraz inne wyszukiwarki</string>
-    <string name="settings_summary">Wi-Fi, bateria, wyświetlacz</string>
-    <string name="phone_name">Bezpośrednie połączenia telefoniczne</string>
-    <string name="phone_description">Wprowadź numer, aby zadzwonić</string>
     <string name="reset_excluded_list_name">Zresetuj listę</string>
     <string name="number_of_search_results">Ilość wyników wyszukiwania</string>
     <string name="number_of_history_results">Ilość wyników historii</string>

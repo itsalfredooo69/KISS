@@ -12,8 +12,6 @@
     <string name="title_providers">Serĉo</string>
     <string name="menu_settings">Aparataj agordoj…</string>
     <string name="contacts_name">Kontaktoj</string>
-    <string name="search_name">Interreta serĉo</string>
-    <string name="settings_name">Aparatoagordoj</string>
     <string name="main_menu">Menuo</string>
     <string name="main_clear">Forviŝi serĉan breton</string>
     <string name="main_kiss">Montri aplikaĵan liston</string>
@@ -30,11 +28,9 @@
     <string name="history_onclick_name">Montri historion je tuŝo sur la hejmekrano</string>
     <string name="icons_hide_main">Kaŝi ikonojn</string>
     <string name="icons_hide_desc">Utila sur malrapidaj aparatoj</string>
-    <string name="search_provider_error_url">Bonvolu, uzi validan URL</string>
     <string name="settings_applications">Aplikaĵoj</string>
     <string name="menu_app_details">Aplikaĵa informo</string>
     <string name="menu_app_uninstall">Malinstali</string>
-    <string name="menu_app_hibernate">Dormi</string>
     <string name="color_transparent_dark">Travideble malluma</string>
     <string name="color_transparent_white">Travideble blanka</string>
     <string name="color_transparent">Travidebla</string>
@@ -73,9 +69,6 @@
     <string name="default_icon">Defaŭlta ikono</string>
     <string name="custom_icon_hint">Filtri per nomo</string>
     <string name="gestures">Gestoj</string>
-    <string name="lock_service_description">Ŝlosi ekranon per KISS ĵetilo</string>
-    <string name="menu_size_up">Grandigi</string>
-    <string name="menu_size_down">Malgrandigi</string>
     <string name="copy_confirmation">Kopiita al tondujo</string>
     <string name="show_history">Montri historion</string>
     <string name="popup_tags_actions">Disponeblaj agoj</string>
@@ -88,7 +81,6 @@
     <string name="color_swatch_description">Koloro %1$d</string>
     <string name="color_picker_default_title">Elekti koloron</string>
     <string name="main_color">Ĉefa koloro</string>
-    <string name="share">Konigi al…</string>
     <string name="toast_favorites_removed">%s estas forigita de la plej ŝataj</string>
     <string name="items_title" tools:ignore="PluralsCandidate">%d elementoj</string>
     <string name="restart_name">Restartigi KISS</string>
@@ -126,13 +118,6 @@
     <string name="alias_web">Interreto,retumo,retumilo,foliumilo</string>
     <string name="alias_contacts">kontaktoj,personoj,konuloj</string>
     <string name="icons_pack_name">Ikonopakaĵo</string>
-    <string name="search_provider_error_exists">Serĉilo kun tiu nomo jam ekzistas</string>
-    <string name="search_provider_deleted">Serĉilo(j) forigita(j).</string>
-    <string name="search_provider_added">La serĉilo estas aldonita.</string>
-    <string name="search_provider_name">Serĉila nomo</string>
-    <string name="custom_search_provider">Aldoni serĉilon</string>
-    <string name="search_providers_delete">Forigi serĉilojn</string>
-    <string name="search_providers_title">Elekti serĉilojn</string>
     <string name="history_hide_name">Minimuma fasado</string>
     <string name="shape_hexagon">Sesangulo</string>
     <string name="shape_octagon">Okangulo</string>
@@ -143,21 +128,12 @@
     <string name="shape_square">Kvadrato</string>
     <string name="shape_squircle">Ronda kvadrato</string>
     <string name="shape_rounded_rectangle">Ronda ortangulo</string>
-    <string name="loading">Ŝargante…</string>
     <string name="contacts_call_on_click">Frapeti por voki kontaktojn</string>
-    <string name="search_provider_toggle">Interreta serĉo</string>
     <string name="ui_excluded_from_history_apps">Aplikaĵoj ekskluditaj el la historio</string>
     <string name="keyboard_suggestions">Ebligi aŭtomatan kompletadon kaj sugestojn</string>
     <string name="history_onkeyboard_name">Montri historion kun klavaro</string>
     <string name="history_onkeyboard_desc">Montri historion kiam la klavaro videblas</string>
     <string name="portrait_title">Perforte uzi vertikalan orientiĝon</string>
-    <string name="search_provider_reset">Restarigi serĉilojn</string>
-    <string name="search_provider_default">Defaŭlta serĉilo</string>
-    <string name="search_provider_reset_desc">Ĉu vi ŝatus restarigi la liston de serĉiloj?</string>
-    <string name="search_provider_reset_done_desc">Serĉiloj estas restarigitaj</string>
-    <string name="search_provider_error_char">Bonvolu ne uzi la signon |</string>
-    <string name="search_provider_error_placeholder">Bonvolu uzi %s por la informpeta lokokupilo</string>
-    <string name="search_provider_error_uri_cannot_be_handle">Neniu aplikaĵo sur via aparato kapablas trakti ĉi tiun URI.</string>
     <string name="freeze_history_warn">Ĉu vi certas, ke vi volas fiksi la historion kaj malebligi pliajn aktualigojn? Via historio ne plu ŝanĝiĝos.</string>
     <string name="alias_phone">numerumi,voki,telefono</string>
     <string name="alias_market">bazaro,vendejo,aplikaĵocentro</string>
@@ -171,9 +147,6 @@
     <string name="excluded_app_list_added">La aplikaĵo estas ekskludita el KISS. Restaŭru ĝin per la agordoj de KISS</string>
     <string name="excluded_app_history_added">La aplikaĵo estas ekskludita el la historio. Restaŭru ĝin per la agordoj de KISS</string>
     <string name="menu_shortcut_pin">Fiksi mallongirejon</string>
-    <string name="toast_hibernate_completed">%s pasivumigita, relanĉi por veki ĝin.</string>
-    <string name="toast_hibernate_error">%s ne pasivumigita.</string>
-    <string name="enable_phone">Montri venantajn vokojn en historio</string>
     <string name="enable_app">Montri lastatempe instalitajn aplikaĵojn en historio</string>
     <string name="enable_favorites_bar">Montri ŝatatajn super serĉobreto</string>
     <string name="exclude_favorites_apps">Ekskludi ŝatajn el listo de aplikaĵoj</string>
@@ -202,7 +175,6 @@
     <string name="title_favorites">Ŝatataj</string>
     <string name="history_favorites_summary">Ŝatatobreto, etikedoj, etikedomenuo, …</string>
     <string name="enable_favorites_bar_summary_on">Montri ŝatatajn super serĉobreto</string>
-    <string name="title_wallpaper">Interagoj de animaciaj ekranfonoj</string>
     <string name="freeze_history_summary">Historio restas precize kiel ĝi estas nun</string>
     <string name="enable_favorites_bar_summary_off">Nur montri ŝatatajn dum premado de la ikono de KISS</string>
     <string name="get_help">Ricevi helpon</string>
@@ -292,10 +264,6 @@
     <string name="search_launch">Lanĉado</string>
     <string name="auto_launch_single_result">Lanĉi aŭtomate nuran rezulton</string>
     <string name="auto_launch_single_result_desc">Kiam nur unu rezulto kongruas, krom interretaj serĉoj kaj telefonnumeroj</string>
-    <string name="search_provider_summary">Google kaj aliaj serĉiloj</string>
-    <string name="settings_summary">Vifio, baterio, ekrano, …</string>
-    <string name="phone_name">Rektaj telefonvokoj</string>
-    <string name="phone_description">Entajpi telefonnumeron por voki ĝin</string>
     <string name="reset_excluded_list_name">Viŝi ĉi tiun liston</string>
     <string name="number_of_search_results">Maksimuma nombro de serĉaj rezultoj</string>
     <string name="number_of_history_results">Maksimuma nombro de historiaj rezultoj</string>

@@ -13,6 +13,7 @@
 
     <attr name="resultHeight" format="reference|dimension" />
     <attr name="resultIconSize" format="reference|dimension" />
+    <attr name="resultIconPlaceholderSize" format="reference|dimension" />
     <attr name="resultSubIconSize" format="reference|dimension" />
     <attr name="resultTitleSize" format="reference|dimension" />
     <attr name="resultSubtitleSize" format="reference|dimension" />

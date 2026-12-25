@@ -60,10 +60,8 @@ public class InterfaceTweaks extends Forwarder {
                 act.setTheme(R.style.AppThemeAmoledDark);
                 break;
             case "opaque":
-                act.setTheme(R.style.AppTheme);
-                break;
             default:
-                act.setTheme(R.style.AppThemeAmoledDark);
+                act.setTheme(R.style.AppTheme);
         }
 
         UIColors.applyOverlay(act, prefs);
@@ -123,7 +121,7 @@ public class InterfaceTweaks extends Forwarder {
             return;
         }
 
-        String darkMode = prefs.getString("night-mode", "yes");
+        String darkMode = prefs.getString("night-mode", "follow-system");
         switch (darkMode) {
             case "follow-system":
                 AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_FOLLOW_SYSTEM);
@@ -139,7 +137,7 @@ public class InterfaceTweaks extends Forwarder {
     }
 
     private static String getTheme(SharedPreferences prefs) {
-        return prefs.getString("theme", "amoled-dark");
+        return prefs.getString("theme", "transparent");
     }
 
     private static void applySystemBarInsets(View view) {

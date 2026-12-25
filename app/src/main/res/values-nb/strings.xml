@@ -5,8 +5,6 @@
     <string name="ui_search_hint">Søk etter programmer, kontakter, …</string>
     <string name="menu_settings">Enhetsinnstillinger…</string>
     <string name="contacts_name">Kontakter</string>
-    <string name="search_name">Vev-søketilbydere</string>
-    <string name="settings_name">Enhetsinnstillinger</string>
     <string name="app_name">KISS-oppstarter</string>
     <string name="activity_setting">KISS-innstillinger</string>
     <string name="title_history">Historikkinnstillinger</string>
@@ -36,9 +34,6 @@
     <string name="menu_remove">Fjern fra historikk</string>
     <string name="menu_app_details">Programinfo</string>
     <string name="menu_app_uninstall">Avinstaller</string>
-    <string name="menu_app_hibernate">Dvalemodus</string>
-    <string name="toast_hibernate_completed">%s gikk i dvalemodus, vekk programmet ved å starte det på ny.</string>
-    <string name="toast_hibernate_error">Klarte ikke sende %s i dvalemodus.</string>
     <string name="menu_contact_copy_phone">Kopier telefonnummer</string>
     <string name="theme_name">Drakt</string>
     <string name="menu_phone_create">Opprett kontakt…</string>
@@ -57,7 +52,6 @@
     <string name="ui_excluded_apps_dialog_title">Velg programmer å ekskludere</string>
     <string name="reset_favorites_name">Tilbakestill din favorittliste</string>
     <string name="reset_favorites_warn">Ønsker du virkelig å tilbakestille dine favoritter?</string>
-    <string name="search_providers_title">Velg vevsøk-tilbydere</string>
     <string name="freeze_history_name">Frys historikk</string>
     <string name="freeze_history_warn">Er du sikker på at du vil fryse historikk og skru av fremtidige oppdateringer? Din historikk vil ikke endres lenger.</string>
     <string name="icons_pack_name">Ikonpakke (ADW.oppstarterdrakt)</string>
@@ -70,7 +64,6 @@
     <string name="excluded_app_list_added">Program utelukket fra KISS. Gjenopprett i KISS-innstillinger</string>
     <string name="menu_exclude">Utelukk program …</string>
     <string name="toast_favorites_added">%s ble lagt til i favoritter</string>
-    <string name="enable_phone">Vis innkommende samtaler i historikk</string>
     <string name="enable_app">Vis nylig installerte programmer i historikk</string>
     <string name="restart_desc">Fiks draktproblemer og manglende visning av nye kontakter</string>
     <string name="restart_name">Omstart av KISS</string>
@@ -98,7 +91,6 @@
     <string name="color_swatch_description">Farge %1$d</string>
     <string name="color_swatch_description_selected">Farge %1$d valgt</string>
     <string name="tags_visible">Vis programmerkelapper</string>
-    <string name="share">Del til…</string>
     <string name="main_color">Primærfarge</string>
     <string name="notification_bar_color">Farge på varslingsfelt</string>
     <string name="color_transparent_dark">Gjennomsiktlig mørk</string>
@@ -108,18 +100,6 @@
     <string name="transparent_search_bar">Gjennomsiktig søkefelt</string>
     <string name="transparent_favorites_bar">Gjennomsiktig favorittfelt</string>
     <string name="rate_the_app">Vurder programmet</string>
-    <string name="search_providers_delete">Slett vev-søketilbydere</string>
-    <string name="custom_search_provider">Legg til vev-søketilbyder</string>
-    <string name="search_provider_reset">Tilbakestill vev-søketilbydere</string>
-    <string name="search_provider_reset_desc">Ønsker du å tilbakestille listen over søketilbydere?</string>
-    <string name="search_provider_reset_done_desc">Listen over søketilbydere har blitt tilbakestilt</string>
-    <string name="search_provider_name">Tilbydernavn</string>
-    <string name="search_provider_added">Søketilbyderen ble lagt til.</string>
-    <string name="search_provider_deleted">Søketilbyderen(ene) ble slettet.</string>
-    <string name="search_provider_error_char">Ikke bruk |-tegnet</string>
-    <string name="search_provider_error_placeholder">Bruk %s for spørrings-plassholderen</string>
-    <string name="search_provider_error_url">Bruk en gyldig URL</string>
-    <string name="search_provider_error_exists">En tilbyder med det navnet finnes alerede</string>
     <string name="pref_hide_navbar">Skjul navigeringsstolpe</string>
     <string name="pref_hide_statusbar">Skjul statusfelt</string>
     <string name="history_settings_summary">Tilbakestill historikken din, frys den…</string>
@@ -128,7 +108,6 @@
     <string name="title_favorites">Favoritt-innstillinger</string>
     <string name="history_favorites_summary">Tilbakestill favoritter, fjern favoritt-felt…</string>
     <string name="freeze_history_summary">Behold historikk som den er til den velges bort</string>
-    <string name="title_wallpaper">Interaksjon med sanntidsbakgrunner</string>
     <string name="enable_favorites_bar_summary_off">Kun vis favoritter når KISS-ikonet trykkes</string>
     <string name="enable_favorites_bar_summary_on">Vis favoritter ovenfor søkefeltet</string>
     <string name="get_help">Få hjelp</string>
@@ -161,16 +140,11 @@
     <string name="keyboard_suggestions">Skru på autofullføring/forslag</string>
     <string name="cant_pin_shortcut">Kunne ikke legge til snarvei. Er KISS din forvalgte oppstarter\?</string>
     <string name="search_results_options">Søkeresultater</string>
-    <string name="search_provider_toggle">Lenker til vevsøketilbydere</string>
     <string name="copy_confirmation">Kopiert til utklippstavle</string>
-    <string name="search_provider_default">Forvalgt søkemotortilbyder når enter klikkes</string>
     <string name="pref_fav_tags_select">Etiketter å vise i favorittfelt</string>
     <string name="menu_app_store">Vis i butikk</string>
-    <string name="menu_size_down">Forminsk</string>
-    <string name="menu_size_up">Forstørr</string>
     <string name="gesture_down_name">Handling ved nedoversveip</string>
     <string name="gesture_up_name">Handling ved oppoversveip</string>
-    <string name="lock_service_description">Lås skjerm fra KISS-oppstarteren</string>
     <string name="gestures">Håndvendinger</string>
     <string name="gesture_do_nothing">Ikke gjør noe</string>
     <string name="gesture_keyboard">Vis tastatur</string>
@@ -201,7 +175,6 @@
     <string name="contacts_shape_summary">Valgt form på kontaktikoner</string>
     <string name="contact_pack_mask">Kontaktikonform</string>
     <string name="icons_category">Ikoner</string>
-    <string name="loading">Laster inn …</string>
     <string name="force_shape">Påtving bakgrunnsform</string>
     <string name="force_adaptive">Påtving ikonbakgrunn</string>
     <string name="adaptive_shape_name">Bakgrunnsform for ikoner</string>
@@ -249,7 +222,6 @@
     <string name="icons_themed_summary">Ikoner gis fargeskikk i systemfargene</string>
     <string name="icons_themed_name">Draktikoner</string>
     <string name="menu_shortcut_pin">Fest snarvei</string>
-    <string name="search_provider_error_uri_cannot_be_handle">Angitt URI kan ikke håndteres av noe program på enheten din.</string>
     <string name="tags_category">Etiketter</string>
     <string name="tagged_result_sort_mode_name">Sorteringsmodus for etikettbaserte resultat</string>
     <string name="export_settings_done">Innstillinger eksportert til utklippstavlen.</string>
